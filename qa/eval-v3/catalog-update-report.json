@@ -1,0 +1,20 @@
+{
+  "real_catalog_noop": true,
+  "real_seed_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+  "real_db_sha256": "d06d83923844c78075a3fb6f24ea8e00754f40d40e5c20312625ba7ec2471d18",
+  "synthetic_update": {
+    "added": 0,
+    "removed": 0,
+    "updated": 2,
+    "stable_ids": true,
+    "old_source_unchanged": true,
+    "invalid_rollback_preserved_db": true,
+    "old_source_sha256": "3abe64c3eed847c6f3739bfdb21ea8976436cb8786c54a82f7754d46c6ba0b0d",
+    "new_source_sha256": "398fc58920cb071cd6649c382ed17a00c14fdc0c69f796529939d29eb9edb076"
+  },
+  "limitation": "Runtime DB stores current indexed edition. Original prior source bytes remain independently traceable through saved source artifacts/history, not a UI for browsing all past ranking editions. Official research snapshots have separate bounded revision retention.",
+  "statuses": {
+    "CAT-06": "PASS",
+    "CAT-07": "PASS"
+  }
+}

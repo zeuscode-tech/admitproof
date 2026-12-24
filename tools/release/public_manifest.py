@@ -22,7 +22,7 @@ TOP_FILES = {'.gitignore', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md'}
 TOP_DIRS = {'.github', 'backend', 'frontend', 'docs', 'qa', 'tools'}
 EXCLUDED_DIRS = {'.git', '.venv', 'node_modules', '.next', '.pytest_cache', '__pycache__', '.cache', 'test-results', 'playwright-report', 'coverage', '.aws', '.ssh', '.codex', '.agents'}
 EXCLUDED_NAMES = {'.DS_Store', '.npmrc', '.pypirc', '.netrc', 'credentials.json', 'service-account.json'}
-EXCLUDED_SUFFIXES = {'.pyc', '.pyo', '.pyd', '.tsbuildinfo', '.sqlite3', '.sqlite', '.db', '.pem', '.key', '.p12', '.pfx', '.crt', '.zip', '.gz', '.tgz', '.tar', '.mp4', '.mov', '.webm', '.pdf'}
+EXCLUDED_SUFFIXES = {'.pyc', '.pyo', '.pyd', '.tsbuildinfo', '.sqlite3', '.sqlite', '.db', '.pem', '.key', '.p12', '.pfx', '.crt', '.zip', '.gz', '.tgz', '.tar', '.mp4', '.mov', '.webm', '.pdf', '.xlsx', '.xls', '.xlsm'}
 PUBLIC_SUFFIXES = {'.py', '.md', '.txt', '.lock', '.json', '.mjs', '.js', '.ts', '.tsx', '.css', '.yml', '.yaml', '.sh'}
 MAX_BYTES = 5 * 1024 * 1024
 MAX_DECOMPRESSED = 16 * 1024 * 1024
@@ -55,6 +55,14 @@ ALLOW_EXACT = {
     ('qa/root-safety-check.py', 'email-address'): {'qa-privacy-sentinel' + '@' + 'example.invalid'},
     ('backend/tests/test_research_agent.py', 'email-address'): {x + '@' + 'example.invalid' for x in ('private-test', 'privacy-check', 'secret-key')},
     ('qa/eval-v2/supplemental-final.py', 'email-address'): {'qa-probe-never-echo' + '@' + 'example.invalid'},
+    ('backend/tests/test_v3_independent_transport.py','credential-url'): {'https://'+'user:secret'+'@'},
+    ('backend/tests/test_v3_independent_transport.py','email-address'): {'secret'+'@'+'www.example.edu'},
+    ('backend/tests/test_v3_independent_research_jobs.py','email-address'): {'synthetic-no-echo'+'@'+'example.invalid'},
+    ('backend/tests/test_global_catalog.py','email-address'): {'private-v3-check'+'@'+'example.invalid'},
+    ('backend/tests/test_global_workspace.py','email-address'): {'synthetic'+'@'+'example.invalid'},
+    ('tools/global-catalogue/test_ingest.py','email-address'): {'u'+'@'+'university.example.org'},
+    ('frontend/tests/global-domain.test.mjs','credential-url'): {'https://'+'name:secret'+'@'},
+    ('frontend/tests/global-domain.test.mjs','email-address'): {'secret'+'@'+'example.edu'},
 }
 
 
@@ -86,6 +94,8 @@ def approved(rel):
         return False
     if p.name.startswith('.'):
         return rel in ('backend/.gitignore', 'frontend/.gitignore', 'frontend/.env.example')
+    if rel == 'qa/eval-v3/oracle-v3.sha256':
+        return True
     if p.suffix.lower() == '.png':
         return parts[0] == 'qa'
     if p.suffix.lower() == '.log':
@@ -195,7 +205,7 @@ def inventory(root, tracked):
 def payload(entries):
     return {'schema': 2,
             'status': 'source_and_evidence_inventory_not_a_submission_or_ci_attestation',
-            'scope': 'AdmitProof source and synthetic QA evidence only; five reviewed China CS programmes, autumn 2027',
+            'scope': 'AdmitProof v3 source, global index and scoped reviewed evidence, synthetic QA; actual coverage and external limitations in release report',
             'excluded': ['manifest itself', 'credentials and machine state', 'dependency/cache/build directories', 'database files', 'archives/video', 'unapproved binary files'],
             'source_and_evidence_files': entries}
 

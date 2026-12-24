@@ -1,0 +1,582 @@
+{
+  "kind": "frontend-global-v3-independent",
+  "scope": "actual local combined FastAPI and production Next; synthetic applicants, local SDK, explicit source network status, 503 browser-only injection separate",
+  "base_url": "http://127.0.0.1:3000",
+  "public": false,
+  "catalog_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+  "official_source_network_enabled": false,
+  "timestamp_utc": "2026-12-24T06:14:23Z",
+  "results": [
+    {
+      "check": "combined runtime real catalogue 1000+53 and preserved five verified original programmes",
+      "result": "pass",
+      "catalog_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+      "official_source_network_enabled": false
+    },
+    {
+      "check": "screenshot landing-real",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "7119121251d2e07ab267e9cedbe2fba8cba671469534e2ce0a204c3ecb6b81bf"
+    },
+    {
+      "check": "synthetic applicant actual onboarding/PUT and personalized dashboard",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot map-keyboard-selection",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "9ed38190cd4afb99603b29d4b6db6ce2c7025c52dbd5f845fc4242d3c66040be"
+    },
+    {
+      "check": "actual map keyboard selection and registry marker view",
+      "result": "pass"
+    },
+    {
+      "check": "actual clickable detail plus literal and encoded ROR URLs resolve real programme",
+      "result": "pass"
+    },
+    {
+      "check": "keyboard real search, selected official institutional IDs and persisted shortlist",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot personalized-compare",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "2addac3b4bb0b0093d76e1b9089e40636cb792da7659c0dc65f2b653b9dbb858"
+    },
+    {
+      "check": "actual two-institution comparison; evidence criteria not admission probability",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot persisted-application",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "9bf6b182a4bf9791ec508d56324a1cc045095249478d155de6598b22b00ecffc"
+    },
+    {
+      "check": "actual scoped application checklist, notes, export and status persistence after refresh",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot calendar-published-source",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "29026d97266c88960ec5e70ade00c28657ed27f8a764ee1a4dc7edd9de53cab0"
+    },
+    {
+      "check": "published application deadline visible in planner; no manually invented date",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot typed-finance",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "be3483d96fc50af7fe7c9b34077b32d69816cb526af1f1b816531bb6af7e5575"
+    },
+    {
+      "check": "funding screen separates financial evidence and tuition",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot actual-local-ace-research",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "525f5c9556d2afad3b88f29184f8aab6671d38ac3be1c38f3cd3392bee9de8c8"
+    },
+    {
+      "check": "real research job, known source conflict, local trace and verification",
+      "result": "pass",
+      "official_source_network_enabled": false
+    },
+    {
+      "check": "screenshot injected-research-outage",
+      "result": "pass",
+      "kind": "synthetic-ui-outage",
+      "sha256": "21e7827fdcd2025f6d2631220d8822a133212408b93088c5461a44bf4505f2dd"
+    },
+    {
+      "check": "browser-only research 503 shows error, no fabricated result; actual retry restores workflow",
+      "result": "pass"
+    },
+    {
+      "check": "profile edit persists and saved applicant state survives reload",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot browser-offline-state",
+      "result": "pass",
+      "kind": "synthetic-browser-offline",
+      "sha256": "dc96a871e2eb3b451d53db939b3ea92592ec006e805538bcc0225b5cc68ca5f3"
+    },
+    {
+      "check": "browser-only offline notification preserves last local applicant state and recovers",
+      "result": "pass"
+    },
+    {
+      "check": "fresh isolated browser context has no first synthetic user shortlist",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot injected-directory-outage",
+      "result": "pass",
+      "kind": "synthetic-ui-outage",
+      "sha256": "9923734d2e26ae5f39ff56675667811d7fa1ab624040bed85bf186d67024e6b8"
+    },
+    {
+      "check": "explicit synthetic 503 with no fake results, real retry, honest empty search",
+      "result": "pass"
+    },
+    {
+      "check": "landing 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot landing-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "7119121251d2e07ab267e9cedbe2fba8cba671469534e2ce0a204c3ecb6b81bf"
+    },
+    {
+      "check": "landing 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot landing-1280",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "4006ec9c233d6464b9eca817b46e26d83c7df8a716dab555889aabd21849fbbe"
+    },
+    {
+      "check": "landing 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot landing-768",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "94aa8421baa97fddccf42632e8ca10d92428355013e556ff1a368eaa06ee09a4"
+    },
+    {
+      "check": "landing 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot landing-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "21a3c78ba5339013a127fdc29d92ecc79351da89cdfbbdf7622d0b8e65279fb6"
+    },
+    {
+      "check": "onboarding 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot onboarding-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "73ed17cadbb9cb7d6a02a480442cafb5387a0e1bf8d9db04cf33a73168c20564"
+    },
+    {
+      "check": "onboarding 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "onboarding 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "onboarding 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot onboarding-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "9c1c551331858772cd602044abc7eb321b8d670cfaf17864382a20c64d90c9e2"
+    },
+    {
+      "check": "dashboard 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot dashboard-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "70eaf85cd45ba945d563fe9065bed1f30390b019b08684a1d8a60e19164f89f6"
+    },
+    {
+      "check": "dashboard 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "dashboard 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "dashboard 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot dashboard-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "fb5e8f51b8bb671c12c66f7f5d496f85a38acf11a7d99d351c890de4055113a1"
+    },
+    {
+      "check": "explorer 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot explorer-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "44fc7c1a3d6fc16642aa15e4d9d6b15ad8707044cecf73c11a646311b347f1ef"
+    },
+    {
+      "check": "explorer 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "explorer 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "explorer 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot explorer-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "2b6962a1a1982b4f11c15a7439d7dc5132150589dc15e5b238ccef1486047193"
+    },
+    {
+      "check": "directory 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot directory-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "291bc51b05e7d004541e5ca580c7b6d8b15dd0d3186ba138eed822bcf350d657"
+    },
+    {
+      "check": "directory 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot directory-1280",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "712f65b9812dbacf8576fb9b3b9167642b5a34c87399448d6cac99aa1d2ea129"
+    },
+    {
+      "check": "directory 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot directory-768",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "72fd7f6e851b22cc2e2404caff6674236fe9cf5ad146365d796dc73bbe649707"
+    },
+    {
+      "check": "directory 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot directory-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "3b9b8044e8f64aedafa6729fe6a82e0f043ec2e76291509edecbe568f6eb5735"
+    },
+    {
+      "check": "detail 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot detail-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "99d7cc4a70e04c93f188e35e1d4ca53a8e5dfbb48896b89ba4b5da48f4c7b808"
+    },
+    {
+      "check": "detail 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "detail 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "detail 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot detail-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "0c4a4085224adfbafcf0dd314466e5e609481d34e5a23cb5fbc26e679b1f44c1"
+    },
+    {
+      "check": "compare 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot compare-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "835869f0f1b252e5eae1ce28eadea42c5bf83c5d7c41234aa0d2f6c5f45c733e"
+    },
+    {
+      "check": "compare 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "compare 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "compare 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot compare-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "ee4ee748cf81ba8a9ed4474deea1cc63685f15a1ddcde535ecbf059c5080eaeb"
+    },
+    {
+      "check": "scholarships 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot scholarships-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "be3483d96fc50af7fe7c9b34077b32d69816cb526af1f1b816531bb6af7e5575"
+    },
+    {
+      "check": "scholarships 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "scholarships 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "scholarships 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot scholarships-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "c82c245c140da6fea412efed737a18e69401dba32dc7d8f2bfd5a305c74f59af"
+    },
+    {
+      "check": "advisor 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot advisor-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "ebba329758bed18fa2b5f834174633bff0722d99986139c070bab41dbabcdcbc"
+    },
+    {
+      "check": "advisor 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot advisor-1280",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "17b0046b240efbbeef8f98f4dc467d7da4c5a3769c14504142c926e34e6d21a6"
+    },
+    {
+      "check": "advisor 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot advisor-768",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "4d42c2435df1c342883bbb843e1286f9479ba8e47bd64998409d6ef4c966812a"
+    },
+    {
+      "check": "advisor 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot advisor-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "59e589baa249a95c468e97e8c00c65c60608e65e84ffe9bd46033a9cf6787ebc"
+    },
+    {
+      "check": "shortlist 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot shortlist-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "9044744e7a42c3d3a2dfb23182f93fd1b2e576c7ba122ca1f0401232cd2cfd53"
+    },
+    {
+      "check": "shortlist 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "shortlist 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "shortlist 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot shortlist-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "1d99fc16a54ebd6ac6f4dc7af29ed66032c2a5987f63b706cf48e10cd5d3af1c"
+    },
+    {
+      "check": "applications 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot applications-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "9bf6b182a4bf9791ec508d56324a1cc045095249478d155de6598b22b00ecffc"
+    },
+    {
+      "check": "applications 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot applications-1280",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "388212f6cbedb8c59b2725a96e3ccc007c6c803205d4a6258377df8f12816d97"
+    },
+    {
+      "check": "applications 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot applications-768",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "69699cbb4f8cbcdd46d2f037af359c5dd69aee68cdd6bf6aeaf3a6acdb4ba45b"
+    },
+    {
+      "check": "applications 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot applications-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "2d97787d74b52f322e34a72a0b837d241e495d682d1c92a433ac11262608df9a"
+    },
+    {
+      "check": "calendar 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot calendar-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "29026d97266c88960ec5e70ade00c28657ed27f8a764ee1a4dc7edd9de53cab0"
+    },
+    {
+      "check": "calendar 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "calendar 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "calendar 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot calendar-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "fc76c85e0aa9a90142aacbc7ca883862ee502b48719e4f1d69d466cde306ad0a"
+    },
+    {
+      "check": "settings 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot settings-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "4c7f52b9c8f86e85fd50f1003367865642eb9c2580ef6eba04481a761f88c0db"
+    },
+    {
+      "check": "settings 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "settings 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "settings 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot settings-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "b185d7c492d801fdb117b8af2e073b032025fa34f8e334cd34825efc35a4ae05"
+    },
+    {
+      "check": "reliability 1440px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot reliability-1440",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "a22078e3f56aa8ea318b57ee90569e18d455c5286a3cb79fd65266188dfc6c27"
+    },
+    {
+      "check": "reliability 1280px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "reliability 768px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "reliability 390px actual responsive heading and no page overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot reliability-390",
+      "result": "pass",
+      "kind": "actual-local-v3",
+      "sha256": "91752fe2b12c93eb22f2ffa417b61db3d4dbb7d4373322a89f130056c82b5cbd"
+    },
+    {
+      "check": "mobile workspace menu keyboard open and Escape close",
+      "result": "pass"
+    },
+    {
+      "check": "explicit deletion/reset of only synthetic test workspace verified",
+      "result": "pass"
+    }
+  ]
+}

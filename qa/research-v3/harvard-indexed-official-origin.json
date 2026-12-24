@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "research_implementation_sha256": "52432f24d0b83df5998a2c0361149b1e139cc5a6be79f00be46a467eba326ca8",
+  "reviewed_seed_sha256": "147c56059640f6c59b2c4814200c7704e04e748f2c51a2818084e3ede1b22ffa",
+  "v2_seed_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "sdk_versions": {
+    "fi-instrumentation-otel": "1.5.2",
+    "agent-learning-kit": "0.3.8"
+  },
+  "checked_at": "2026-12-24T05:57:41.855053Z",
+  "scope": "compiled_global_catalog_workflow",
+  "public_deployment_tested": false,
+  "source_network_requested": true,
+  "synthetic_input": true,
+  "paid_provider_calls": 0,
+  "hosted_tracing": false,
+  "university_id": "ror:03vek6s52",
+  "program_id": null,
+  "topic": "language",
+  "status": "partial",
+  "steps": [
+    {
+      "step": "interpret",
+      "status": "planned",
+      "detail": "The question and the structured profile were compared locally.",
+      "span_id": "7a0524d0422fae2b"
+    },
+    {
+      "step": "scope",
+      "status": "scoped",
+      "detail": "Bound to the selected catalog institution; program and intake scopes are checked separately.",
+      "span_id": "706bc9bc0361dd5d"
+    },
+    {
+      "step": "retrieve",
+      "status": "not_verified",
+      "detail": "Only approved public pages were requested. Failures and redirects do not verify source content.",
+      "span_id": "ee653f57c27eaa9b"
+    },
+    {
+      "step": "extract",
+      "status": "no_evidence",
+      "detail": "Literal observations, previously reviewed context and approved program rules remain distinct.",
+      "span_id": "4b199de8f77b1442"
+    },
+    {
+      "step": "verify",
+      "status": "checked",
+      "detail": "Reviewed contradictions, differing scopes and changed page bytes are not resolved by guesswork.",
+      "span_id": "e05fcfea520e5351"
+    },
+    {
+      "step": "compare",
+      "status": "checked",
+      "detail": "Only the existing reviewed program engine can emit a published criterion as met or unmet; a ranking is never an admission probability.",
+      "span_id": "08e828a84d3bd7d7"
+    },
+    {
+      "step": "recommend",
+      "status": "prepared",
+      "detail": "Next steps are grounded in missing or conflicting evidence, not admission guarantees.",
+      "span_id": "d19e88121fbf79cc"
+    },
+    {
+      "step": "evaluate",
+      "status": "passed",
+      "detail": "Genuine local Future AGI output checks passed; this does not verify factual freshness.",
+      "span_id": "e29cc548a292bdb5"
+    }
+  ],
+  "source_checks": [
+    {
+      "url": "https://www.harvard.edu",
+      "authority": "ror_registry_website",
+      "checked_at": "2026-12-24T05:57:31.233567Z",
+      "status": "dns_unavailable",
+      "attempts": 0,
+      "http_status": null,
+      "version": null,
+      "snapshot_id": null,
+      "fact_freshness": "not_assessed",
+      "requires_review_after_change": false,
+      "cache_hit": false,
+      "span_id": "83e5146c1e679433"
+    }
+  ],
+  "evidence": [],
+  "findings": [
+    {
+      "topic": "language",
+      "status": "unknown",
+      "detail": "No applicable reviewed requirement was found for this topic, program and intake. Missing evidence does not waive a requirement.",
+      "evidence_ids": [],
+      "basis": "no_supported_rule"
+    }
+  ],
+  "next_steps": [
+    "Open the official university admissions site and locate the exact program and intake.",
+    "Add your test type and section scores, then rerun once the exact program rule is reviewed.",
+    "Ask the admissions office the unresolved questions below. No inquiry has been sent."
+  ],
+  "clarification_questions": [
+    "Which English test, version and overall/component scores apply to this exact intake?"
+  ],
+  "trace": {
+    "id": "e00a0e44dbca30f68b6abd134cf6fa4c",
+    "mode": "future_agi_local_memory",
+    "hosted": false,
+    "sdk": "fi-instrumentation-otel",
+    "spans": [
+      {
+        "name": "research.interpret",
+        "status": "planned",
+        "attributes": {
+          "research.status": "planned",
+          "research.evidence_count": 0,
+          "research.source_count": 0
+        },
+        "span_id": "7a0524d0422fae2b",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.scope",
+        "status": "scoped",
+        "attributes": {
+          "research.status": "scoped",
+          "research.evidence_count": 0,
+          "research.source_count": 0
+        },
+        "span_id": "706bc9bc0361dd5d",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.source_check",
+        "status": "dns_unavailable",
+        "attributes": {
+          "research.status": "dns_unavailable",
+          "research.attempts": 0,
+          "research.cache_hit": false
+        },
+        "span_id": "83e5146c1e679433",
+        "parent_id": "ee653f57c27eaa9b"
+      },
+      {
+        "name": "research.retrieve",
+        "status": "not_verified",
+        "attributes": {
+          "research.status": "not_verified",
+          "research.evidence_count": 0,
+          "research.source_count": 1
+        },
+        "span_id": "ee653f57c27eaa9b",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.extract",
+        "status": "no_evidence",
+        "attributes": {
+          "research.status": "no_evidence",
+          "research.evidence_count": 0,
+          "research.source_count": 1
+        },
+        "span_id": "4b199de8f77b1442",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.verify",
+        "status": "checked",
+        "attributes": {
+          "research.status": "checked",
+          "research.evidence_count": 0,
+          "research.source_count": 1
+        },
+        "span_id": "e05fcfea520e5351",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.compare",
+        "status": "checked",
+        "attributes": {
+          "research.status": "checked",
+          "research.evidence_count": 0,
+          "research.source_count": 1
+        },
+        "span_id": "08e828a84d3bd7d7",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.recommend",
+        "status": "prepared",
+        "attributes": {
+          "research.status": "prepared",
+          "research.evidence_count": 0,
+          "research.source_count": 1
+        },
+        "span_id": "d19e88121fbf79cc",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "research.evaluate",
+        "status": "passed",
+        "attributes": {
+          "research.status": "passed",
+          "research.evidence_count": 0,
+          "research.source_count": 1
+        },
+        "span_id": "e29cc548a292bdb5",
+        "parent_id": "a35076e38ae4c70a"
+      },
+      {
+        "name": "global.research",
+        "status": "completed",
+        "attributes": {},
+        "span_id": "a35076e38ae4c70a",
+        "parent_id": null
+      }
+    ]
+  },
+  "evaluation": {
+    "mode": "future_agi_alk_local_equals",
+    "hosted": false,
+    "engine": "local",
+    "checks": [
+      {
+        "name": "citation_ids_exist",
+        "passed": true
+      },
+      {
+        "name": "sources_are_approved",
+        "passed": true
+      },
+      {
+        "name": "decisions_require_reviewed_program_rules",
+        "passed": true
+      },
+      {
+        "name": "no_admission_or_funding_guarantee",
+        "passed": true
+      },
+      {
+        "name": "freshness_not_implicitly_verified",
+        "passed": true
+      }
+    ],
+    "passed": 5,
+    "total": 5,
+    "scope": "Output invariants for this job, not an independent benchmark or a freshness score."
+  },
+  "limitations": [
+    "A source observation is not an admissions decision. Indexed institutions are not verified programs.",
+    "No application is submitted and no paid model is called. Reviewer snapshots are not proof of live freshness."
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "universities": [
+    {
+      "university_id": "ror:05a28rw58",
+      "university_name": "ETH Zürich",
+      "sources": [
+        {
+          "url": "https://inf.ethz.ch/studies/bachelor.html",
+          "title": "Bachelor's Programme — Department of Computer Science",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "Bachelor's programme in Computer Science",
+          "degree": "bachelor",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "language",
+              "excerpt": "The language of instruction at the beginning of the study programme is German.",
+              "locator": "Overview, departmental programme description",
+              "fact": "Instruction initially in German; English-taught courses increase in the second year. This is not an English-only bachelor route."
+            }
+          ],
+          "program_id": "ethz-bsc-cs",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://ethz.ch/en/studies/bachelor/application/non-swiss-matriculation-certificate/language-requirements.html",
+          "title": "Language requirements",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "Bachelor's programme in Computer Science",
+          "degree": "bachelor",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "language",
+              "excerpt": "The German C1 language certificate must be submitted by the application deadline (=31 March) at the latest.",
+              "locator": "When should the language certificate be submitted?",
+              "fact": "For applicants needing proof of German, recognized C1 certification is due by March 31; listed waivers and certificate validity rules apply.",
+              "scope_note": "Non-Swiss matriculation certificate route; do not infer whether a waiver applies."
+            }
+          ],
+          "program_id": "ethz-bsc-cs",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://ethz.ch/en/studies/bachelor/application/non-swiss-matriculation-certificate/how-to-apply.html",
+          "title": "Application process — applicants with non-Swiss certificates",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "Bachelor's programme in Computer Science",
+          "degree": "bachelor",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "deadline",
+              "excerpt": "from 1 December to 31 March, 23:59 Central European Time",
+              "locator": "Application period",
+              "fact": "Annual application window for specified non-Swiss certificate route: Dec 1 to Mar 31, 23:59 CET."
+            },
+            {
+              "claim_type": "education",
+              "excerpt": "The current ETH admission requirements are country- and certificate-specific.",
+              "locator": "Admission prerequisites",
+              "fact": "Recognition depends on the specific credential and country; a generic diploma does not determine eligibility."
+            }
+          ],
+          "program_id": "ethz-bsc-cs",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://ethz.ch/en/studies/bachelor/application/non-swiss-matriculation-certificate/eth-entrance-examination.html",
+          "title": "ETH Entrance examination",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "Bachelor's programme in Computer Science",
+          "degree": "bachelor",
+          "intake": "2027-autumn",
+          "evidence": [
+            {
+              "claim_type": "entrance",
+              "excerpt": "If you must sit an entrance examination, you can only enter in Autumn 2028 – after passing the examination.",
+              "locator": "Registering for the ETH entrance examination",
+              "fact": "Autumn 2027 is possible only for certificates satisfying admission without the entrance exam. If ETH requires an exam, earliest entry is Autumn 2028 after passing.",
+              "scope_note": "Scoped alternative route, not a contradiction."
+            }
+          ],
+          "program_id": "ethz-bsc-cs",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://ethz.ch/students/en/studies/financial/tuition-fees.html",
+          "title": "Tuition fees — Student portal",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "Bachelor's programme in Computer Science",
+          "degree": "bachelor",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "tuition",
+              "excerpt": "Simple tuition fee: CHF 730 / semester",
+              "locator": "Group 1 (updated 19 November 2025)",
+              "fact": "CHF 730 tuition per semester for defined group 1; eligibility depends on official fee-group assignment."
+            },
+            {
+              "claim_type": "tuition",
+              "excerpt": "Threefold tuition fee: CHF 2190 / semester",
+              "locator": "Group 2",
+              "fact": "CHF 2,190 tuition per semester for group 2, assessed by ETH. Other compulsory semester charges are separate.",
+              "scope_note": "Different official fee groups, not conflicting values."
+            }
+          ],
+          "program_id": "ethz-bsc-cs",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/engineering-sciences/mechanical-engineering.html",
+          "title": "Bachelor Mechanical Engineering",
+          "checked_at": "2026-12-24T05:49:00Z",
+          "method": "official_search_cache",
+          "program_id": "ethz-bsc-mechanical",
+          "discipline": "engineering",
+          "program_name": "Bachelor's programme in Mechanical Engineering",
+          "degree": "bachelor",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "program",
+              "excerpt": "Bachelor's degree program (180 credits)",
+              "locator": "Bachelor's degree programme",
+              "fact": "Official programme listing: mechanical engineering bachelor's degree, 180 credits. Duration/components documented; programme-specific admission requirements not independently confirmed."
+            }
+          ]
+        },
+        {
+          "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/environmental-sciences.html",
+          "title": "Bachelor Environmental Sciences",
+          "checked_at": "2026-12-24T05:49:00Z",
+          "method": "official_search_cache",
+          "program_id": "ethz-bsc-environment",
+          "discipline": "natural_sciences",
+          "program_name": "Bachelor's programme in Environmental Sciences",
+          "degree": "bachelor",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "program",
+              "excerpt": "Bachelor's degree programme (180 credits)",
+              "locator": "Bachelor's degree programme",
+              "fact": "Official listing confirms an environmental sciences bachelor programme, 180 credits. No claim of intake or eligibility."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "university_id": "ror:052gg0110",
+      "university_name": "University of Oxford",
+      "sources": [
+        {
+          "url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science",
+          "title": "MSc in Advanced Computer Science — 2027–28 entry",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "MSc in Advanced Computer Science",
+          "degree": "master",
+          "intake": "2027-autumn",
+          "evidence": [
+            {
+              "claim_type": "education",
+              "excerpt": "first-class undergraduate degree with honours in computer science or mathematics",
+              "locator": "Entry requirements — degree-level qualifications",
+              "fact": "Normally a UK first-class honours undergraduate degree in mathematics or computer science, or institution-assessed equivalent."
+            },
+            {
+              "claim_type": "language",
+              "excerpt": "IELTS Academic",
+              "locator": "Entry requirements — English proficiency, Higher level table",
+              "fact": "Published IELTS Academic minimum overall 7.5 and each component 7.0; some applicants qualify for a waiver. TOEFL taken from 21 January 2026 is currently not accepted pending review."
+            },
+            {
+              "claim_type": "deadline",
+              "excerpt": "Wednesday, 6 January, 2027",
+              "locator": "Application deadlines, 2027–28 entry",
+              "fact": "Final application deadline 6 Jan 2027, 12:00 midday UK time, for 2027–28; confirm before application."
+            },
+            {
+              "claim_type": "tuition",
+              "excerpt": "Overseas £46,350",
+              "locator": "Funding and costs — annual course fees table (2027–28)",
+              "fact": "Overseas annual course fee GBP 46,350; Home GBP 20,100. Fee status must be assessed; tuition excludes living expenses."
+            },
+            {
+              "claim_type": "living_costs",
+              "excerpt": "£1,475 and £2,175",
+              "locator": "Living costs for full-time study — 2027–28",
+              "fact": "Estimated living costs for one full-time single student GBP 1,475–2,175/month, not tuition or proof of funds."
+            },
+            {
+              "claim_type": "scholarship",
+              "excerpt": "Most scholarships",
+              "locator": "Funding and costs — scholarships",
+              "fact": "If applied by the January deadline and offered a place, applicant is considered for Oxford scholarships. Some need separate applications. No award or amount is assured."
+            }
+          ],
+          "program_id": "oxford-msc-advanced-cs",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-economics-development",
+          "title": "MSc in Economics for Development — 2027–28 entry",
+          "checked_at": "2026-12-24T05:49:00Z",
+          "method": "official_search_cache",
+          "program_id": "oxford-msc-economics-development",
+          "discipline": "social_sciences",
+          "program_name": "MSc in Economics for Development",
+          "degree": "master",
+          "intake": "2027-autumn",
+          "evidence": [
+            {
+              "claim_type": "education",
+              "excerpt": "two years of full-time study at university level of economics courses",
+              "locator": "Entry requirements, degree-level qualifications",
+              "fact": "Minimum equivalent two years of economics study at university level; finance/management and other similar courses don't count. Normally first-class or very strong upper second-class economics degree or equivalent."
+            },
+            {
+              "claim_type": "entrance",
+              "excerpt": "within the last 5 years",
+              "locator": "Entry requirements — GRE General Test scores",
+              "fact": "GRE within last five years for applicants without a UK or Republic of Ireland undergraduate/postgraduate degree; no published minimum GRE score."
+            },
+            {
+              "claim_type": "deadline",
+              "excerpt": "26 January 2027",
+              "locator": "Application deadlines",
+              "fact": "Final deadline for 2027–28: January 26, 2027 at 12:00 midday UK time."
+            },
+            {
+              "claim_type": "tuition",
+              "excerpt": "Overseas £43,150",
+              "locator": "Funding and costs — annual 2027–28 course fees",
+              "fact": "Overseas GBP 43,150; Home GBP 33,940 annual course fees. Fee status must be determined by institution; living costs excluded."
+            },
+            {
+              "claim_type": "language",
+              "excerpt": "IELTS Academic",
+              "locator": "Entry requirements — English table",
+              "fact": "Higher standard IELTS Academic 7.5 overall, 7.0 minimum each component. Waivers can apply."
+            }
+          ]
+        },
+        {
+          "url": "https://www.ox.ac.uk/admissions/graduate/courses/mst-ancient-history",
+          "title": "MSt in Ancient History — 2027–28 entry",
+          "checked_at": "2026-12-24T05:49:00Z",
+          "method": "official_search_cache",
+          "program_id": "oxford-mst-ancient-history",
+          "discipline": "arts_humanities",
+          "program_name": "MSt in Ancient History",
+          "degree": "master",
+          "intake": "2027-autumn",
+          "evidence": [
+            {
+              "claim_type": "education",
+              "excerpt": "substantial course components in the area of ancient history",
+              "locator": "Entry requirements — degree-level qualifications",
+              "fact": "Normally UK first-class or strong upper-second honours in Classics or a related degree with substantial ancient-history content, or equivalent."
+            },
+            {
+              "claim_type": "deadline",
+              "excerpt": "5 January 2027",
+              "locator": "Application deadlines",
+              "fact": "Final deadline 5 Jan 2027, 12:00 midday UK time."
+            },
+            {
+              "claim_type": "language",
+              "excerpt": "IELTS Academic",
+              "locator": "Entry requirements — English table",
+              "fact": "Higher level IELTS Academic 7.5 overall, 7.0 per component; waivers may apply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "university_id": "ror:042nb2s44",
+      "university_name": "Massachusetts Institute of Technology",
+      "sources": [
+        {
+          "url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/",
+          "title": "Admission Process — MIT EECS",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "EECS doctoral programme (PhD)",
+          "degree": "phd",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "program",
+              "excerpt": "doctoral program only",
+              "locator": "Admission Process, paragraph 1",
+              "fact": "External graduate application is for the EECS doctoral programme; no standalone terminal master's admission route."
+            },
+            {
+              "claim_type": "deadline",
+              "excerpt": "graduate admission in September 2026",
+              "locator": "Admission Process, paragraph 2",
+              "fact": "Page associates graduate admission with September 2026 but lists a later December 1, 2026 deadline; intended start year is not reliably determined."
+            },
+            {
+              "claim_type": "deadline",
+              "excerpt": "The deadline for submitting completed applications is December 1, 2026.",
+              "locator": "Admission Process, paragraph 2",
+              "fact": "Do not convert this published deadline into a next-cycle 2027 deadline or claim applications are open; confirm actual next cycle."
+            }
+          ],
+          "issue": {
+            "type": "source_conflict",
+            "note": "The same official paragraph lists an application opening and intended commencement in 2026 but a completed application deadline in December 2026. Timing and intake require clarification; no 2027 deadline inferred."
+          },
+          "program_id": "mit-eecs-phd",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/graduate-admissions-faqs/",
+          "title": "Graduate Admissions FAQs — MIT EECS",
+          "checked_at": "2026-12-24T05:47:13Z",
+          "method": "official_search_cache",
+          "program_name": "EECS doctoral programme (PhD)",
+          "degree": "phd",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "education",
+              "excerpt": "earned a Bachelor’s degree by the time they register in EECS",
+              "locator": "FAQ 1 — eligibility",
+              "fact": "Completed bachelor's degree by registration and a strong relevant technical background are expected. No admission guarantee."
+            },
+            {
+              "claim_type": "application_fee",
+              "excerpt": "requires a fee of $90 US dollars",
+              "locator": "FAQ 19 — application fee",
+              "fact": "Published processing fee USD 90; eligible applicants may separately request a waiver. This is not tuition or a bank balance."
+            },
+            {
+              "claim_type": "scholarship",
+              "excerpt": "assuming satisfactory progress",
+              "locator": "FAQ 17 — PhD funding",
+              "fact": "Programme funding for admitted doctoral students is conditioned on satisfactory research/academic progress; support decisions follow admission. Not an award before admission."
+            }
+          ],
+          "program_id": "mit-eecs-phd",
+          "discipline": "computer_science"
+        },
+        {
+          "url": "https://be.mit.edu/graduate-program/how-do-i-apply/",
+          "title": "How Do I Apply? — MIT Department of Biological Engineering",
+          "checked_at": "2026-12-24T05:49:00Z",
+          "method": "official_search_cache",
+          "program_id": "mit-be-phd",
+          "discipline": "engineering",
+          "program_name": "Biological Engineering doctoral programme (PhD)",
+          "degree": "phd",
+          "intake": null,
+          "evidence": [
+            {
+              "claim_type": "entrance",
+              "excerpt": "does not require the standardized Graduate Record Examination (GRE) test",
+              "locator": "Admissions preparation",
+              "fact": "GRE is optional for MIT Biological Engineering doctoral admission; submitted scores may still be considered. Do not apply the EECS-specific policies to this programme."
+            },
+            {
+              "claim_type": "language",
+              "excerpt": "IELTS: Overall band ≥ 7",
+              "locator": "English Language Testing Requirements — accepted tests",
+              "fact": "The page lists IELTS overall >=7, TOEFL iBT >=100 and DET >=135; international applicants may qualify for waivers; no component thresholds inferred."
+            },
+            {
+              "claim_type": "application_fee",
+              "excerpt": "payment of $90",
+              "locator": "How to apply, application components",
+              "fact": "Application fee USD 90, waiver information linked by institution; not tuition."
+            },
+            {
+              "claim_type": "deadline",
+              "excerpt": "by 23:59, EST, December 1",
+              "locator": "How to apply, application deadline",
+              "fact": "Recurring deadline Dec 1 at 23:59 Eastern Standard Time shown without a specific calendar year; confirm next cycle before acting."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

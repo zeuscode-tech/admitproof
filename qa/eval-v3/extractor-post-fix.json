@@ -1,0 +1,38 @@
+{
+  "scope": "Synthetic extraction test only; no official network call or real person",
+  "utc": "2026-12-24T05:51:16.042990+00:00",
+  "extractor_sha256": "122f5843cebc5bc007266defbeea556ec88d3c89bea9f53b2432492dd56c3206",
+  "cases": [
+    {
+      "id": "terminal-punctuation",
+      "input_synthetic_html": "<p>2027 intake: IELTS Academic 6.5.</p>",
+      "expected": [
+        "IELTS Academic 6.5"
+      ],
+      "actual": [
+        "IELTS Academic 6.5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "contradiction",
+      "input_synthetic_html": "<p>2027 intake: IELTS Academic 6.0.</p><p>2027 intake: IELTS Academic 7.0.</p>",
+      "expected": [
+        "IELTS Academic 6.0",
+        "IELTS Academic 7.0"
+      ],
+      "actual": [
+        "IELTS Academic 6.0",
+        "IELTS Academic 7.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "invalid-precision",
+      "input_synthetic_html": "<p>2027 intake: IELTS Academic 6.25.</p>",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ]
+}
