@@ -1,0 +1,70 @@
+{
+  "oracle_sha256": "79cfea564ab70c48ea37080398fb4ea9e21202955fb6155cb1c3b8fe6e16a991",
+  "dataset_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+  "utc": "2026-12-24T05:56:29.337488+00:00",
+  "verification": "Independent local source mapping; no network/live reachability claim",
+  "workbook_original_verified": true,
+  "metadata_extract_bytes_match_original": true,
+  "workbook_entries": 3049,
+  "ranked_entries": 1000,
+  "supplementary_entries": 53,
+  "distinct_institution_ids": 1053,
+  "ranked_countries": 69,
+  "all_countries": 122,
+  "ranked_publications_first_last": [
+    40968,
+    2147
+  ],
+  "source_hashes": {
+    "workbook_sha256": "7a849143d8c24f58ecdfe0562cc521c0e81b7297a11679a6719f24930ef7bed9",
+    "top_snapshot_sha256": "243e48bde0137339129b700f6c82fc2e0c0be0399990c5fc18ad8fbdc38ba94a",
+    "supplement_sha256": "a066eadfe3f97a557b6106d96990aefb271a307fb36bba23be7344b21915a06b",
+    "ror_subset_sha256": "550abcf3026c62571cb890f31a4b2487a4f8bd77d98ef597ee5b699a73149158"
+  },
+  "all_row_rank_identity_country_coordinate_checks": "PASS",
+  "website_coverage": {
+    "ranked_non_null": 997,
+    "all_non_null": 1049,
+    "missing": [
+      {
+        "rank": 274,
+        "id": "ror:00892tw58",
+        "name": "University of Adelaide",
+        "registry_status": "inactive",
+        "supplementary": false
+      },
+      {
+        "rank": 464,
+        "id": "ror:030847t23",
+        "name": "Universiti Teknologi MARA System",
+        "registry_status": "inactive",
+        "supplementary": false
+      },
+      {
+        "rank": 691,
+        "id": "ror:01p93h210",
+        "name": "University of South Australia",
+        "registry_status": "inactive",
+        "supplementary": false
+      },
+      {
+        "rank": 2959,
+        "id": "ror:04vy5s568",
+        "name": "University of Zulia",
+        "registry_status": "active",
+        "supplementary": true
+      }
+    ],
+    "inactive_historical_links": [],
+    "manually_reviewed_nonregistry": [],
+    "live_reachability_not_verified": true
+  },
+  "statuses": {
+    "CAT-01": "PASS",
+    "CAT-02": "PASS",
+    "CAT-03": "PASS",
+    "CAT-04": "PASS",
+    "CAT-05": "BLOCKED_EXTERNAL"
+  },
+  "limitations": "Rank by published research indicator, not teaching or admission quality. ROR links and locations are metadata rather than live admissions evidence. Inactive historical or missing registry URLs remain explicit; separate primary-source/manual provenance for any override. GeoNames coordinate attribution CC BY 4.0."
+}

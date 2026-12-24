@@ -1,0 +1,155 @@
+{
+  "scope": "independent live ASGI request handling on real indexed data + isolated synthetic applicant sessions; no external network or public deployment",
+  "oracle_sha256": "79cfea564ab70c48ea37080398fb4ea9e21202955fb6155cb1c3b8fe6e16a991",
+  "dataset_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+  "compiled_global_sha256": "d06d83923844c78075a3fb6f24ea8e00754f40d40e5c20312625ba7ec2471d18",
+  "compiled_legacy_sha256": "1f5de7a9b49ade433c3867eb7b73a12003632aa85d4479c52d855959da24ae42",
+  "utc": "2026-12-24T06:08:58.383156+00:00",
+  "catalogues_unchanged": true,
+  "network_attempts": 0,
+  "groups_passed": 9,
+  "groups_total": 9,
+  "checks": [
+    {
+      "ids": [
+        "CAT-08"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "ranked": 1000,
+        "supplementary": 53,
+        "countries": 122,
+        "verified_programs": 5,
+        "partial_programs": 8,
+        "registry_websites": 1049
+      }
+    },
+    {
+      "ids": [
+        "SEARCH-01",
+        "SEARCH-02"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "rows_reconciled": 1000,
+        "supplement": 53,
+        "invalid_boundary_rejections": 4
+      }
+    },
+    {
+      "ids": [
+        "CAT-09",
+        "SEARCH-03",
+        "SEARCH-04",
+        "SEARCH-05",
+        "SEARCH-06",
+        "SEARCH-07"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "known_country_count": 39,
+        "unicode_queries": 3,
+        "rank_range": 50,
+        "combined_results": 4,
+        "documented_level_university_counts": {
+          "bachelor": 6,
+          "master": 1,
+          "phd": 1
+        }
+      }
+    },
+    {
+      "ids": [
+        "CAT-10"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "map_all": 1053,
+        "map_top": 1000,
+        "missing_coordinates": 0
+      }
+    },
+    {
+      "ids": [
+        "MATCH-02",
+        "MATCH-03",
+        "MATCH-04",
+        "MATCH-05",
+        "PROFILE-04"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "compared": 3,
+        "decisive_and_contextual_reference_checks": 26,
+        "strict_threshold_and_scope_change": "passed",
+        "vocational_equivalence": "unknown"
+      }
+    },
+    {
+      "ids": [
+        "PROFILE-02",
+        "PROFILE-03",
+        "MATCH-01"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "recommendation_count": 2,
+        "invalid_profile_rejections": 3,
+        "zero_budget_distinct": "passed"
+      }
+    },
+    {
+      "ids": [
+        "MONEY-01",
+        "MONEY-02",
+        "MONEY-03",
+        "MONEY-04",
+        "MONEY-05",
+        "MONEY-06"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "typed_finance_rows": 8,
+        "conflicting_allowances": 2,
+        "within_budget_rows": 1,
+        "no_fx_or_total_cost": "passed"
+      }
+    },
+    {
+      "ids": [
+        "PROFILE-01",
+        "PROFILE-05",
+        "APP-01",
+        "APP-02",
+        "APP-03",
+        "APP-05",
+        "APP-06",
+        "APP-07",
+        "APP-08"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "synthetic_sessions": 2,
+        "profile_persistence": "pass",
+        "source_checklist_progress": "pass",
+        "calendar_source_date": "pass",
+        "export": "pass",
+        "isolation_and_reset": "pass",
+        "manual_due_date": "not provided by backend contract; published dates only"
+      }
+    },
+    {
+      "ids": [
+        "SEC-02"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "cross_site_mutation": "403",
+        "oversized_body": "413",
+        "unknown_university": "404",
+        "arbitrary_research_url": "422",
+        "malformed_json": "422"
+      }
+    }
+  ]
+}

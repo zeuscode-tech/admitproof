@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-12-24",
+  "scope": "First-year international English-taught computer science, autumn 2027, named routes only. The public sources were inspected through the search browser; publisher origin freshness was not attested.",
+  "money": [
+    {
+      "id": "v3.sjtu.living",
+      "program": "sjtu-gc-cst",
+      "kind": "living_expenses",
+      "amount": "3000",
+      "currency": "CNY",
+      "period": "month",
+      "source_id": "sj_gcfees",
+      "locator": "Estimated Tuition and Fees (2027) / Living Expenses",
+      "note": "Monthly estimate only; dormitory, tuition, books and insurance are listed separately.",
+      "status": "estimate"
+    },
+    {
+      "id": "v3.sjtu.appfee",
+      "program": "sjtu-gc-cst",
+      "kind": "application_fee",
+      "amount": "75",
+      "currency": "USD",
+      "period": "per_application",
+      "source_id": "sj_gcfees",
+      "locator": "Application Fee",
+      "note": "Non-refundable application fee.",
+      "status": "verified"
+    },
+    {
+      "id": "v3.nwpu.appfee",
+      "program": "nwpu-cst",
+      "kind": "application_fee",
+      "amount": "600",
+      "currency": "CNY",
+      "period": "per_application",
+      "source_id": "npu_guide",
+      "locator": "§5 step 2 and §6 fee schedule",
+      "note": "Use the listed CNY amount. No exchange rate has been inferred.",
+      "status": "verified"
+    },
+    {
+      "id": "v3.jnu.appfee",
+      "program": "jnu-cst",
+      "kind": "application_fee",
+      "amount": "500",
+      "currency": "CNY",
+      "period": "per_application",
+      "source_id": "jn_guide",
+      "locator": "§5.3 Other Costs, and fee approval note",
+      "note": "Non-refundable; the 2027 schedule is subject to final fee approval.",
+      "status": "provisional"
+    },
+    {
+      "id": "v3.buaa.appfee",
+      "program": "buaa-cst",
+      "kind": "application_fee",
+      "amount": "400",
+      "currency": "CNY",
+      "period": "per_application",
+      "source_id": "bh_guide",
+      "locator": "§4 Duration and Fees / Application fee",
+      "note": "Non-refundable. Separate from tuition or a deposit certificate.",
+      "status": "verified"
+    },
+    {
+      "id": "v3.ujs.living",
+      "program": "ujs-cst",
+      "kind": "living_expenses",
+      "amount": "1000",
+      "currency": "CNY",
+      "period": "month",
+      "source_id": "js_prog",
+      "locator": "Fee Structure / Living expenses",
+      "note": "Approximate monthly living expenses; accommodation and other charges are listed separately.",
+      "status": "estimate"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "v3.buaa.talent",
+      "funder_id": "beihang-outstanding-talents",
+      "name": "Beihang Outstanding Talents Scholarship",
+      "program": "buaa-cst",
+      "source_id": "bh_guide",
+      "locator": "§5 Scholarships / Outstanding Talents row; §3 steps 2–3",
+      "deadline": "2027-04-30",
+      "application_url": "https://admission.buaa.edu.cn/",
+      "documents": [
+        "School recommendation supporting an application for this award"
+      ],
+      "requirements": [
+        "Graduating from high school in the current year",
+        "School recommendation and excellent academic and assessment records",
+        "Meet the university's 2027 undergraduate requirements"
+      ],
+      "note": "Competitive; the university judges merit. Apply with the admission materials.",
+      "condition": "manual"
+    },
+    {
+      "id": "v3.buaa.freshman",
+      "funder_id": "beihang-international-freshmen",
+      "name": "Beihang International Freshman Scholarship",
+      "program": "buaa-cst",
+      "source_id": "bh_guide",
+      "locator": "§5 Scholarships / International Students (Freshmen) row; §3 step 2",
+      "deadline": "2027-04-30",
+      "application_url": "https://admission.buaa.edu.cn/",
+      "documents": [],
+      "requirements": [
+        "Meet the undergraduate entry criteria",
+        "Strong school record and successful admission assessment"
+      ],
+      "note": "Partial or full tuition waiver is possible; no tier or award is predetermined.",
+      "condition": "manual"
+    },
+    {
+      "id": "v3.buaa.bilateral",
+      "funder_id": "csc-bilateral",
+      "name": "CSC Bilateral Program (Type A)",
+      "program": "buaa-cst",
+      "source_id": "bh_guide",
+      "locator": "§5 Scholarships / Type A language restriction",
+      "deadline": null,
+      "application_url": null,
+      "documents": [],
+      "requirements": [
+        "A Chinese-taught major at Beihang"
+      ],
+      "note": "The reviewed Computer Science route is taught in English, so this fund does not cover this route.",
+      "condition": "excluded_route"
+    },
+    {
+      "id": "v3.nwpu.bilateral",
+      "funder_id": "csc-bilateral",
+      "name": "CSC Bilateral Program (Type A)",
+      "program": "nwpu-cst",
+      "source_id": "npu_guide",
+      "locator": "§7 and appendix / eligible starred majors",
+      "deadline": null,
+      "application_url": null,
+      "documents": [],
+      "requirements": [
+        "A designated major eligible for this funding route"
+      ],
+      "note": "The reviewed English Computer Science route lacks the required star in the major list.",
+      "condition": "excluded_route"
+    },
+    {
+      "id": "v3.nwpu.president",
+      "funder_id": "npu-presidential",
+      "name": "NPU Presidential Scholarship",
+      "program": "nwpu-cst",
+      "source_id": "npu_guide",
+      "locator": "§7 Freshman Scholarship and selection results",
+      "deadline": null,
+      "application_url": null,
+      "documents": [],
+      "requirements": [
+        "Freshman selection and an institutional merit assessment; continuing awards are reviewed annually"
+      ],
+      "note": "Several award tiers exist. The program page does not establish a personal entitlement.",
+      "condition": "manual"
+    },
+    {
+      "id": "v3.jnu.guangdong",
+      "funder_id": "guangdong-international-students",
+      "name": "Guangdong Provincial Government Scholarship",
+      "program": "jnu-cst",
+      "source_id": "jn_guide",
+      "locator": "§6.2 Guangdong Provincial Government Scholarship",
+      "deadline": null,
+      "application_url": null,
+      "documents": [],
+      "requirements": [
+        "Incoming applicant; university assessment of excellence"
+      ],
+      "note": "The guide lists CNY 10,000 toward the first year for selected students; apply to Jinan. No separate cutoff or list of documents is established here.",
+      "condition": "manual",
+      "published_benefits": [
+        {
+          "amount": "10000",
+          "currency": "CNY",
+          "period": "first_academic_year",
+          "guaranteed": false
+        }
+      ]
+    },
+    {
+      "id": "v3.sjtu.municipal",
+      "funder_id": "shanghai-government",
+      "name": "Shanghai Government Scholarship",
+      "program": "sjtu-gc-cst",
+      "source_id": "sj_gcfees",
+      "locator": "Scholarships (2027), item 2 and scholarship table",
+      "deadline": null,
+      "application_url": "https://apply.sjtu.edu.cn/",
+      "documents": [],
+      "requirements": [
+        "Select scholarship consideration on the SJTU online application",
+        "No simultaneous scholarship awards as specified by the university"
+      ],
+      "note": "Follow the official admissions guide for the first-stage application. Residence and IELTS do not decide an award. First-class housing figures disagree.",
+      "condition": "manual"
+    },
+    {
+      "id": "v3.sjtu.university",
+      "funder_id": "sjtu-university",
+      "name": "SJTU Scholarship",
+      "program": "sjtu-gc-cst",
+      "source_id": "sj_gcfees",
+      "locator": "Scholarships (2027), item 2 and scholarship table",
+      "deadline": null,
+      "application_url": "https://apply.sjtu.edu.cn/",
+      "documents": [],
+      "requirements": [
+        "Select scholarship consideration on the SJTU online application",
+        "No simultaneous scholarship awards as specified by the university"
+      ],
+      "note": "The institution selects recipients. A conflicting allowance is not counted toward tuition.",
+      "condition": "manual"
+    }
+  ]
+}

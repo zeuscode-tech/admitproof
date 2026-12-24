@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "research_implementation_sha256": "52432f24d0b83df5998a2c0361149b1e139cc5a6be79f00be46a467eba326ca8",
+  "reviewed_seed_sha256": "147c56059640f6c59b2c4814200c7704e04e748f2c51a2818084e3ede1b22ffa",
+  "v2_seed_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "sdk_versions": {
+    "fi-instrumentation-otel": "1.5.2",
+    "agent-learning-kit": "0.3.8"
+  },
+  "checked_at": "2026-12-24T05:57:28.021758Z",
+  "scope": "reviewed_official_source_register_workflow",
+  "public_deployment_tested": false,
+  "source_network_requested": true,
+  "synthetic_input": true,
+  "paid_provider_calls": 0,
+  "hosted_tracing": false,
+  "university_id": "ror:042nb2s44",
+  "program_id": "mit-eecs-phd",
+  "topic": "deadline",
+  "status": "partial",
+  "steps": [
+    {
+      "step": "interpret",
+      "status": "planned",
+      "detail": "The question and the structured profile were compared locally.",
+      "span_id": "eabdb65033248671"
+    },
+    {
+      "step": "scope",
+      "status": "scoped",
+      "detail": "Bound to the selected catalog institution; program and intake scopes are checked separately.",
+      "span_id": "565f5485075fc926"
+    },
+    {
+      "step": "retrieve",
+      "status": "not_verified",
+      "detail": "Only approved public pages were requested. Failures and redirects do not verify source content.",
+      "span_id": "ece50ac4256528da"
+    },
+    {
+      "step": "extract",
+      "status": "extracted",
+      "detail": "Literal observations, previously reviewed context and approved program rules remain distinct.",
+      "span_id": "6bbd06dc0cd0d3d3"
+    },
+    {
+      "step": "verify",
+      "status": "needs_review",
+      "detail": "Reviewed contradictions, differing scopes and changed page bytes are not resolved by guesswork.",
+      "span_id": "abcb452ac4796185"
+    },
+    {
+      "step": "compare",
+      "status": "checked",
+      "detail": "Only the existing reviewed program engine can emit a published criterion as met or unmet; a ranking is never an admission probability.",
+      "span_id": "fa794826139b3862"
+    },
+    {
+      "step": "recommend",
+      "status": "prepared",
+      "detail": "Next steps are grounded in missing or conflicting evidence, not admission guarantees.",
+      "span_id": "2f83365617db3aed"
+    },
+    {
+      "step": "evaluate",
+      "status": "passed",
+      "detail": "Genuine local Future AGI output checks passed; this does not verify factual freshness.",
+      "span_id": "bf470a57f33cc36f"
+    }
+  ],
+  "source_checks": [
+    {
+      "url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/",
+      "authority": "human_reviewed_official_page",
+      "checked_at": "2026-12-24T05:57:23.040660Z",
+      "status": "dns_unavailable",
+      "attempts": 0,
+      "http_status": null,
+      "version": null,
+      "snapshot_id": null,
+      "fact_freshness": "not_assessed",
+      "requires_review_after_change": false,
+      "cache_hit": false,
+      "span_id": "75601a59c3bc7355"
+    },
+    {
+      "url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/graduate-admissions-faqs/",
+      "authority": "human_reviewed_official_page",
+      "checked_at": "2026-12-24T05:57:23.041692Z",
+      "status": "dns_unavailable",
+      "attempts": 0,
+      "http_status": null,
+      "version": null,
+      "snapshot_id": null,
+      "fact_freshness": "not_assessed",
+      "requires_review_after_change": false,
+      "cache_hit": false,
+      "span_id": "634d0d6c5069b428"
+    }
+  ],
+  "evidence": [
+    {
+      "claim_type": "deadline",
+      "excerpt": "graduate admission in September 2026",
+      "locator": "Admission Process, paragraph 2",
+      "fact": "Page associates graduate admission with September 2026 but lists a later December 1, 2026 deadline; intended start year is not reliably determined.",
+      "id": "h_83ce0b8e474dff370a990b0f",
+      "source_url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/",
+      "checked_at": "2026-12-24T05:47:13Z",
+      "excerpt_sha256": "72c7c0e7670d50005fa9c7da5ecff3ab1ac9023b80996f69bdce6b0695377f56",
+      "content_sha256": null,
+      "status": "human_reviewed_context",
+      "degree": "phd",
+      "program_name": "EECS doctoral programme (PhD)",
+      "intake": null,
+      "method": "official_search_cache",
+      "snapshot_id": null
+    },
+    {
+      "claim_type": "deadline",
+      "excerpt": "The deadline for submitting completed applications is December 1, 2026.",
+      "locator": "Admission Process, paragraph 2",
+      "fact": "Do not convert this published deadline into a next-cycle 2027 deadline or claim applications are open; confirm actual next cycle.",
+      "id": "h_e1637bfcc2e6e03d3e951d30",
+      "source_url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/",
+      "checked_at": "2026-12-24T05:47:13Z",
+      "excerpt_sha256": "886607246acf1b1f8c5b61f0dc6c954d020d42ed2d05a618efdffa434095660d",
+      "content_sha256": null,
+      "status": "human_reviewed_context",
+      "degree": "phd",
+      "program_name": "EECS doctoral programme (PhD)",
+      "intake": null,
+      "method": "official_search_cache",
+      "snapshot_id": null
+    }
+  ],
+  "findings": [
+    {
+      "topic": "deadline",
+      "status": "conflict",
+      "detail": "The same official paragraph lists an application opening and intended commencement in 2026 but a completed application deadline in December 2026. Timing and intake require clarification; no 2027 deadline inferred.",
+      "evidence_ids": [
+        "h_83ce0b8e474dff370a990b0f",
+        "h_e1637bfcc2e6e03d3e951d30"
+      ],
+      "basis": "public_source_context_only"
+    }
+  ],
+  "next_steps": [
+    "Review the cited program-specific conditions and their date before acting.",
+    "Ask the admissions office the unresolved questions below. No inquiry has been sent."
+  ],
+  "clarification_questions": [
+    "Which application deadline, time zone, intake and applicant category apply?"
+  ],
+  "trace": {
+    "id": "ed128b9b4425fd60141f91a1a1b35303",
+    "mode": "future_agi_local_memory",
+    "hosted": false,
+    "sdk": "fi-instrumentation-otel",
+    "spans": [
+      {
+        "name": "research.interpret",
+        "status": "planned",
+        "attributes": {
+          "research.status": "planned",
+          "research.evidence_count": 0,
+          "research.source_count": 0
+        },
+        "span_id": "eabdb65033248671",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.scope",
+        "status": "scoped",
+        "attributes": {
+          "research.status": "scoped",
+          "research.evidence_count": 0,
+          "research.source_count": 0
+        },
+        "span_id": "565f5485075fc926",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.source_check",
+        "status": "dns_unavailable",
+        "attributes": {
+          "research.status": "dns_unavailable",
+          "research.attempts": 0,
+          "research.cache_hit": false
+        },
+        "span_id": "75601a59c3bc7355",
+        "parent_id": "ece50ac4256528da"
+      },
+      {
+        "name": "research.source_check",
+        "status": "dns_unavailable",
+        "attributes": {
+          "research.status": "dns_unavailable",
+          "research.attempts": 0,
+          "research.cache_hit": false
+        },
+        "span_id": "634d0d6c5069b428",
+        "parent_id": "ece50ac4256528da"
+      },
+      {
+        "name": "research.retrieve",
+        "status": "not_verified",
+        "attributes": {
+          "research.status": "not_verified",
+          "research.evidence_count": 0,
+          "research.source_count": 2
+        },
+        "span_id": "ece50ac4256528da",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.extract",
+        "status": "extracted",
+        "attributes": {
+          "research.status": "extracted",
+          "research.evidence_count": 2,
+          "research.source_count": 2
+        },
+        "span_id": "6bbd06dc0cd0d3d3",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.verify",
+        "status": "needs_review",
+        "attributes": {
+          "research.status": "needs_review",
+          "research.evidence_count": 2,
+          "research.source_count": 2
+        },
+        "span_id": "abcb452ac4796185",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.compare",
+        "status": "checked",
+        "attributes": {
+          "research.status": "checked",
+          "research.evidence_count": 2,
+          "research.source_count": 2
+        },
+        "span_id": "fa794826139b3862",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.recommend",
+        "status": "prepared",
+        "attributes": {
+          "research.status": "prepared",
+          "research.evidence_count": 2,
+          "research.source_count": 2
+        },
+        "span_id": "2f83365617db3aed",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "research.evaluate",
+        "status": "passed",
+        "attributes": {
+          "research.status": "passed",
+          "research.evidence_count": 2,
+          "research.source_count": 2
+        },
+        "span_id": "bf470a57f33cc36f",
+        "parent_id": "26b62ef2f854d50c"
+      },
+      {
+        "name": "global.research",
+        "status": "completed",
+        "attributes": {},
+        "span_id": "26b62ef2f854d50c",
+        "parent_id": null
+      }
+    ]
+  },
+  "evaluation": {
+    "mode": "future_agi_alk_local_equals",
+    "hosted": false,
+    "engine": "local",
+    "checks": [
+      {
+        "name": "citation_ids_exist",
+        "passed": true
+      },
+      {
+        "name": "sources_are_approved",
+        "passed": true
+      },
+      {
+        "name": "decisions_require_reviewed_program_rules",
+        "passed": true
+      },
+      {
+        "name": "no_admission_or_funding_guarantee",
+        "passed": true
+      },
+      {
+        "name": "freshness_not_implicitly_verified",
+        "passed": true
+      }
+    ],
+    "passed": 5,
+    "total": 5,
+    "scope": "Output invariants for this job, not an independent benchmark or a freshness score."
+  },
+  "limitations": [
+    "A source observation is not an admissions decision. Indexed institutions are not verified programs.",
+    "No application is submitted and no paid model is called. Reviewer snapshots are not proof of live freshness."
+  ]
+}

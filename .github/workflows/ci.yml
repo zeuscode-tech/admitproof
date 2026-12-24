@@ -15,6 +15,7 @@ env:
   NEXT_TELEMETRY_DISABLED: '1'
   PYTHONUNBUFFERED: '1'
   ADMITPROOF_API_ORIGIN: http://127.0.0.1:8000
+  ADMITPROOF_RESEARCH_NETWORK: 'off'
 
 jobs:
   release-source:
@@ -29,6 +30,10 @@ jobs:
         with:
           python-version: '3.12.16'
       - run: python -B tools/release/public_manifest.py verify --tracked
+      - run: python -B qa/eval-v3/verify_frozen.py
+      - run: python -B -m unittest discover -s tools/global-catalogue -p 'test_*.py' -v
+      - run: python -B qa/eval-v3/reconcile_catalog.py
+      - run: python -B qa/check-global-reviewed-seeds.py
       - run: python -B -m unittest discover -s tools/release -p 'test_*.py' -v
       - run: python -B -m unittest -v
         working-directory: tools/source-observation
@@ -62,6 +67,7 @@ jobs:
         run: |
           python -m admitproof_backend.catalog --seed data/catalog.json --output data/catalog.sqlite3
           python -m admitproof_backend.benchmark --catalog data/catalog.sqlite3 --gold data/research-gold.json --output data/reliability.json
+          python -m admitproof_global.catalog --seed data/global-universities.json --output data/global-catalog.sqlite3
           python -m pytest -q
       - name: Independent API oracle and no-egress assertions
         working-directory: backend
@@ -81,6 +87,14 @@ jobs:
           cp "$RUNNER_TEMP/admitproof-v2/supplemental-final.json" "$RUNNER_TEMP/admitproof-evidence/supplemental.json"
           cp "$RUNNER_TEMP/admitproof-v2/candidate-report.json" "$RUNNER_TEMP/admitproof-evidence/v2-report.json"
           cp "$RUNNER_TEMP/admitproof-v2/candidate-raw.json.gz" "$RUNNER_TEMP/admitproof-evidence/v2-raw.json.gz"
+      - name: Real global catalogue and independent v3 HTTP acceptance
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/admitproof-v3-evidence"
+          python -B qa/eval-v3/reconcile_catalog.py --output "$RUNNER_TEMP/admitproof-v3-evidence/catalog-reconciliation.json"
+          python -B qa/eval-v3/run_real_acceptance.py --global-db backend/data/global-catalog.sqlite3 --legacy-db backend/data/catalog.sqlite3 --output "$RUNNER_TEMP/admitproof-v3-evidence/real-api.json"
+          PYTHONPATH=backend python -B qa/research-v3/http-smoke.py --output "$RUNNER_TEMP/admitproof-v3-evidence/research-loopback.json"
+          python -B qa/eval-v3/catalog-update-check.py --db backend/data/global-catalog.sqlite3 --output "$RUNNER_TEMP/admitproof-v3-evidence/catalog-update.json"
       - name: Frontend tests and production build
         working-directory: frontend
         run: |
@@ -99,5 +113,18 @@ jobs:
         with:
           name: admitproof-evidence-${{ github.sha }}
           path: ${{ runner.temp }}/admitproof-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Actual combined v3 FastAPI and Next production browser acceptance
+        shell: bash
+        run: ADMITPROOF_INDEPENDENT_EVAL_DIR="$RUNNER_TEMP/admitproof-v2" bash tools/release/global_browser.sh "$RUNNER_TEMP/admitproof-v3-evidence"
+      - name: V3 evidence manifest for exact tested checkout
+        run: python -B tools/release/tested_artifacts_v3.py "$RUNNER_TEMP/admitproof-v3-evidence" --sha "$GITHUB_SHA"
+      - name: Upload independent v3 synthetic QA artifacts
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: admitproof-v3-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/admitproof-v3-evidence/
           if-no-files-found: error
           retention-days: 14

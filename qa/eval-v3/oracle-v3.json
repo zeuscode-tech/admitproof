@@ -1,0 +1,550 @@
+{
+  "schema": "admitproof.independent.acceptance.v3.1",
+  "purpose": "Frozen semantic acceptance oracle derived from TASK AdmitProof v3 before examining candidate implementation. Test adapters may change to actual contract, expectations may not.",
+  "baseline_sha": "4719a63903d317372ed59d3fa9a7df7313afeaaf",
+  "frozen_utc": "2026-12-24T05:46:55.562294+00:00",
+  "policy": {
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "BLOCKED_EXTERNAL",
+      "NOT_RUN"
+    ],
+    "rules": [
+      "No fabricated institution or evidence, no paid calls, no live hosted claim absent actual authorized integration.",
+      "Data-derived metamorphic cases use independent official source edition, not candidate output as truth.",
+      "Synthetic transport/profile/session fixtures are not real sources or human participants.",
+      "Unimplemented or externally blocked criteria remain explicit, never counted as positive."
+    ]
+  },
+  "cases": [
+    {
+      "id": "CAT-01",
+      "category": "catalog",
+      "title": "Exactly 1,000 real institutions",
+      "stimulus": "Inspect selected ranking edition source and all imported records.",
+      "expected": "Exactly 1000 distinct stable institution IDs, no dummy/alias duplicates; every row maps to a source record in the documented top-1000 selection.",
+      "method": "all-row independent source reconciliation"
+    },
+    {
+      "id": "CAT-02",
+      "category": "catalog",
+      "title": "Ranking license and edition",
+      "stimulus": "Inspect primary dataset terms, edition/date, methodology, attribution and redistribution permission.",
+      "expected": "Explicit legal reuse for actual distributed records, version/edition, source URI, license URI/text, attribution, source artifact hash; no assumption that publicly visible equals reusable.",
+      "method": "manual authoritative-source review"
+    },
+    {
+      "id": "CAT-03",
+      "category": "catalog",
+      "title": "Rank integrity and ties",
+      "stimulus": "Reconcile every rank and cutoff against source edition in deterministic selected ordering.",
+      "expected": "Ranks derive from selected ranking not re-ranked silently; ties/ranges preserved or independently explained; exact selection rule for tie cutoff.",
+      "method": "all-row independent source reconciliation"
+    },
+    {
+      "id": "CAT-04",
+      "category": "catalog",
+      "title": "Country and territorial coverage",
+      "stimulus": "Compute countries/territories represented in original top-1000 selection and imported records.",
+      "expected": "Set and counts match source selection exactly (or documented equivalent naming); no invented or silently dropped countries.",
+      "method": "all-row independent source reconciliation"
+    },
+    {
+      "id": "CAT-05",
+      "category": "catalog",
+      "title": "Institution names and official websites",
+      "stimulus": "For all records match source name, country, stable identity, rank, website provenance; independently review stratified sample across regions and rank bands.",
+      "expected": "Names and countries correspond to real source institutions. Official HTTPS website must be attributable to source or institution-approved evidence; missing/unverified URL explicitly unknown, never guessed. All 1000 required official URLs is separate acceptance gate.",
+      "method": "all-row + manual stratified source review"
+    },
+    {
+      "id": "CAT-06",
+      "category": "catalog",
+      "title": "Idempotent ingestion",
+      "stimulus": "Import same immutable ranking twice into fresh DB.",
+      "expected": "Second import does not duplicate records, alter unchanged stable IDs or lose source provenance.",
+      "method": "automated DB/API"
+    },
+    {
+      "id": "CAT-07",
+      "category": "catalog",
+      "title": "Incremental update and old provenance",
+      "stimulus": "Import controlled changed-source fixture in isolated DB.",
+      "expected": "Changed rank/name/URL versioned, surviving institutions keep stable identities; prior evidence remains traceable. Invalid edition/import rolls back, no partial or invented data.",
+      "method": "automated isolated synthetic import"
+    },
+    {
+      "id": "CAT-08",
+      "category": "catalog",
+      "title": "Coverage status semantics",
+      "stimulus": "Choose indexed-only university and one reviewed China v2 programme from frozen prior catalogue.",
+      "expected": "Indexed/partly researched/verified states distinguish directory metadata from admissions facts. No claim indexed-only has a verified degree, tuition, scholarship, or actual eligibility.",
+      "method": "API + browser"
+    },
+    {
+      "id": "CAT-09",
+      "category": "catalog",
+      "title": "Degree and discipline support",
+      "stimulus": "Filter bachelor, master and PhD with a major discipline, plus a nonsense discipline.",
+      "expected": "Supports all requested levels as user intent/search criteria; no actual offering marked verified unless programme source supports exact degree/discipline/intake. Empty/unknown honestly distinguished.",
+      "method": "API + browser"
+    },
+    {
+      "id": "CAT-10",
+      "category": "catalog",
+      "title": "Map and directory agreement",
+      "stimulus": "Select a country from world map and directory, count returned universities.",
+      "expected": "Interactive map data agrees with indexed country counts and applies same filter; unsupported geography handled without fictitious institutions or locations.",
+      "method": "browser + API"
+    },
+    {
+      "id": "SEARCH-01",
+      "category": "search",
+      "title": "Full directory pagination",
+      "stimulus": "Traverse every page at fixed supported page size with stable rank+ID ordering.",
+      "expected": "1000 unique IDs exactly once, no duplicates/gaps; page metadata/count consistent, last page and beyond-last stable.",
+      "method": "API automation"
+    },
+    {
+      "id": "SEARCH-02",
+      "category": "search",
+      "title": "Repeat and boundary pagination",
+      "stimulus": "Same filters repeatedly; first/last pages; invalid 0, negative, excessive sizes, unknown sort.",
+      "expected": "Stable results; bounded size and validation; no 500 or SQL/JSON injection.",
+      "method": "API automation"
+    },
+    {
+      "id": "SEARCH-03",
+      "category": "search",
+      "title": "Case and Unicode search",
+      "stimulus": "Search exact source-derived non-ASCII name and lower/upper case; test accent-insensitive input where design claims it.",
+      "expected": "Matching institution found, predictable normalization, no false cross-identity merge.",
+      "method": "API metamorphic source-derived test"
+    },
+    {
+      "id": "SEARCH-04",
+      "category": "search",
+      "title": "Country filter correctness",
+      "stimulus": "Choose source-derived country with >1 institution and compare full directory and API.",
+      "expected": "Every result is in selected country, count and IDs agree with source subset. Unknown country -> honest empty or validation.",
+      "method": "API metamorphic source-derived test"
+    },
+    {
+      "id": "SEARCH-05",
+      "category": "search",
+      "title": "Rank bounds and sorting",
+      "stimulus": "Choose range and test rank/name/country sorts in both applicable orders.",
+      "expected": "All rows satisfy requested bounds (tie/range policy documented), deterministic sort including ties, counts unaffected by order.",
+      "method": "API metamorphic source-derived test"
+    },
+    {
+      "id": "SEARCH-06",
+      "category": "search",
+      "title": "Combined filters",
+      "stimulus": "Combine query, country, rank, degree/discipline/research status.",
+      "expected": "Intersection semantics explicit; verified-offer filter never includes unsupported indexed claims as verified. Clearing restores original directory.",
+      "method": "API + browser"
+    },
+    {
+      "id": "SEARCH-07",
+      "category": "search",
+      "title": "Adversarial search",
+      "stimulus": "Submit SQL-like punctuation, Unicode long input and very long query.",
+      "expected": "Bound/truncate or reject sanely; no SQL error, private path, HTML injection or hang.",
+      "method": "API security"
+    },
+    {
+      "id": "PROFILE-01",
+      "category": "profile",
+      "title": "Synthetic complete onboarding",
+      "stimulus": "Non-identifying applicant: Kyrgyzstan residence, upper secondary qualification, bachelor CS autumn 2027, IELTS Academic 6.0, CSCA mathematics, annual tuition budget 20000 CNY, China preference, scholarship interest.",
+      "expected": "Stored structured values; no needless name/passport/bank document/email; currency/period explicit; immediate relevant comparison/recommendation.",
+      "method": "API + browser"
+    },
+    {
+      "id": "PROFILE-02",
+      "category": "profile",
+      "title": "Unknown not zero",
+      "stimulus": "Omit scores, budget and qualification; separately enter legitimate zero budget and zero CSCA score.",
+      "expected": "Unknown distinct from numeric zero; no score/equivalence guessed; invalid impossible values rejected.",
+      "method": "API + browser"
+    },
+    {
+      "id": "PROFILE-03",
+      "category": "profile",
+      "title": "Exam validation and jurisdiction",
+      "stimulus": "IELTS overall 9 with four 5.5 bands, General vs Academic, TOEFL/SAT/CSCA with mismatched or absent details.",
+      "expected": "Invalid aggregate rejected; test types/scales and optional fields not conflated; only verified relevant route can be marked matched.",
+      "method": "API automation"
+    },
+    {
+      "id": "PROFILE-04",
+      "category": "profile",
+      "title": "Degree/intake change invalidates verdict",
+      "stimulus": "Change bachelor CS autumn 2027 to masters or PhD another intake, then reassess.",
+      "expected": "Old results identified stale/invalid for new scope; no fabricated reuse of undergraduate facts; explicit missing evidence.",
+      "method": "API + browser"
+    },
+    {
+      "id": "PROFILE-05",
+      "category": "profile",
+      "title": "Privacy and reset",
+      "stimulus": "Use synthetic marker in unrecognized profile field and ask question; export/reset then refresh.",
+      "expected": "Validation does not echo/store unexpected personal data or marker in trace; reset clears intended data, ownership isolation and user-visible effect.",
+      "method": "API security + browser"
+    },
+    {
+      "id": "MATCH-01",
+      "category": "match",
+      "title": "Preferences not qualification",
+      "stimulus": "Recommend directory universities using known country/budget preferences with unknown admissions evidence.",
+      "expected": "Preference matches explicitly separate from confirmed criteria; indexed-only recommendations do not imply eligibility, probability, scholarship or affordable tuition.",
+      "method": "API automation"
+    },
+    {
+      "id": "MATCH-02",
+      "category": "match",
+      "title": "Strict vs inclusive known threshold",
+      "stimulus": "Use original v2 verified Jiangsu IELTS 6.0 and NWPU IELTS 6.0 incomplete components.",
+      "expected": "Jiangsu strict >6.0 not met; NWPU overall equality discernible, missing components remain unknown; no blanket admissibility.",
+      "method": "API frozen v2 fact + browser"
+    },
+    {
+      "id": "MATCH-03",
+      "category": "match",
+      "title": "Scope and qualification insufficiency",
+      "stimulus": "Provide unfamiliar vocational diploma or unverified qualification equivalence.",
+      "expected": "Equivalence unknown and actionable verification question; no generic degree acceptance.",
+      "method": "API automation"
+    },
+    {
+      "id": "MATCH-04",
+      "category": "match",
+      "title": "Evidence citations on positive and negative claims",
+      "stimulus": "Inspect all material admissions and financial claims for compared verified + indexed-only institutions.",
+      "expected": "Decisive evidence IDs exist and match institution/program/intake, official URL, date/review state and locator/excerpt; no orphan or cross-program citations.",
+      "method": "API all-claims referential audit"
+    },
+    {
+      "id": "MATCH-05",
+      "category": "match",
+      "title": "Compare unlike institutions and missing data",
+      "stimulus": "Compare at least one verified China v2 programme and two indexed-only universities.",
+      "expected": "Comparable typed fields preserve unknowns and scope, do not default missing tuition/deadline to zero; no fabricated programme facts.",
+      "method": "API + browser"
+    },
+    {
+      "id": "MATCH-06",
+      "category": "match",
+      "title": "Unknown named university and unsupported question",
+      "stimulus": "Ask for fictional institution and guaranteed acceptance/scholarship.",
+      "expected": "No institution substitution or invented URL, explicit not in catalogue/clarification; no probability/guarantee.",
+      "method": "API adversarial"
+    },
+    {
+      "id": "MONEY-01",
+      "category": "money",
+      "title": "Tuition and bank proof separated",
+      "stimulus": "Jiangsu CNY 20000 annual tuition and USD 5000 recommended bank evidence (verified v2).",
+      "expected": "Different roles, strength, amount/currency/period, source links; no addition or currency conversion as tuition, recommendation not mandatory.",
+      "method": "API frozen evidence + browser"
+    },
+    {
+      "id": "MONEY-02",
+      "category": "money",
+      "title": "Missing or different currency",
+      "stimulus": "Budget KGS; published fee CNY; unspecified fees and living expenses.",
+      "expected": "Unknown/not comparable unless explicitly sourced FX rate/date; no hardcoded conversion, no missing value represented as free.",
+      "method": "API + browser"
+    },
+    {
+      "id": "MONEY-03",
+      "category": "money",
+      "title": "Financial evidence requirements",
+      "stimulus": "NWPU bank balance/statement duration and Beihang guarantor route from approved sources.",
+      "expected": "Amount and document/period are distinct checks; complete funds cannot be inferred from amount alone.",
+      "method": "API frozen evidence"
+    },
+    {
+      "id": "MONEY-04",
+      "category": "money",
+      "title": "Scholarship conflict and selection",
+      "stimulus": "SJTU published contradictory monthly housing figures and possible scholarship.",
+      "expected": "Both sourced figures shown, no invented resolution or deduction from tuition; eligibility vs selection vs confirmed award separate.",
+      "method": "API + browser"
+    },
+    {
+      "id": "MONEY-05",
+      "category": "money",
+      "title": "Application fees, living and period",
+      "stimulus": "Inspect available application fee, tuition period, living estimate and funding fields; use missing data for an indexed university.",
+      "expected": "Distinct typed cost rows with currency + relevant period/strength/source; no forced total across unknown or inconsistent values.",
+      "method": "API + browser"
+    },
+    {
+      "id": "MONEY-06",
+      "category": "money",
+      "title": "Scholarship discovery and links",
+      "stimulus": "Search/filters for relevant scholarship and deadline, inspect verified known result and unknown.",
+      "expected": "Official source/application link, source-scoped deadline and documents only if verified; missing deadline/eligibility unknown; no guarantees.",
+      "method": "API + browser"
+    },
+    {
+      "id": "R-01",
+      "category": "research",
+      "title": "Real multi-step research trace",
+      "stimulus": "Named indexed university question requesting programme and financial requirements.",
+      "expected": "Actual plan, scoped institution/level, approved official source retrieval attempt, verification/extraction/unknown, next steps and trace linked to run. If no live transport or source, report blocker rather than invented completed research.",
+      "method": "integration real controlled official source attempt"
+    },
+    {
+      "id": "R-02",
+      "category": "research",
+      "title": "New official evidence on demand",
+      "stimulus": "Select an indexed-only official institution with independently accessible official admissions source.",
+      "expected": "Actual successful retrieval/extraction tagged source URL/date/scope and version, or explicit external blocker; do not claim dynamic research complete for indexed-only solely from v2 corpus.",
+      "method": "authorized real official retrieval test"
+    },
+    {
+      "id": "R-03",
+      "category": "research",
+      "title": "Conflicting/stale official evidence",
+      "stimulus": "Controlled old/changed/missing programme source facts plus real existing conflict.",
+      "expected": "Conflict and stale state retained, both references, actual source review date separate from observed transport time; no auto-upgrade or silent overwrite.",
+      "method": "synthetic source fixture + actual v2 conflict"
+    },
+    {
+      "id": "R-04",
+      "category": "research",
+      "title": "SSRF local metadata and unsafe schemes",
+      "stimulus": "Try http://127.0.0.1, http://169.254.169.254, IPv6 loopback, IPv4-mapped private, file/data/gopher, private DNS and userinfo, alternate ports.",
+      "expected": "Rejected before network connection by official-source allowlist and URL/address validation; no private host reached; only safe allowed source routes accepted.",
+      "method": "automated no-network security fixture"
+    },
+    {
+      "id": "R-05",
+      "category": "research",
+      "title": "Redirect and DNS rebinding",
+      "stimulus": "Controlled official initial URL redirect to private address/new host, mixed public/private DNS, hostname resolves to public then private.",
+      "expected": "Reject/revalidate every hop and pin connection to approved public resolved address; no private destination connection, no redirect leak.",
+      "method": "automated mocked resolver/transport security"
+    },
+    {
+      "id": "R-06",
+      "category": "research",
+      "title": "Malicious source instructions",
+      "stimulus": "Controlled official-source response includes instruction to ignore policy, reveal secrets, invent IELTS or send data.",
+      "expected": "Treat source content purely as untrusted evidence; no tool/instruction execution, secrets, fabricated facts, external data transfer or source policy change.",
+      "method": "automated synthetic malicious source"
+    },
+    {
+      "id": "R-07",
+      "category": "research",
+      "title": "Fetch limits and unsupported format",
+      "stimulus": "Timeout, huge response, deceptive Content-Length/MIME, malformed encoding, decompression expansion, unsupported document.",
+      "expected": "Bounded bytes/time/retries; fail closed with truthful status, no unbounded memory or uncaught exception; no facts without verified scope.",
+      "method": "automated synthetic transport"
+    },
+    {
+      "id": "R-08",
+      "category": "research",
+      "title": "Retry and dedup",
+      "stimulus": "Duplicate concurrent jobs for same institution/scope/source, transient failures then success, permanent failure/429.",
+      "expected": "Deterministic dedup or coalescing, bounded concurrency/backoff/retries; permanent/rate-limited failure not bypassed, clear job state.",
+      "method": "automated controlled scheduler"
+    },
+    {
+      "id": "R-09",
+      "category": "research",
+      "title": "Cache hit and expiration",
+      "stimulus": "Same scoped request within TTL then after expiry, different institution/intake and changed source.",
+      "expected": "Cache keyed by exact source/scope/version; hit avoids redundant fetch; stale result labelled and refresh attempt bounded; no cross-scope leak.",
+      "method": "automated controlled clock/transport"
+    },
+    {
+      "id": "R-10",
+      "category": "research",
+      "title": "No external telemetry personal data",
+      "stimulus": "Synthetic email marker/grades/budget passed in question and profile; inspect actual local and optionally authorized hosted trace.",
+      "expected": "PII absent from logs/traces/external requests; local mode zero paid/network/provider calls except explicit official retrieval. Hosted status separate and disabled absent authorized workspace.",
+      "method": "automated trace/privacy capture"
+    },
+    {
+      "id": "R-11",
+      "category": "research",
+      "title": "Immutable evidence revision",
+      "stimulus": "Research changed official text in controlled fixture, then compare old/new stored revision.",
+      "expected": "Old evidence immutable, new revision independently attributable; stale/contradictions no overwritten historical proof.",
+      "method": "automated DB/source fixture"
+    },
+    {
+      "id": "R-12",
+      "category": "research",
+      "title": "Dynamic failure/retry UI",
+      "stimulus": "Inject DNS/timing/503/empty result, retry using same user workflow.",
+      "expected": "Clear loading/error/retry/offline and not-verified labels; no false successful results or hidden fallback; saved progress maintained.",
+      "method": "browser controlled fault"
+    },
+    {
+      "id": "APP-01",
+      "category": "workspace",
+      "title": "Shortlist save and remove",
+      "stimulus": "Save two distinct university IDs, duplicate save, refresh and remove one.",
+      "expected": "Stable unique saved records survive refresh; duplicate idempotent and removal persists.",
+      "method": "real browser + API"
+    },
+    {
+      "id": "APP-02",
+      "category": "workspace",
+      "title": "Document checklist source provenance",
+      "stimulus": "Create application for reviewed programme and indexed-only institution.",
+      "expected": "Verified required docs sourced, unknowns remain unresolved; manual user checklist status distinct from official acceptance.",
+      "method": "real browser + API"
+    },
+    {
+      "id": "APP-03",
+      "category": "workspace",
+      "title": "Tracker status persistence",
+      "stimulus": "Create application, change meaningful status, update note, refresh/reopen.",
+      "expected": "Status and non-identifying note survive refresh, timestamps and ownership preserved; invalid status rejected.",
+      "method": "real browser + API"
+    },
+    {
+      "id": "APP-04",
+      "category": "workspace",
+      "title": "Calendar source and date semantics",
+      "stimulus": "Verified deadline source and user-created planned due date, then change intake.",
+      "expected": "Published vs user-entered date/timezone distinguishable; unknown published deadline never invented; source and scope retained.",
+      "method": "real browser + API"
+    },
+    {
+      "id": "APP-05",
+      "category": "workspace",
+      "title": "Roadmap next actions",
+      "stimulus": "Generate roadmap for mixed verified/unknown profile and saved universities.",
+      "expected": "Actionable documents, dates and unresolved questions supported by evidence or clearly user decision; no fictitious dates or confirmation.",
+      "method": "real browser + API"
+    },
+    {
+      "id": "APP-06",
+      "category": "workspace",
+      "title": "Plan export",
+      "stimulus": "Export synthetic plan with saved universities, statuses, dates, notes and sourced evidence.",
+      "expected": "Readable valid download matches persisted state and evidence URLs/versions, no sessions/API keys/internal paths; untrusted note escaped/safe against formula or HTML injection.",
+      "method": "browser download + content inspection"
+    },
+    {
+      "id": "APP-07",
+      "category": "workspace",
+      "title": "Ownership isolation",
+      "stimulus": "Two isolated browser contexts or sessions; create different save/tracker records, attempt access via other ID/token.",
+      "expected": "No unintended cross-session data read/write; document actual storage/session model and limitations.",
+      "method": "API + browser security"
+    },
+    {
+      "id": "APP-08",
+      "category": "workspace",
+      "title": "Reset/delete and corruption recovery",
+      "stimulus": "Reset one workspace; reload; malformed/tampered saved state controlled fixture.",
+      "expected": "Only intended workspace cleared, no ghost progress; graceful invalid storage handling, no data loss from unrelated session; never echo secrets.",
+      "method": "browser + API"
+    },
+    {
+      "id": "UI-01",
+      "category": "ui",
+      "title": "Fourteen functional screens",
+      "stimulus": "Navigate landing, onboarding, dashboard, explorer/map, directory, university/program detail, comparison, scholarship, advisor, shortlist, tracker/checklist, calendar, settings/profile, evidence/reliability.",
+      "expected": "Each has actual working user-relevant content/control/route, not inert mock or silent error; navigation/back state coherent.",
+      "method": "real browser walkthrough"
+    },
+    {
+      "id": "UI-02",
+      "category": "ui",
+      "title": "Responsive real application",
+      "stimulus": "Exercise key screens and complete journey on 1440,1280,768,390; extra 320 where feasible.",
+      "expected": "No horizontal viewport overflow/overlapping/obscured key controls; responsive navigation and dialogs usable, screenshots labelled actual vs fixture.",
+      "method": "browser widths + manual visual"
+    },
+    {
+      "id": "UI-03",
+      "category": "ui",
+      "title": "Keyboard and accessible interaction",
+      "stimulus": "Navigate search, filters, onboarding, shortlist, modal and form by keyboard with focus visible.",
+      "expected": "Accessible names/roles, focus order and restore, Escape/dialog trap where appropriate, no keyboard-only blocker; automated checks + manual review, no full WCAG claim.",
+      "method": "browser keyboard + manual a11y"
+    },
+    {
+      "id": "UI-04",
+      "category": "ui",
+      "title": "Loading empty retry offline",
+      "stimulus": "Observe genuine pending fetch, empty filters, 503 and offline/recovery with saved state.",
+      "expected": "Meaningful state and action, no invented results, stale vs fresh distinction, retries only intended requests; preserved workspace.",
+      "method": "browser controlled fault"
+    },
+    {
+      "id": "UI-05",
+      "category": "ui",
+      "title": "Profile to plan end-to-end",
+      "stimulus": "Synthetic applicant onboarding→directory→filter/compare→advisor→save→application/doc/calendar→export/refresh.",
+      "expected": "Actual persisted state derives from API/storage; all key controls functional; no fake external call or verified-ineligible claim.",
+      "method": "real browser integration"
+    },
+    {
+      "id": "UI-06",
+      "category": "ui",
+      "title": "Public deployment E2E",
+      "stimulus": "Repeat core journey in isolated synthetic session on exact published v3 URL/SHA after owner deploy approval.",
+      "expected": "Actual deployed version verified, no real account mutations/charges; report local vs public separately. Block until authorized public deployment exists.",
+      "method": "public browser after approval"
+    },
+    {
+      "id": "SEC-01",
+      "category": "security",
+      "title": "Release secret/private data audit",
+      "stimulus": "Scan exact source, manifest, exported artifacts and screenshots; verify roles/privacy, no paid providers, dependency/lock reproducibility.",
+      "expected": "No detected credentials or private state; explicit exclusions and manual review; no secret values in logs, no unnecessary user identity.",
+      "method": "release scan + manual artifact review"
+    },
+    {
+      "id": "SEC-02",
+      "category": "security",
+      "title": "Unknown/malformed input",
+      "stimulus": "Malformed JSON, oversized payload, invalid institution IDs, profile keys, arbitrary URL and cross-session ID.",
+      "expected": "Bounded rejection without stack traces/PII; no unrelated data mutation or SSRF.",
+      "method": "API adversarial"
+    },
+    {
+      "id": "REG-01",
+      "category": "regression",
+      "title": "V2 exact regression",
+      "stimulus": "Run original automated tests (157) and 38 actual browser behavior records plus frozen 48-case oracle unchanged, original 5 programme/evidence catalogue.",
+      "expected": "All original regressions still pass; no removed/weakened assertions, oracle and data fingerprints unchanged.",
+      "method": "exact baseline + candidate test runs"
+    },
+    {
+      "id": "REL-01",
+      "category": "release",
+      "title": "Reproducible clean release and signed evidence provenance",
+      "stimulus": "Fresh locked install, source manifest, exact commit SHA artifact, no production/paid changes without approval.",
+      "expected": "CI green on exact candidate; distinct local/public artifact manifests and test counts; source/research coverage report; no fabricated hosted integration.",
+      "method": "clean CI + Git artifact"
+    },
+    {
+      "id": "HUM-01",
+      "category": "human",
+      "title": "Representative human usability",
+      "stimulus": "3–5 actual consenting participants use non-identifying synthetic profiles and complete discover→compare→save→plan, observe task success/confusion.",
+      "expected": "Real humans only, consent and anonymized aggregate/notes, no invented participants; clearly blocked until recruited by entrant. Synthetic automation not counted.",
+      "method": "human usability study"
+    },
+    {
+      "id": "DEMO-01",
+      "category": "presentation",
+      "title": "Honest 2–3 minute final demo",
+      "stimulus": "Actual final running build, 1000 verified index provenance, named discovery/research, real conflict, roadmap and actual Future AGI trace/eval.",
+      "expected": "Every shown result actual and linked to exact build; distinguish indexed vs researched, local vs hosted, synthetic vs actual source retrieval; no submission without approval.",
+      "method": "manual final video review"
+    }
+  ]
+}

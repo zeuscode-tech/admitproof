@@ -1,0 +1,119 @@
+{
+  "checked_at": "2026-12-24T05:58:38.475938+00:00",
+  "transport": "real local loopback HTTP",
+  "catalog_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+  "ranked": 1000,
+  "indexed": 1053,
+  "source_network": "intentionally disabled for deterministic checks",
+  "hosted": false,
+  "synthetic_profiles": true,
+  "cases": [
+    {
+      "case": "official_cycle_conflict",
+      "passed": true,
+      "expected": "conflict",
+      "http_submit": 202,
+      "http_read": 200,
+      "terminal": "partial",
+      "observed_statuses": [
+        "conflict"
+      ],
+      "citation_count": 2,
+      "sources": [
+        "network_disabled",
+        "network_disabled",
+        "network_disabled"
+      ],
+      "local_spans": 12,
+      "step_span_ids_matched": true,
+      "local_output_invariants_passed": 5
+    },
+    {
+      "case": "scoped_context_not_admission",
+      "passed": true,
+      "expected": "reviewed_context",
+      "http_submit": 202,
+      "http_read": 200,
+      "terminal": "partial",
+      "observed_statuses": [
+        "reviewed_context"
+      ],
+      "citation_count": 2,
+      "sources": [
+        "network_disabled",
+        "network_disabled"
+      ],
+      "local_spans": 11,
+      "step_span_ids_matched": true,
+      "local_output_invariants_passed": 5
+    },
+    {
+      "case": "unreviewed_indexed_institution",
+      "passed": true,
+      "expected": "unknown",
+      "http_submit": 202,
+      "http_read": 200,
+      "terminal": "partial",
+      "observed_statuses": [
+        "unknown"
+      ],
+      "citation_count": 0,
+      "sources": [
+        "network_disabled"
+      ],
+      "local_spans": 10,
+      "step_span_ids_matched": true,
+      "local_output_invariants_passed": 5
+    },
+    {
+      "case": "structured_profile_disagreement",
+      "passed": true,
+      "expected": "clarification",
+      "http_submit": 202,
+      "http_read": 200,
+      "terminal": "partial",
+      "observed_statuses": [],
+      "citation_count": 0,
+      "sources": [],
+      "local_spans": 9,
+      "step_span_ids_matched": true,
+      "local_output_invariants_passed": 5
+    },
+    {
+      "case": "selected_school_disagreement",
+      "passed": true,
+      "expected": "clarification",
+      "http_submit": 202,
+      "http_read": 200,
+      "terminal": "partial",
+      "observed_statuses": [],
+      "citation_count": 0,
+      "sources": [],
+      "local_spans": 9,
+      "step_span_ids_matched": true,
+      "local_output_invariants_passed": 5
+    },
+    {
+      "case": "reviewed_v2_threshold",
+      "passed": true,
+      "expected": "not_met",
+      "http_submit": 202,
+      "http_read": 200,
+      "terminal": "partial",
+      "observed_statuses": [
+        "not_met",
+        "unknown"
+      ],
+      "citation_count": 2,
+      "sources": [
+        "network_disabled",
+        "network_disabled"
+      ],
+      "local_spans": 11,
+      "step_span_ids_matched": true,
+      "local_output_invariants_passed": 5
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

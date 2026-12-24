@@ -1,0 +1,813 @@
+{
+  "frozen_oracle_sha256": "79cfea564ab70c48ea37080398fb4ea9e21202955fb6155cb1c3b8fe6e16a991",
+  "dataset_sha256": "60d3bff5ce29a50daf75165123b8c3ebdc779e7e2d4d0e5c79d4cb4388ade922",
+  "scope": "Local/pre-publication acceptance, not successful remote CI or public deployment. PASS maps requirement evidence, not automated test or human counts.",
+  "counts": {
+    "BLOCKED_EXTERNAL": 2,
+    "NOT_RUN": 4,
+    "PASS": 60
+  },
+  "total": 66,
+  "cases": [
+    {
+      "id": "CAT-01",
+      "category": "catalog",
+      "title": "Exactly 1,000 real institutions",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/catalog-reconciliation.json",
+        "qa/eval-v3/RANKING-INDEPENDENT-REVIEW.md",
+        "docs/data-provenance.md"
+      ],
+      "note": "All 3,049 metadata rows checked against original publisher workbook; 1,000 ranked and 53 distinct separately indexed supplements, 122 country/territory groups according to source, all 1,053 ranks/identity/country/coordinate+registry URL mapping; source CC0 with GeoNames CC BY 4.0 attribution.",
+      "partial": false
+    },
+    {
+      "id": "CAT-02",
+      "category": "catalog",
+      "title": "Ranking license and edition",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/catalog-reconciliation.json",
+        "qa/eval-v3/RANKING-INDEPENDENT-REVIEW.md",
+        "docs/data-provenance.md"
+      ],
+      "note": "All 3,049 metadata rows checked against original publisher workbook; 1,000 ranked and 53 distinct separately indexed supplements, 122 country/territory groups according to source, all 1,053 ranks/identity/country/coordinate+registry URL mapping; source CC0 with GeoNames CC BY 4.0 attribution.",
+      "partial": false
+    },
+    {
+      "id": "CAT-03",
+      "category": "catalog",
+      "title": "Rank integrity and ties",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/catalog-reconciliation.json",
+        "qa/eval-v3/RANKING-INDEPENDENT-REVIEW.md",
+        "docs/data-provenance.md"
+      ],
+      "note": "All 3,049 metadata rows checked against original publisher workbook; 1,000 ranked and 53 distinct separately indexed supplements, 122 country/territory groups according to source, all 1,053 ranks/identity/country/coordinate+registry URL mapping; source CC0 with GeoNames CC BY 4.0 attribution.",
+      "partial": false
+    },
+    {
+      "id": "CAT-04",
+      "category": "catalog",
+      "title": "Country and territorial coverage",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/catalog-reconciliation.json",
+        "qa/eval-v3/RANKING-INDEPENDENT-REVIEW.md",
+        "docs/data-provenance.md"
+      ],
+      "note": "All 3,049 metadata rows checked against original publisher workbook; 1,000 ranked and 53 distinct separately indexed supplements, 122 country/territory groups according to source, all 1,053 ranks/identity/country/coordinate+registry URL mapping; source CC0 with GeoNames CC BY 4.0 attribution.",
+      "partial": false
+    },
+    {
+      "id": "CAT-05",
+      "category": "catalog",
+      "title": "Institution names and official websites",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "qa/eval-v3/catalog-reconciliation.json",
+        "docs/data-provenance.md"
+      ],
+      "note": "997/1000 ranked registry homepages, 1049/1053 all. Three inactive historical institutions omit current homepage; Zulia supplemental also null. No inferred replacement domain or live website reachability claim. All institutional identity rows reconcile.",
+      "partial": true
+    },
+    {
+      "id": "CAT-06",
+      "category": "catalog",
+      "title": "Idempotent ingestion",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/catalog-update-report.json",
+        "tools/global-catalogue/test_ingest.py"
+      ],
+      "note": "Actual real rebuild no-op; controlled synthetic edition updates stable IDs, invalid import leaves DB intact. Ranking DB current edition only; historical source artifact retained, dynamic source snapshot revisions have bounded retention.",
+      "partial": false
+    },
+    {
+      "id": "CAT-07",
+      "category": "catalog",
+      "title": "Incremental update and old provenance",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/catalog-update-report.json",
+        "tools/global-catalogue/test_ingest.py"
+      ],
+      "note": "Actual real rebuild no-op; controlled synthetic edition updates stable IDs, invalid import leaves DB intact. Ranking DB current edition only; historical source artifact retained, dynamic source snapshot revisions have bounded retention.",
+      "partial": false
+    },
+    {
+      "id": "CAT-08",
+      "category": "catalog",
+      "title": "Coverage status semantics",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"countries\": 122, \"partial_programs\": 8, \"ranked\": 1000, \"registry_websites\": 1049, \"supplementary\": 53, \"verified_programs\": 5}",
+      "partial": false
+    },
+    {
+      "id": "CAT-09",
+      "category": "catalog",
+      "title": "Degree and discipline support",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"combined_results\": 4, \"documented_level_university_counts\": {\"bachelor\": 6, \"master\": 1, \"phd\": 1}, \"known_country_count\": 39, \"rank_range\": 50, \"unicode_queries\": 3}",
+      "partial": false
+    },
+    {
+      "id": "CAT-10",
+      "category": "catalog",
+      "title": "Map and directory agreement",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"map_all\": 1053, \"map_top\": 1000, \"missing_coordinates\": 0}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-01",
+      "category": "search",
+      "title": "Full directory pagination",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"invalid_boundary_rejections\": 4, \"rows_reconciled\": 1000, \"supplement\": 53}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-02",
+      "category": "search",
+      "title": "Repeat and boundary pagination",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"invalid_boundary_rejections\": 4, \"rows_reconciled\": 1000, \"supplement\": 53}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-03",
+      "category": "search",
+      "title": "Case and Unicode search",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"combined_results\": 4, \"documented_level_university_counts\": {\"bachelor\": 6, \"master\": 1, \"phd\": 1}, \"known_country_count\": 39, \"rank_range\": 50, \"unicode_queries\": 3}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-04",
+      "category": "search",
+      "title": "Country filter correctness",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"combined_results\": 4, \"documented_level_university_counts\": {\"bachelor\": 6, \"master\": 1, \"phd\": 1}, \"known_country_count\": 39, \"rank_range\": 50, \"unicode_queries\": 3}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-05",
+      "category": "search",
+      "title": "Rank bounds and sorting",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"combined_results\": 4, \"documented_level_university_counts\": {\"bachelor\": 6, \"master\": 1, \"phd\": 1}, \"known_country_count\": 39, \"rank_range\": 50, \"unicode_queries\": 3}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-06",
+      "category": "search",
+      "title": "Combined filters",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"combined_results\": 4, \"documented_level_university_counts\": {\"bachelor\": 6, \"master\": 1, \"phd\": 1}, \"known_country_count\": 39, \"rank_range\": 50, \"unicode_queries\": 3}",
+      "partial": false
+    },
+    {
+      "id": "SEARCH-07",
+      "category": "search",
+      "title": "Adversarial search",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"combined_results\": 4, \"documented_level_university_counts\": {\"bachelor\": 6, \"master\": 1, \"phd\": 1}, \"known_country_count\": 39, \"rank_range\": 50, \"unicode_queries\": 3}",
+      "partial": false
+    },
+    {
+      "id": "PROFILE-01",
+      "category": "profile",
+      "title": "Synthetic complete onboarding",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "PROFILE-02",
+      "category": "profile",
+      "title": "Unknown not zero",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"invalid_profile_rejections\": 3, \"recommendation_count\": 2, \"zero_budget_distinct\": \"passed\"}",
+      "partial": false
+    },
+    {
+      "id": "PROFILE-03",
+      "category": "profile",
+      "title": "Exam validation and jurisdiction",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"invalid_profile_rejections\": 3, \"recommendation_count\": 2, \"zero_budget_distinct\": \"passed\"}",
+      "partial": false
+    },
+    {
+      "id": "PROFILE-04",
+      "category": "profile",
+      "title": "Degree/intake change invalidates verdict",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"compared\": 3, \"decisive_and_contextual_reference_checks\": 26, \"strict_threshold_and_scope_change\": \"passed\", \"vocational_equivalence\": \"unknown\"}",
+      "partial": false
+    },
+    {
+      "id": "PROFILE-05",
+      "category": "profile",
+      "title": "Privacy and reset",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "MATCH-01",
+      "category": "match",
+      "title": "Preferences not qualification",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"invalid_profile_rejections\": 3, \"recommendation_count\": 2, \"zero_budget_distinct\": \"passed\"}",
+      "partial": false
+    },
+    {
+      "id": "MATCH-02",
+      "category": "match",
+      "title": "Strict vs inclusive known threshold",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"compared\": 3, \"decisive_and_contextual_reference_checks\": 26, \"strict_threshold_and_scope_change\": \"passed\", \"vocational_equivalence\": \"unknown\"}",
+      "partial": false
+    },
+    {
+      "id": "MATCH-03",
+      "category": "match",
+      "title": "Scope and qualification insufficiency",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"compared\": 3, \"decisive_and_contextual_reference_checks\": 26, \"strict_threshold_and_scope_change\": \"passed\", \"vocational_equivalence\": \"unknown\"}",
+      "partial": false
+    },
+    {
+      "id": "MATCH-04",
+      "category": "match",
+      "title": "Evidence citations on positive and negative claims",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"compared\": 3, \"decisive_and_contextual_reference_checks\": 26, \"strict_threshold_and_scope_change\": \"passed\", \"vocational_equivalence\": \"unknown\"}",
+      "partial": false
+    },
+    {
+      "id": "MATCH-05",
+      "category": "match",
+      "title": "Compare unlike institutions and missing data",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"compared\": 3, \"decisive_and_contextual_reference_checks\": 26, \"strict_threshold_and_scope_change\": \"passed\", \"vocational_equivalence\": \"unknown\"}",
+      "partial": false
+    },
+    {
+      "id": "MATCH-06",
+      "category": "match",
+      "title": "Unknown named university and unsupported question",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_research_jobs.py",
+        "qa/research-v3/loopback-http.json"
+      ],
+      "note": "Unknown institution and mismatched selected entity do not trigger arbitrary source lookup or fabricated admission/guarantee; actual synthetic loopback job clarifies.",
+      "partial": false
+    },
+    {
+      "id": "MONEY-01",
+      "category": "money",
+      "title": "Tuition and bank proof separated",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"conflicting_allowances\": 2, \"no_fx_or_total_cost\": \"passed\", \"typed_finance_rows\": 8, \"within_budget_rows\": 1}",
+      "partial": false
+    },
+    {
+      "id": "MONEY-02",
+      "category": "money",
+      "title": "Missing or different currency",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"conflicting_allowances\": 2, \"no_fx_or_total_cost\": \"passed\", \"typed_finance_rows\": 8, \"within_budget_rows\": 1}",
+      "partial": false
+    },
+    {
+      "id": "MONEY-03",
+      "category": "money",
+      "title": "Financial evidence requirements",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"conflicting_allowances\": 2, \"no_fx_or_total_cost\": \"passed\", \"typed_finance_rows\": 8, \"within_budget_rows\": 1}",
+      "partial": false
+    },
+    {
+      "id": "MONEY-04",
+      "category": "money",
+      "title": "Scholarship conflict and selection",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"conflicting_allowances\": 2, \"no_fx_or_total_cost\": \"passed\", \"typed_finance_rows\": 8, \"within_budget_rows\": 1}",
+      "partial": false
+    },
+    {
+      "id": "MONEY-05",
+      "category": "money",
+      "title": "Application fees, living and period",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"conflicting_allowances\": 2, \"no_fx_or_total_cost\": \"passed\", \"typed_finance_rows\": 8, \"within_budget_rows\": 1}",
+      "partial": false
+    },
+    {
+      "id": "MONEY-06",
+      "category": "money",
+      "title": "Scholarship discovery and links",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"conflicting_allowances\": 2, \"no_fx_or_total_cost\": \"passed\", \"typed_finance_rows\": 8, \"within_budget_rows\": 1}",
+      "partial": false
+    },
+    {
+      "id": "R-01",
+      "category": "research",
+      "title": "Real multi-step research trace",
+      "status": "PASS",
+      "evidence": [
+        "qa/research-v3/loopback-http.json",
+        "qa/research-v3/mit-eecs-official-origin.json",
+        "qa/research-v3/harvard-indexed-official-origin.json"
+      ],
+      "note": "Actual bounded eight-step local workflow, FITracer and five local SDK invariants, actual approved origin attempts; unsuccessful DNS explicitly marked not verified. No assertion of successful fresh official retrieval.",
+      "partial": false
+    },
+    {
+      "id": "R-02",
+      "category": "research",
+      "title": "New official evidence on demand",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "qa/research-v3/harvard-indexed-official-origin.json",
+        "qa/research-v3/mit-eecs-official-origin.json",
+        "docs/V3-RESEARCH.md"
+      ],
+      "note": "Both actual approved public-origin attempts encountered DNS unavailable, no HTTP content; controlled positive transport fixtures pass, successful live new extraction not verified. Previous reviewed search-cache context separately labelled.",
+      "partial": true
+    },
+    {
+      "id": "R-03",
+      "category": "research",
+      "title": "Conflicting/stale official evidence",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_evidence.py",
+        "qa/research-v3/loopback-http.json",
+        "qa/eval-v3/extractor-pre-fix.json",
+        "qa/eval-v3/extractor-post-fix.json"
+      ],
+      "note": "Actual known MIT intake/date conflict; controlled changed/stale/unreviewed observations retain scope, same synthetic terminal punctuation repair 1/3→3/3.",
+      "partial": false
+    },
+    {
+      "id": "R-04",
+      "category": "research",
+      "title": "SSRF local metadata and unsafe schemes",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_transport.py"
+      ],
+      "note": "63 zero-network SSRF, DNS/address/redirect/TLS peer and byte/time bound cases; actual spawned slow worker timeout; no private host contacted.",
+      "partial": false
+    },
+    {
+      "id": "R-05",
+      "category": "research",
+      "title": "Redirect and DNS rebinding",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_transport.py"
+      ],
+      "note": "63 zero-network SSRF, DNS/address/redirect/TLS peer and byte/time bound cases; actual spawned slow worker timeout; no private host contacted.",
+      "partial": false
+    },
+    {
+      "id": "R-06",
+      "category": "research",
+      "title": "Malicious source instructions",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_evidence.py",
+        "backend/tests/test_v3_independent_research_jobs.py"
+      ],
+      "note": "Synthetic malicious/hidden text removed, observations not promoted to verified requirements, actual SDK checks and no instructions/credentials executed.",
+      "partial": false
+    },
+    {
+      "id": "R-07",
+      "category": "research",
+      "title": "Fetch limits and unsupported format",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_transport.py"
+      ],
+      "note": "63 zero-network SSRF, DNS/address/redirect/TLS peer and byte/time bound cases; actual spawned slow worker timeout; no private host contacted.",
+      "partial": false
+    },
+    {
+      "id": "R-08",
+      "category": "research",
+      "title": "Retry and dedup",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_research_jobs.py"
+      ],
+      "note": "Controlled concurrency single-flight, bounded transient retry/no 403/429 retry, policy limits, cache scope, expiry and changed snapshot; no real network in fixtures.",
+      "partial": false
+    },
+    {
+      "id": "R-09",
+      "category": "research",
+      "title": "Cache hit and expiration",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_research_jobs.py"
+      ],
+      "note": "Controlled concurrency single-flight, bounded transient retry/no 403/429 retry, policy limits, cache scope, expiry and changed snapshot; no real network in fixtures.",
+      "partial": false
+    },
+    {
+      "id": "R-10",
+      "category": "research",
+      "title": "No external telemetry personal data",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_research_jobs.py",
+        "qa/research-v3/loopback-http.json"
+      ],
+      "note": "Local synthetic marker/grades/budget not echoed in trace, local FI SDK actual. Hosted integration not verified/not enabled; no applicant telemetry, paid request or claim of hosted success.",
+      "partial": false
+    },
+    {
+      "id": "R-11",
+      "category": "research",
+      "title": "Immutable evidence revision",
+      "status": "PASS",
+      "evidence": [
+        "backend/tests/test_v3_independent_evidence.py",
+        "backend/tests/test_v3_independent_research_jobs.py"
+      ],
+      "note": "Snapshot revision identity/old content, first observed, change/expiry and scoped dedup verified; bounded version/retention policy, not permanent archive.",
+      "partial": false
+    },
+    {
+      "id": "R-12",
+      "category": "research",
+      "title": "Dynamic failure/retry UI",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/browser-summary.json",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Independent actual local production browser: 73 behavior records including 56 screen/width checks (14×1440/1280/768/390), 46 exact file hashes; full synthetic applicant journey, actual persisted/reset state, actual local research and browser-only fault/offline separate.",
+      "partial": false
+    },
+    {
+      "id": "APP-01",
+      "category": "workspace",
+      "title": "Shortlist save and remove",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "APP-02",
+      "category": "workspace",
+      "title": "Document checklist source provenance",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "APP-03",
+      "category": "workspace",
+      "title": "Tracker status persistence",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "APP-04",
+      "category": "workspace",
+      "title": "Calendar source and date semantics",
+      "status": "NOT_RUN",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "backend/tests/test_global_workspace.py",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Source-backed application calendar and scoped actual published deadline pass, contradictory/unknown deadlines not invented. Manual personal due-date entry in expanded independent oracle is not supported and was not required explicitly in original TЗ. Do not claim personal manual dates.",
+      "partial": true
+    },
+    {
+      "id": "APP-05",
+      "category": "workspace",
+      "title": "Roadmap next actions",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "APP-06",
+      "category": "workspace",
+      "title": "Plan export",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "APP-07",
+      "category": "workspace",
+      "title": "Ownership isolation",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "APP-08",
+      "category": "workspace",
+      "title": "Reset/delete and corruption recovery",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"calendar_source_date\": \"pass\", \"export\": \"pass\", \"isolation_and_reset\": \"pass\", \"manual_due_date\": \"not provided by backend contract; published dates only\", \"profile_persistence\": \"pass\", \"source_checklist_progress\": \"pass\", \"synthetic_sessions\": 2}",
+      "partial": false
+    },
+    {
+      "id": "UI-01",
+      "category": "ui",
+      "title": "Fourteen functional screens",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/browser-summary.json",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Independent actual local production browser: 73 behavior records including 56 screen/width checks (14×1440/1280/768/390), 46 exact file hashes; full synthetic applicant journey, actual persisted/reset state, actual local research and browser-only fault/offline separate. Automated keyboard/viewport and visual checks only; no full WCAG conformance claim.",
+      "partial": false
+    },
+    {
+      "id": "UI-02",
+      "category": "ui",
+      "title": "Responsive real application",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/browser-summary.json",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Independent actual local production browser: 73 behavior records including 56 screen/width checks (14×1440/1280/768/390), 46 exact file hashes; full synthetic applicant journey, actual persisted/reset state, actual local research and browser-only fault/offline separate. Automated keyboard/viewport and visual checks only; no full WCAG conformance claim.",
+      "partial": false
+    },
+    {
+      "id": "UI-03",
+      "category": "ui",
+      "title": "Keyboard and accessible interaction",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/browser-summary.json",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Independent actual local production browser: 73 behavior records including 56 screen/width checks (14×1440/1280/768/390), 46 exact file hashes; full synthetic applicant journey, actual persisted/reset state, actual local research and browser-only fault/offline separate. Automated keyboard/viewport and visual checks only; no full WCAG conformance claim.",
+      "partial": false
+    },
+    {
+      "id": "UI-04",
+      "category": "ui",
+      "title": "Loading empty retry offline",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/browser-summary.json",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Independent actual local production browser: 73 behavior records including 56 screen/width checks (14×1440/1280/768/390), 46 exact file hashes; full synthetic applicant journey, actual persisted/reset state, actual local research and browser-only fault/offline separate. Automated keyboard/viewport and visual checks only; no full WCAG conformance claim.",
+      "partial": false
+    },
+    {
+      "id": "UI-05",
+      "category": "ui",
+      "title": "Profile to plan end-to-end",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/browser-summary.json",
+        "frontend/tests/browser_global.py"
+      ],
+      "note": "Independent actual local production browser: 73 behavior records including 56 screen/width checks (14×1440/1280/768/390), 46 exact file hashes; full synthetic applicant journey, actual persisted/reset state, actual local research and browser-only fault/offline separate. Automated keyboard/viewport and visual checks only; no full WCAG conformance claim.",
+      "partial": false
+    },
+    {
+      "id": "UI-06",
+      "category": "ui",
+      "title": "Public deployment E2E",
+      "status": "NOT_RUN",
+      "evidence": [
+        "frontend/tests/browser_global.py --public"
+      ],
+      "note": "Actual public v3 deployment and exact-release browser run pending; entrant has approved a public free demo, and public delivery is part of the task. Local loopback evidence is not public deployment.",
+      "partial": false
+    },
+    {
+      "id": "SEC-01",
+      "category": "security",
+      "title": "Release secret/private data audit",
+      "status": "PASS",
+      "evidence": [
+        "tools/release/public_manifest.py",
+        "tools/release/test_v3_release_manifest.py",
+        "tools/release/tested_artifacts_v3.py",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "note": "Exact source allowlist, scoped synthetic exceptions, no detected secret signature in current source inventory; final manifest write/verify and tracked pin gate before publication. Local/CI artifact scans and manual review are limited checks, not proof no arbitrary PII/secret exists.",
+      "partial": false
+    },
+    {
+      "id": "SEC-02",
+      "category": "security",
+      "title": "Unknown/malformed input",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/real-api-final.json",
+        "qa/eval-v3/run_real_acceptance.py"
+      ],
+      "note": "{\"arbitrary_research_url\": \"422\", \"cross_site_mutation\": \"403\", \"malformed_json\": \"422\", \"oversized_body\": \"413\", \"unknown_university\": \"404\"}",
+      "partial": false
+    },
+    {
+      "id": "REG-01",
+      "category": "regression",
+      "title": "V2 exact regression",
+      "status": "PASS",
+      "evidence": [
+        "qa/eval-v3/v2-regression-pins.json",
+        "qa/eval-v3/verify_frozen.py",
+        "qa/eval-v2/oracle-v2.json",
+        ".github/workflows/ci.yml"
+      ],
+      "note": "39 exact prior v2 tests/source-data/oracle file hashes match accepted baseline. Original 157 automated and 38 browser behavior checks remain unchanged; local full backend/old+new frontend/source tests and v2 48/48+6 rerun reported by lane/root. Separate exact remote CI remains pending.",
+      "partial": false
+    },
+    {
+      "id": "REL-01",
+      "category": "release",
+      "title": "Reproducible clean release and signed evidence provenance",
+      "status": "NOT_RUN",
+      "evidence": [
+        ".github/workflows/ci.yml",
+        "tools/release/tested_artifacts_v3.py",
+        "qa/eval-v3/catalog-reconciliation.json"
+      ],
+      "note": "Clean local evidence available; successful exact published v3 GitHub Actions and final public release not yet observed in pre-publication matrix. No public/hosted/paid claim.",
+      "partial": false
+    },
+    {
+      "id": "HUM-01",
+      "category": "human",
+      "title": "Representative human usability",
+      "status": "NOT_RUN",
+      "evidence": [
+        "qa/eval-v3/HUMAN-USABILITY.md"
+      ],
+      "note": "Entrant explicitly selected automated checks only. Actual human study DEFERRED by entrant, zero participant results; not a technical release blocker for approved scope.",
+      "partial": false
+    },
+    {
+      "id": "DEMO-01",
+      "category": "presentation",
+      "title": "Honest 2–3 minute final demo",
+      "status": "PASS",
+      "evidence": [
+        "docs/V3-PITCH.md",
+        "frontend/tests/browser_global.py",
+        "docs/V3-ACCEPTANCE.md"
+      ],
+      "note": "Release management verified a real 2:23 local demo with 15 actual scenes; separate final package/public video link, exact public browser proof and entrant-approved contest submission remain pending. No organizer submission or award claim.",
+      "partial": false
+    }
+  ]
+}
