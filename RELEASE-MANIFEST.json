@@ -13,8 +13,8 @@
   "source_and_evidence_files": [
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 5059,
-      "sha256": "92c4267546516e04d93efd4d4e462a0cc63e3a29c9b284dc9f45ffef69dcd76d"
+      "bytes": 5065,
+      "sha256": "024d20a7a5c9f47a2ec19b3943aa9627eda432c020949a9e16825839c77680c8"
     },
     {
       "path": ".gitignore",

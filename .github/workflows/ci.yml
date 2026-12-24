@@ -95,7 +95,7 @@ jobs:
         run: python -B tools/release/tested_artifacts.py "$RUNNER_TEMP/admitproof-evidence" --sha "$GITHUB_SHA"
       - name: Upload synthetic, reviewed QA artifacts
         if: success()
-        uses: actions/upload-artifact@b7c566a772e6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: admitproof-evidence-${{ github.sha }}
           path: ${{ runner.temp }}/admitproof-evidence/
