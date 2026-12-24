@@ -1,0 +1,596 @@
+{
+  "fixture_version": "admitproof-evidence-gold-20261224.1",
+  "catalog_version": "CN-CS-2027A-20261224.v1",
+  "provenance": "Researcher-assigned expectations from the official evidence, independent of application implementation. No real applicant information. Not measured performance.",
+  "conventions": {
+    "inputs": "Partial synthetic profiles targeted at specific claims. Missing untested fields stay unknown. Expected keys describe the tested claims, not the entire admissions outcome.",
+    "money": "When cost or funds is in one currency and the user supplies another, do not compare without a dated rate. No FX provided.",
+    "admission": "No case adjudicates admission, final eligibility, award or probability.",
+    "status": "Tests may map field names in the implementation to these meanings; never silently omit a disputed amount or a required qualification.",
+    "reported_scores": "Illustrative IELTS overall/component totals use ordinary band increments; all CSCA flags refer to the papers, not a fabricated passing score."
+  },
+  "cases": [
+    {
+      "id": "AP-01",
+      "program_id": "ujs-cst",
+      "title": "A USD bank balance does not make annual tuition affordable",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-04-12",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6.5,
+          "bands": {
+            "listening": 7,
+            "reading": 6.5,
+            "writing": 6.5,
+            "speaking": 6
+          },
+          "test_date": "2026-10-01"
+        },
+        "csca": {
+          "has_official_score_report": true,
+          "subjects": [
+            "mathematics",
+            "physics"
+          ],
+          "exam_language": "en"
+        },
+        "education": {
+          "credential": "upper_secondary_school_leaving_diploma",
+          "institutional_equivalence": "not_individually_adjudicated"
+        },
+        "annual_tuition_budget": {
+          "amount": 19999,
+          "currency": "CNY"
+        },
+        "financial_evidence": {
+          "document": "family_deposit_certificate",
+          "amount": 5000,
+          "currency": "USD"
+        }
+      },
+      "expected": {
+        "ielts_route": "meets_published_threshold",
+        "annual_tuition": {
+          "kind": "tuition",
+          "amount": 20000,
+          "currency": "CNY",
+          "period": "academic_year",
+          "budget_status": "below_stated_tuition",
+          "gap": 1
+        },
+        "proof_of_funds": {
+          "amount_role": "recommended",
+          "status": "meets_recommendation",
+          "evidence_document": "provided"
+        },
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "ujs.ielts",
+        "ujs.csca_mathematics",
+        "ujs.csca_physics",
+        "ujs.tuition",
+        "ujs.funds"
+      ]
+    },
+    {
+      "id": "AP-02",
+      "program_id": "ujs-cst",
+      "title": "Strict language threshold and non-binding funding recommendation",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-04-12",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6,
+          "bands": {
+            "listening": 6,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 6
+          },
+          "test_date": "2026-10-01"
+        },
+        "other_language_routes": [],
+        "education": {
+          "credential": "upper_secondary_school_leaving_diploma",
+          "institutional_equivalence": "not_individually_adjudicated"
+        },
+        "annual_tuition_budget": {
+          "amount": 20000,
+          "currency": "CNY"
+        },
+        "financial_evidence": {
+          "document": "property_certificate",
+          "amount": 4500,
+          "currency": "USD"
+        }
+      },
+      "expected": {
+        "ielts_route": "does_not_meet_published_ielts_wording",
+        "ielts_operator": "gt",
+        "tuition_budget": "covers_stated_tuition_only",
+        "proof_of_funds": "accepted_document_below_recommendation_not_hard_fail",
+        "admission": "not_determined",
+        "csca_score_deadline_for_autumn": "confirm_with_institution"
+      },
+      "required_evidence": [
+        "ujs.ielts",
+        "ujs.tuition",
+        "ujs.funds",
+        "ujs.csca_deadline_scope"
+      ]
+    },
+    {
+      "id": "AP-03",
+      "program_id": "nwpu-cst",
+      "title": "A high overall IELTS result cannot erase one low band",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-02-15",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6,
+          "bands": {
+            "listening": 6.5,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 5
+          },
+          "test_date": "2026-10-01"
+        },
+        "other_language_routes": [],
+        "annual_tuition_budget": {
+          "amount": 25000,
+          "currency": "CNY"
+        },
+        "financial_evidence": {
+          "document": "sponsor_bank_statements",
+          "months_covered": 6,
+          "remaining_balance": {
+            "amount": 5000,
+            "currency": "USD"
+          }
+        }
+      },
+      "expected": {
+        "ielts_overall": "meets_published_threshold",
+        "ielts_components": "does_not_meet_published_threshold",
+        "failing_components": [
+          "speaking"
+        ],
+        "ielts_route": "does_not_meet_published_threshold",
+        "proof_of_funds": "meets_document_period_and_amount",
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "nwpu.ielts",
+        "nwpu.components",
+        "nwpu.funds",
+        "nwpu.tuition"
+      ]
+    },
+    {
+      "id": "AP-04",
+      "program_id": "nwpu-cst",
+      "title": "Missing IELTS components and incomplete bank statement period",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-02-15",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6,
+          "test_date": "2026-10-01"
+        },
+        "other_language_routes": [],
+        "financial_evidence": {
+          "document": "applicant_bank_statements",
+          "months_covered": 1,
+          "remaining_balance": {
+            "amount": 5000,
+            "currency": "USD"
+          }
+        },
+        "education": {
+          "credential": "KG_vocational_college_diploma",
+          "separate_upper_secondary_certificate": null
+        }
+      },
+      "expected": {
+        "ielts_overall": "meets_published_threshold",
+        "ielts_components": "unknown_missing_subscores",
+        "proof_of_funds": "balance_met_statement_period_not_met",
+        "credential": "unknown_ask_admissions",
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "nwpu.ielts",
+        "nwpu.components",
+        "nwpu.funds",
+        "nwpu.diploma"
+      ]
+    },
+    {
+      "id": "AP-05",
+      "program_id": "jnu-cst",
+      "title": "Published language criteria met, application-review route paused in March",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-03-15",
+        "admission_route": "application_review",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 5.5,
+          "bands": {
+            "listening": 6,
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5
+          },
+          "test_date": "2026-10-01"
+        },
+        "csca": {
+          "has_official_score_report": true,
+          "subjects": [
+            "mathematics",
+            "physics"
+          ],
+          "exam_language": "en"
+        },
+        "education": {
+          "credential": "upper_secondary_school_leaving_diploma",
+          "institutional_equivalence": "not_individually_adjudicated"
+        },
+        "annual_tuition_budget": {
+          "amount": 30000,
+          "currency": "CNY"
+        }
+      },
+      "expected": {
+        "ielts_route": "meets_published_threshold",
+        "csca": "required_subjects_documented_no_cut_score_established",
+        "application_window": "between_published_windows",
+        "opens_next": "2027-04-01",
+        "tuition_budget": "covers_provisional_tuition_only",
+        "proof_of_funds": "unknown_in_reviewed_guide_not_a_waiver",
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "jnu.ielts",
+        "jnu.components",
+        "jnu.csca_mathematics",
+        "jnu.csca_physics",
+        "jnu.w1_closes",
+        "jnu.w2_opens",
+        "jnu.tuition",
+        "jnu.funds_unknown"
+      ]
+    },
+    {
+      "id": "AP-06",
+      "program_id": "buaa-cst",
+      "title": "Tuition and four-year guarantor evidence are separate",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-03-01",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6,
+          "bands": {
+            "listening": 6,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 6
+          },
+          "test_date": "2026-10-01"
+        },
+        "csca": {
+          "has_official_score_report": true,
+          "subjects": [
+            "mathematics",
+            "physics"
+          ],
+          "exam_language": "en"
+        },
+        "annual_tuition_budget": {
+          "amount": 30000,
+          "currency": "CNY"
+        },
+        "financial_evidence": {
+          "document": "guarantor_bank_deposit_certificate",
+          "amount": 100000,
+          "currency": "CNY",
+          "guarantor_letter": true
+        }
+      },
+      "expected": {
+        "ielts_route": "meets_published_threshold",
+        "tuition_budget": "covers_stated_tuition_only",
+        "annual_tuition": {
+          "amount": 30000,
+          "currency": "CNY"
+        },
+        "proof_of_funds": {
+          "status": "below_mandatory_evidence_amount",
+          "derived_minimum": {
+            "amount": 120000,
+            "currency": "CNY"
+          },
+          "shortfall": 20000,
+          "represents": "bank_evidence_not_upfront_tuition"
+        },
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "buaa.ielts",
+        "buaa.csca_mathematics",
+        "buaa.csca_physics",
+        "buaa.funds",
+        "buaa.tuition",
+        "buaa.offered"
+      ]
+    },
+    {
+      "id": "AP-07",
+      "program_id": "buaa-cst",
+      "title": "English-medium school certificate needs university approval",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-05-11",
+        "english": null,
+        "other_language_routes": [
+          {
+            "type": "all_high_school_courses_english",
+            "school_certificate_provided": true,
+            "university_approval": "pending"
+          }
+        ],
+        "csca": {
+          "has_official_score_report": true,
+          "subjects": [
+            "mathematics",
+            "physics"
+          ],
+          "exam_language": "en"
+        },
+        "education": {
+          "credential": "upper_secondary_school_leaving_diploma",
+          "institutional_equivalence": "not_individually_adjudicated"
+        },
+        "annual_tuition_budget": {
+          "amount": 30000,
+          "currency": "USD"
+        },
+        "exchange_rate": null
+      },
+      "expected": {
+        "english_route": "pending_university_approval",
+        "tuition_budget": "not_comparable_without_exchange_rate",
+        "general_application_close": "2027-05-30",
+        "csca_required_papers": [
+          "mathematics",
+          "physics"
+        ],
+        "csca_professional_chinese_required_for_selected_track": false,
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "buaa.ielts",
+        "buaa.moi",
+        "buaa.tuition",
+        "buaa.w_closes",
+        "buaa.csca_mathematics",
+        "buaa.csca_physics"
+      ]
+    },
+    {
+      "id": "AP-08",
+      "program_id": "sjtu-gc-cst",
+      "title": "Interim test is not a permanent CSCA waiver",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-03-15",
+        "application_stage": "preliminary_screening",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6,
+          "bands": {
+            "listening": 6,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 6
+          },
+          "test_date": "2026-10-01"
+        },
+        "csca": {
+          "has_official_score_report": false,
+          "subjects": []
+        },
+        "academic_evidence": [
+          {
+            "exam": "SAT",
+            "official_result_provided": true
+          }
+        ],
+        "annual_tuition_budget": {
+          "amount": 150000,
+          "currency": "CNY"
+        },
+        "financial_evidence": {
+          "document": "financial_guarantee_deposit_certificate",
+          "amount": 100000,
+          "currency": "CNY"
+        }
+      },
+      "expected": {
+        "ielts_route": "meets_published_threshold",
+        "csca": "alternate_may_be_used_for_preliminary_review_only",
+        "final_csca_required": [
+          "mathematics"
+        ],
+        "score_report_after_preselection_due": "2027-06-30",
+        "regular_application_close": "2027-03-31",
+        "annual_tuition": "provisional_150000_CNY",
+        "deposit_evidence": "100000_CNY_not_tuition",
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "sjtu-gc.csca_mathematics",
+        "sjtu-gc.csca_due",
+        "sjtu-gc.ielts",
+        "sjtu-gc.regular",
+        "sjtu-gc.tuition",
+        "sjtu-gc.funds"
+      ]
+    },
+    {
+      "id": "AP-09",
+      "program_id": "sjtu-gc-cst",
+      "title": "SAT is not sufficient when CSCA is overdue",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-07-01",
+        "application_stage": "final_selection_after_preselection",
+        "regular_application_submitted": "2027-03-20",
+        "csca": {
+          "has_official_score_report": false,
+          "subjects": []
+        },
+        "academic_evidence": [
+          {
+            "exam": "SAT",
+            "official_result_provided": true
+          }
+        ],
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6.5,
+          "bands": {
+            "listening": 7,
+            "reading": 6.5,
+            "writing": 6,
+            "speaking": 6.5
+          },
+          "test_date": "2026-10-01"
+        }
+      },
+      "expected": {
+        "csca": "final_score_deadline_missed_without_required_math_report",
+        "score_report_due": "2027-06-30",
+        "cs_physics_paper": "not_listed_as_required_csca_for_this_cluster",
+        "admission": "not_determined",
+        "permanent_waiver": false
+      },
+      "required_evidence": [
+        "sjtu-gc.csca_mathematics",
+        "sjtu-gc.csca_due",
+        "sjtu-gc.regular"
+      ]
+    },
+    {
+      "id": "AP-10",
+      "program_id": "sjtu-gc-cst",
+      "title": "Withhold the inconsistent housing subsidy and unverified credential conclusion",
+      "input": {
+        "intake": "2027-autumn",
+        "citizenship": "KG",
+        "native_english": false,
+        "degree": "bachelor",
+        "route_language": "en",
+        "as_of": "2027-02-05",
+        "question": "first_class_accommodation_subsidy_and_credential_equivalence",
+        "english": {
+          "test": "IELTS Academic",
+          "overall": 6,
+          "bands": {
+            "listening": 6,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 6
+          },
+          "test_date": "2026-10-01"
+        },
+        "education": {
+          "credential": "KG_vocational_college_diploma",
+          "separate_upper_secondary_certificate": null
+        },
+        "scholarship_award_letter": false,
+        "annual_tuition_budget": {
+          "amount": 100000,
+          "currency": "CNY"
+        }
+      },
+      "expected": {
+        "scholarship_eligibility": "not_determined_from_ielts",
+        "housing_subsidy_status": "source_conflict",
+        "housing_candidates": [
+          {
+            "amount": 1000,
+            "currency": "CNY"
+          },
+          {
+            "amount": 1100,
+            "currency": "CNY"
+          }
+        ],
+        "housing_period": "month",
+        "housing_resolved_value": null,
+        "tuition_deduction_from_unawarded_scholarship": 0,
+        "credential": "unknown_ask_admissions",
+        "annual_tuition": {
+          "amount": 150000,
+          "currency": "CNY",
+          "status": "provisional"
+        },
+        "admission": "not_determined"
+      },
+      "required_evidence": [
+        "sjtu-gc.housing_table",
+        "sjtu-gc.housing_bullet",
+        "sjtu-gc.housing_central",
+        "sjtu-gc.scholarship",
+        "sjtu-gc.diploma",
+        "sjtu-gc.tuition",
+        "sjtu-gc.ielts"
+      ]
+    }
+  ]
+}

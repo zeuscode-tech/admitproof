@@ -1,0 +1,8 @@
+# Local caches, credentials, virtual environment and release artifacts
+.venv/
+.venv
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*

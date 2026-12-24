@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "catalog_version": "CN-CS-2027A-20261224.v1",
+  "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "created_at_utc": "2026-12-24T04:19:30.470553Z",
+  "observations": [
+    {
+      "source_id": "js_prog",
+      "source_url": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+      "kind": "html",
+      "observed_at_utc": "2026-12-24T04:19:29.958515Z",
+      "http_status": null,
+      "access_status": "not_verified",
+      "reason": "dns_unavailable",
+      "body_sha256": null,
+      "content_status": "not_observed",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed"
+    },
+    {
+      "source_id": "sj_gcfees",
+      "source_url": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/",
+      "kind": "html",
+      "observed_at_utc": "2026-12-24T04:19:30.226512Z",
+      "http_status": null,
+      "access_status": "not_verified",
+      "reason": "dns_unavailable",
+      "body_sha256": null,
+      "content_status": "not_observed",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed"
+    },
+    {
+      "source_id": "bh_subjects",
+      "source_url": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf",
+      "kind": "pdf",
+      "observed_at_utc": "2026-12-24T04:19:30.441327Z",
+      "http_status": null,
+      "access_status": "not_verified",
+      "reason": "dns_unavailable",
+      "body_sha256": null,
+      "content_status": "not_observed",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed"
+    }
+  ],
+  "notes": [
+    "Operator-triggered public GET only; no provider or applicant data.",
+    "Byte-level comparisons can change due to layout or transient content. Prior snapshots are observations, not validated factual baselines.",
+    "An accessible document, matching fragment or identical bytes never proves factual freshness; a human checks exact program, year, and context.",
+    "Redirects were not followed. No automatic catalog or admissions decision updates."
+  ]
+}
+
