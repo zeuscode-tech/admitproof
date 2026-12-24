@@ -1,0 +1,38 @@
+PASS 1440px fictional ledger / 5 rows / no overflow
+PASS screenshot preview-1440
+PASS screenshot source-1440
+PASS 1440px source inspector Escape and focus return
+PASS 1280px fictional ledger / 5 rows / no overflow
+PASS screenshot preview-1280
+PASS 1280px source inspector Escape and focus return
+PASS 768px fictional ledger / 5 rows / no overflow
+PASS screenshot preview-768
+PASS 768px source inspector Escape and focus return
+PASS 390px fictional ledger / 5 rows / no overflow
+PASS screenshot preview-390
+PASS screenshot source-390
+PASS 390px source inspector Escape and focus return
+PASS 320px fictional ledger / 5 rows / no overflow
+PASS screenshot preview-320
+PASS 320px source inspector Escape and focus return
+PASS 320px DejaVu Sans fallback-font header and reliability navigation / no overflow
+PASS 320px DejaVu Sans Mono fallback-font header and reliability navigation / no overflow
+PASS 280px DejaVu Sans Mono fallback-font header and reliability navigation / no overflow
+PASS one-field change recomputes strict language, preserves annual tuition
+PASS filters and two-locator source conflict
+PASS no invented evaluation result on preview
+PASS injected catalog outage: no fake results; explicit preview only
+PASS screenshot catalog-live-1440
+PASS screenshot catalog-live-1280
+PASS screenshot catalog-live-768
+PASS screenshot catalog-live-390
+PASS screenshot jiangsu-ielts-source
+PASS real Jiangsu 6.0 fails strict IELTS route; tuition and recommended financial evidence separated
+PASS real NWPU equality meets overall; missing component values remain unknown
+PASS screenshot sjtu-official-conflict
+PASS Shanghai Jiao Tong: real conflicting housing amounts and both source locators
+PASS follow-up retains separate tuition and bank criteria; multi-intent may add application fees and required documents
+PASS unknown follow-up returns backend clarification; not an empty fake result
+PASS screenshot measured-futureagi
+PASS actual stored Future AGI evaluation rendered including guard controls and scope limitation
+37 assertions/artifacts recorded; not an admissions or Future AGI metric.

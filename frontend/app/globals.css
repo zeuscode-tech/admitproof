@@ -36,3 +36,14 @@
 @media(max-width:520px){.comparison-stats{grid-template-columns:1fr}.check-table-row,.check-table-head{font-size:11px;grid-template-columns:1.2fr 1fr 1fr}.independent-eval{padding:10px}}
 
 .assertion-list{margin:7px 0;padding-left:18px;display:grid;gap:6px}.assertion-list li{font-size:11px;border-top:1px solid var(--edge);padding:5px 0;overflow-wrap:anywhere}.assertion-list li>span{margin-left:8px;font-weight:700}.assert-pass{color:#245c39}.assert-fail{color:#985533}.assertion-list dl div{display:grid;grid-template-columns:65px minmax(0,1fr);gap:6px}.assertion-list dt{color:var(--muted)}.assertion-list dd{margin:0}.assertion-list code{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* A narrow header must respect font-dependent intrinsic widths. Compact the
+   brand and nav at phone widths; let the nav wrap instead of overflowing. */
+@media(max-width:360px){
+ .top-inner{flex-wrap:wrap;align-content:center;gap:4px 6px;padding-block:7px}
+ .wordmark{font-size:18px;gap:5px}
+ .wordmark svg{width:27px;height:27px}
+ .wordmark span{margin-left:-4px}
+ .top nav{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+ .top nav button{padding:6px;min-height:34px}
+}

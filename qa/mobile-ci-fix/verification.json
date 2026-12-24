@@ -1,0 +1,100 @@
+{
+  "prior_remote_main": "fb637b6bbd00efa05f5e799af2338dcb5817b696",
+  "prior_ci_run": "51516080998",
+  "prior_frontend_source_tree_sha256": "c1661de813800f67eae73b269e187e7e8676fdff7082847146ce1353111fa953",
+  "fixed_frontend_source_tree_sha256": "c3bdecd2a8a4bc4ba6d62281807880b59073b8cb0233ed8a5438b7b8fe8f6299",
+  "digest_recipe": "SHA256 UTF-8 concatenation of sorted relative POSIX paths, NUL, lowercase file SHA256, newline (excluding build artifacts)",
+  "frontend_file_sha256": {
+    ".env.example": "feb1a0578f6d0bcefd1f435525c8542028d3779b0946255a8513d915ea5183fe",
+    ".gitignore": "ec11b915ef19a5fb88ed0250d1f4cce5ba8f269e413eea8761cd795f80151424",
+    "README.md": "4a168d5d4b2ebc23e7b8ffc8221f4ad4e7e9fba16e27bdb5d39a8270e0cd2da6",
+    "app/globals.css": "e8d7d3f5da022d7b3fbf446cd5435d61df55206ce49ec7c4719cc6db3b381017",
+    "app/layout.tsx": "40af351936d968192d22301f223e54a12e3d24f3bc7c9c13df1d8950a08cff6f",
+    "app/page.tsx": "998e00676cf603b01dc74ffaba9ed81678b154eb437bbd8cde22360d08646a8a",
+    "app/preview/page.tsx": "857b2cb90ff26b06e190c8a1d3a700ae25aacf2ea0ac39df6f26f341f434ee80",
+    "components/details.tsx": "8fecec0af395f2b41b5849e76d8fd736ca583cd67055cee6fdc2144c12b2cf2f",
+    "components/icons.tsx": "f6b63a5853ad3b06326fbd692e7efda075fa90acceaf65634f874a266e363281",
+    "components/profile.tsx": "378f0922e66d793efbcbc4eaca9a2cb9c04726ac8d035d439d2cc6e8247c8858",
+    "components/proof.tsx": "9d80fd015f0d17fdabefa52f30a3ec62d1c8b896d5c233fe2a6501db3fbbf883",
+    "components/reliability.tsx": "96e91a04fde01176d0273e08361ca63acd996e050479a242104fa79e66bd39c4",
+    "components/workbench.tsx": "246f4ca1cf99dcfc6dcd4d85a572399e1b3f9b2b74544997eea6287b733cefce",
+    "docs/product-qa.md": "098d553983478f35baa24eac8c84f89fffa2fc7a40481c110916bcd028eaf8c2",
+    "lib/domain.mjs": "c828c1300bff521d233e112de2b31ed7ce790acaa9c31bd64422003c5b04e262",
+    "lib/preview.ts": "5549142db5090d298d25f578072f33e8f55510bd1ddd5941115a3c9c8f4975a6",
+    "lib/types.ts": "2bf226e8e2701749bf65be9c3d1934e819f491c39ec95a2665861086776e7bd2",
+    "next-env.d.ts": "879741880b6ab48da99dcc06dcc674d381c9826137b0496bf7bb368f302de9fc",
+    "next.config.mjs": "f8a2d81ab071f5fdbd89580c71a615d6fc5e09c8313ae9214a5b70ca9e51232a",
+    "package-lock.json": "996a17265bb9a2783ae0fd6d7636046b79086c110ec85163f2dc968ef2f24bb9",
+    "package.json": "440c73684b1240d2f353bf125bb5048f66b6e377316616688f06a85f26b978e0",
+    "tests/browser_smoke.py": "6dd32f5d9de69ca7fa951115630b9bf4a24d30332280ab1e45b6b97f2002d387",
+    "tests/browser_v2.py": "572aa7ce74750fd6d0a2c5d048609d98d97ad2452cd3975dcd0b3bfe0db831e7",
+    "tests/domain.test.mjs": "91068aa7b4c11e2142d7cf0e7f908360aed05efbf9fb084b66ba64caa49e2d9b",
+    "tsconfig.json": "6bf102b8ecab1f3d366d415e0ea89bb95b2f90036570e40703a2175cd62f10b7"
+  },
+  "changed_frontend_files": {
+    "app/globals.css": "e8d7d3f5da022d7b3fbf446cd5435d61df55206ce49ec7c4719cc6db3b381017",
+    "tests/browser_smoke.py": "6dd32f5d9de69ca7fa951115630b9bf4a24d30332280ab1e45b6b97f2002d387"
+  },
+  "all_authored_files_match_tested_build": true,
+  "next_generated_env_hash": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+  "root_cause": "At 320px header flex row could exceed viewport with wider fallback fonts. Only navigation and Reliability button crossed viewport; min-content brand widths and non-wrapping header caused overflow. Fix scopes compact and wrapping header to <=360px; no root clipping or overflow hiding.",
+  "before_observed": {
+    "320_DejaVu_Sans": {
+      "scroll_width": 331,
+      "nav_right_px": 330.7
+    },
+    "320_DejaVu_Sans_Mono": {
+      "scroll_width": 335,
+      "nav_right_px": 334.5
+    },
+    "320_Noto_Sans_Mono": {
+      "scroll_width": 334,
+      "nav_right_px": 333.6
+    }
+  },
+  "after_diagnostic": {
+    "combinations": 33,
+    "viewport_widths": [
+      320,
+      300,
+      280
+    ],
+    "font_stack_variations": 11,
+    "all_exact_width": true,
+    "overflowing_elements": 0,
+    "record_sha256": "6b112884fb21e3049ebddd518d9a278a265cf85ca3ca052e779e7e5d11dd6a55"
+  },
+  "frontend_unit": {
+    "passed": 59,
+    "total": 59,
+    "skipped": 0
+  },
+  "typescript": "pass",
+  "next_build": "pass",
+  "browser_suites": {
+    "legacy": {
+      "behavior_records": 23,
+      "screenshots_generated_and_hash_checked": 14,
+      "manifest_sha256": "4ff4a969523e124030c2e830e7b8ff9d76aa87f0d0a69c3dff7c1ffb544b23f1"
+    },
+    "v2": {
+      "behavior_records": 14,
+      "screenshots_generated_and_hash_checked": 15,
+      "manifest_sha256": "dba810761ea27baae866cf603d4f3bb0e2131b739a331563ef7823b614100438"
+    },
+    "synthetic": {
+      "behavior_records": 1,
+      "screenshots_generated_and_hash_checked": 2,
+      "manifest_sha256": "68ccef62390bb5cd416b694d057ba9aa8b55cf0493012a6decf1060d236ad2cf"
+    }
+  },
+  "total_grouped_behavior_records": 38,
+  "total_generated_png": 31,
+  "retained_mobile_screenshots": {
+    "preview-320.png": "d99e18e16d82c5a8aaac7da07ab38540dd5c76df8e763b440807331e65764567",
+    "catalog-v2-320.png": "ebb180dce2709c6568fd47655066c551f71b5a54f1ba78f4117a7f1721718022",
+    "preview-320-wide-font.png": "39655122e6e893d0adbbec1d77a5a9dcee0b5f2012c400693cd6697d38cc578a",
+    "preview-280-wide-font.png": "5549c70421ecc9b8f28f94929d95c49ead6a78f2fcd0884f113c1bb1769013ea"
+  },
+  "scope": "Chrome/Chromium local (158.0.8127.0), Node 24.24.0. Playwright checks used actual local FastAPI and separately labeled synthetic source overlay. No claim about remote CI completion; that is verified separately. Requested font family stacks include fallbacks. Prior screenshots retained in qa/frontend-v2 and are clearly historical."
+}

@@ -28,8 +28,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7839,
-      "sha256": "71110313409087ef6a526e6a627aef773ae158357961437f5c8fc1829652d331"
+      "bytes": 8015,
+      "sha256": "fdedfc9506a5c5b959308307c0dafd1a77281ccb52cec9c13ccb33c93f704199"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -213,8 +213,8 @@
     },
     {
       "path": "frontend/app/globals.css",
-      "bytes": 22781,
-      "sha256": "5bb568524dca490ad907c8b92fd383e8e83b38d1af0772096d1f1974e40cbdbc"
+      "bytes": 23275,
+      "sha256": "e8d7d3f5da022d7b3fbf446cd5435d61df55206ce49ec7c4719cc6db3b381017"
     },
     {
       "path": "frontend/app/layout.tsx",
@@ -303,8 +303,8 @@
     },
     {
       "path": "frontend/tests/browser_smoke.py",
-      "bytes": 9440,
-      "sha256": "a3da1dc2e7134e4ab255430fa48a8c92aadcf70108e61f0760e1a855ec242dfb"
+      "bytes": 10943,
+      "sha256": "6dd32f5d9de69ca7fa951115630b9bf4a24d30332280ab1e45b6b97f2002d387"
     },
     {
       "path": "frontend/tests/browser_v2.py",
@@ -755,6 +755,86 @@
       "path": "qa/independent-api-qa.py",
       "bytes": 15054,
       "sha256": "ada5f2ed639074dc11567208a1563f2885c2690b7fd34ff9517e8a8c3374b903"
+    },
+    {
+      "path": "qa/mobile-ci-fix/README.md",
+      "bytes": 1510,
+      "sha256": "f8240229502f0fcd2d2b4518e9bf87796d0d3436a2742e54e90f52737de3be30"
+    },
+    {
+      "path": "qa/mobile-ci-fix/build.txt",
+      "bytes": 887,
+      "sha256": "e8cd87abbd6397a4deeb90bb420c738e52d0bdb138fae7a712b38d3fb8ff3f82"
+    },
+    {
+      "path": "qa/mobile-ci-fix/catalog-v2-320.png",
+      "bytes": 67257,
+      "sha256": "ebb180dce2709c6568fd47655066c551f71b5a54f1ba78f4117a7f1721718022"
+    },
+    {
+      "path": "qa/mobile-ci-fix/diagnostic-after.txt",
+      "bytes": 2157,
+      "sha256": "6b112884fb21e3049ebddd518d9a278a265cf85ca3ca052e779e7e5d11dd6a55"
+    },
+    {
+      "path": "qa/mobile-ci-fix/legacy-browser.txt",
+      "bytes": 2093,
+      "sha256": "8fec117efc98777abf8df6ef9f8834faf717e947a9323e6443f499fc7d0417c4"
+    },
+    {
+      "path": "qa/mobile-ci-fix/legacy-manifest.json",
+      "bytes": 5637,
+      "sha256": "4ff4a969523e124030c2e830e7b8ff9d76aa87f0d0a69c3dff7c1ffb544b23f1"
+    },
+    {
+      "path": "qa/mobile-ci-fix/preview-280-wide-font.png",
+      "bytes": 57089,
+      "sha256": "5549c70421ecc9b8f28f94929d95c49ead6a78f2fcd0884f113c1bb1769013ea"
+    },
+    {
+      "path": "qa/mobile-ci-fix/preview-320-wide-font.png",
+      "bytes": 60126,
+      "sha256": "39655122e6e893d0adbbec1d77a5a9dcee0b5f2012c400693cd6697d38cc578a"
+    },
+    {
+      "path": "qa/mobile-ci-fix/preview-320.png",
+      "bytes": 67939,
+      "sha256": "d99e18e16d82c5a8aaac7da07ab38540dd5c76df8e763b440807331e65764567"
+    },
+    {
+      "path": "qa/mobile-ci-fix/synthetic-browser.txt",
+      "bytes": 258,
+      "sha256": "a2a9e71b022f9312006f980d52a29f63b78fb8a5373ab0546c48772536a935d5"
+    },
+    {
+      "path": "qa/mobile-ci-fix/synthetic-manifest.json",
+      "bytes": 768,
+      "sha256": "68ccef62390bb5cd416b694d057ba9aa8b55cf0493012a6decf1060d236ad2cf"
+    },
+    {
+      "path": "qa/mobile-ci-fix/typecheck.txt",
+      "bytes": 200,
+      "sha256": "30cd15736c7c3cd32e6cc519353ab842e53eaa73b1e3aa11a101447d923940b0"
+    },
+    {
+      "path": "qa/mobile-ci-fix/unit.txt",
+      "bytes": 4722,
+      "sha256": "81b76062fa758bafa48ade03a3b4ec9f72246d23315acc37485e95590eefe546"
+    },
+    {
+      "path": "qa/mobile-ci-fix/v2-browser.txt",
+      "bytes": 1907,
+      "sha256": "faba87273b324e14a96231c030902bf09211a4a3020031726d4be1aa499b8e37"
+    },
+    {
+      "path": "qa/mobile-ci-fix/v2-manifest.json",
+      "bytes": 5286,
+      "sha256": "dba810761ea27baae866cf603d4f3bb0e2131b739a331563ef7823b614100438"
+    },
+    {
+      "path": "qa/mobile-ci-fix/verification.json",
+      "bytes": 5658,
+      "sha256": "fe5eda63941d844ceae8e8318a3ca7924f3e09f1502e334801abab24201877e3"
     },
     {
       "path": "qa/record-demo.py",

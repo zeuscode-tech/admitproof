@@ -1,0 +1,154 @@
+{
+  "kind": "frontend-browser-v2",
+  "synthetic_source_observations": false,
+  "timestamp_utc": "2026-12-24T05:20:20Z",
+  "results": [
+    {
+      "check": "screenshot catalog-v2-1440",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "8f9bd54bc3c4a0ebafb9e37bc1221f18e5e7c1b3913e65aba02d658627840dea"
+    },
+    {
+      "check": "screenshot expanded-profile-1440",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "c233721c95ae0b71582df202ba455628b695f7c99abcb966028f37438eb3ae5f"
+    },
+    {
+      "check": "1440px actual catalog and extended profile; no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot catalog-v2-1280",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "86f9d9bac72c511006236bdb678b68f3987dc0463536fde528cc40bdaadf2e50"
+    },
+    {
+      "check": "1280px actual catalog and extended profile; no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot catalog-v2-768",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "b23155481ef1480be19e07a461678af2a886640b31e274f509dc48fb163ace28"
+    },
+    {
+      "check": "768px actual catalog and extended profile; no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot catalog-v2-390",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "18142831515f24250f506c2cc0e797270a96cb7057f904c95d9fef755fbaca85"
+    },
+    {
+      "check": "screenshot expanded-profile-390",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "f220ffca4d510f6f26545c6453a7e7c928e573fa45c8a136b7573cbe799d289b"
+    },
+    {
+      "check": "390px actual catalog and extended profile; no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot catalog-v2-320",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "ebb180dce2709c6568fd47655066c551f71b5a54f1ba78f4117a7f1721718022"
+    },
+    {
+      "check": "320px actual catalog and extended profile; no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "check": "Real compare request contains selected IDs, CSCA zero score and report/language, bank evidence balance/period/guarantor, alternate route and dates without merging tuition",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot personalized-bank-period",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "1e2da01ef8257f7b966aee0d55de96105c2b80db3a0963fcc86a911fc04f8a46"
+    },
+    {
+      "check": "Personalized facets actually rendered: failed reading band, separate annual tuition, bank period failure, CSCA papers, admission not determined",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot named-multi-intent-plan",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "c1babd4905b33abf3d77e9a6bf05479221551189adf02d8fd49d984c3e3901ec"
+    },
+    {
+      "check": "screenshot actual-future-agi-trace",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "ddba1a61b9b6bfeacec2b7101d80a53bbd38eba6670b1cc5b977817f91289a56"
+    },
+    {
+      "check": "Named multi-intent plan and grounded answer inspect evidence and real local FITracer span events",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot question-profile-conflict",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "5f4f6a75aff3ec41b279f17a86cdca8ce4705f0dbc55e650d7ff1777fd343dee"
+    },
+    {
+      "check": "Named outside selection + contradictory question return clarification and no result; no profile overwrite",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot stale-source-context",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "6c9f96f9d8307da276037f094342624bc880513e3cbb596650b969ada2f5fd2d"
+    },
+    {
+      "check": "Real Jiangsu stale passport example and intake-uncertain CSCA cutoff surfaced with confirmation action",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot official-conflict-source-v2",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "01185ac56a3cbc31f49bff187eb692f9ef1c4a2cbffc3522ce856ff1c66074db"
+    },
+    {
+      "check": "Known scholarship conflict retains both figures and all official locators; selection never promised",
+      "result": "pass"
+    },
+    {
+      "check": "Invalid funds update blocks new request and clearly retains previous results",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot reliability-v2",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "960f167e79ad15c58a01b1b1813527bd101e41adb0fa4248baa45a67fd3cea75"
+    },
+    {
+      "check": "Exact measured evaluation record displayed",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot source-register",
+      "result": "pass",
+      "kind": "actual-local-fastapi",
+      "sha256": "a7a560e098836ab12d5fa2e6da42986ce5dd41e289f5399e89a5201768147349"
+    },
+    {
+      "check": "Official source register from actual API; reachability never implies factual freshness",
+      "result": "pass",
+      "source_count": 10
+    }
+  ]
+}

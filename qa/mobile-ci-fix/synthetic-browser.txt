@@ -1,0 +1,4 @@
+PASS screenshot synthetic-observation-changed
+PASS screenshot synthetic-observation-unavailable
+PASS Actual local API serving separately labeled synthetic changed and unavailable observation records, no current-fact claim
+1 behavioral records, 2 screenshots

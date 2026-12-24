@@ -1,0 +1,23 @@
+{
+  "kind": "frontend-browser-v2",
+  "synthetic_source_observations": true,
+  "timestamp_utc": "2026-12-24T05:20:30Z",
+  "results": [
+    {
+      "check": "screenshot synthetic-observation-changed",
+      "result": "pass",
+      "kind": "synthetic-source-observation",
+      "sha256": "be5cea45c43c04e7e44939ea4cae20e0c9e92a9223b5f02902361079aef02b88"
+    },
+    {
+      "check": "screenshot synthetic-observation-unavailable",
+      "result": "pass",
+      "kind": "synthetic-source-observation",
+      "sha256": "36de1eb9a0433fdfe60112c26198bfbf157dac4b3acaf8166c9226308f35e388"
+    },
+    {
+      "check": "Actual local API serving separately labeled synthetic changed and unavailable observation records, no current-fact claim",
+      "result": "pass"
+    }
+  ]
+}

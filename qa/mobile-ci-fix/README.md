@@ -1,0 +1,7 @@
+# Mobile CI fix: narrow header intrinsic widths
+
+GitHub Actions run 51516080998 failed original 320px preview overflow check. Reproduced locally by applying wider system fallback font families: at 320px, the prior document expanded to 331px (DejaVu Sans) or 335px (DejaVu Sans Mono), with the navigation and Reliability button exceeding the viewport. Compact/wrapping header CSS only applies at <=360px. No overflow hiding or relaxed assertion.
+
+Rerun of all three browser suites on production Next + actual local FastAPI: 23 legacy behavioral records, 14 v2 records, 1 explicit synthetic source-observation record, totaling 38. All 31 suite screenshots generated and their hashes checked, with complete run manifests and logs preserved here. To avoid duplicates, only the two updated 320px preview/catalog PNGs are retained from these runs. Two additional fallback-font diagnostics screenshots at 320px and 280px accompany 33 diagnostic combinations in diagnostic-after.txt (newline-delimited JSON). Every tested scrollWidth exactly matched viewport; no overflowing elements. The prior qa/frontend-v2 artifact remains historical for the previous source digest.
+
+The production build, TypeScript and 59 unit tests all passed. The new browser cases use 320px DejaVu Sans, 320px DejaVu Sans Mono and 280px DejaVu Sans Mono and preserve the original default-font 320px assertion. See verification.json for exact fixed frontend digest, file hashes and suite records. Remote CI acceptance remains a separate check.

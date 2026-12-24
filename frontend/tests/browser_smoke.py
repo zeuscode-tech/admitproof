@@ -16,7 +16,8 @@ def hit(label,**extra):
 def shot(page,name,kind):
  file=OUT/(name+".png");page.screenshot(path=str(file),full_page=False,animations="disabled"); hit("screenshot "+name,kind=kind,sha256=hashlib.sha256(file.read_bytes()).hexdigest())
 def in_view(page):
- assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), "unexpected horizontal page overflow"
+ bounds=page.evaluate("""()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,overflow:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left})).filter(e=>e.right>innerWidth+1||e.left< -1).slice(0,12)})""")
+ assert bounds["width"]<=bounds["viewport"]+1, f"unexpected horizontal page overflow: {bounds}"
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
  for w in (1440,1280,768,390,320):
@@ -29,6 +30,20 @@ with sync_playwright() as pw:
   if w in (390,1440):shot(page,"source-"+str(w),"fictional-preview")
   page.keyboard.press("Tab");page.keyboard.press("Escape");expect(page.get_by_role("dialog")).to_have_count(0);expect(b).to_be_focused();hit(f"{w}px source inspector Escape and focus return")
   page.close()
+ # Linux fallback font widths used to overflow the unwrappable header at 320px.
+ # Keep the exact default-width regression above; stress intrinsic widths separately.
+ for w,font in ((320,"DejaVu Sans"),(320,"DejaVu Sans Mono"),(280,"DejaVu Sans Mono")):
+  page=browser.new_page(viewport={"width":w,"height":844},device_scale_factor=1)
+  page.goto(A.base+"/preview",wait_until="networkidle")
+  page.add_style_tag(content=f'body{{font-family:"{font}",monospace;}}')
+  expect(page.get_by_role("heading",name="Program ledger")).to_be_visible()
+  in_view(page)
+  expect(page.get_by_role("navigation",name="Workspace views").get_by_role("button",name="Compare",exact=True)).to_be_visible()
+  nav=page.get_by_role("navigation",name="Workspace views").get_by_role("button",name="Reliability",exact=True)
+  expect(nav).to_be_visible()
+  assert nav.evaluate("(el)=>el.getBoundingClientRect().right<=innerWidth+1"), "navigation clipped at narrow fallback-font viewport"
+  nav.click();expect(page.get_by_text("No evaluation in this interface example")).to_be_visible();in_view(page)
+  hit(f"{w}px {font} fallback-font header and reliability navigation / no overflow");page.close()
  page=browser.new_page(viewport={"width":1280,"height":900})
  page.goto(A.base+"/preview",wait_until="networkidle");page.get_by_role("button",name="Aster School of Computing",exact=False).click();expect(page.locator(".program.open").get_by_text("Not met",exact=True).first).to_be_visible()
  page.get_by_label("IELTS overall",exact=False).fill("6.5")
