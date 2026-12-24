@@ -6,11 +6,11 @@ Confirmed submission deadline: 7 January 2027 23:59 IST (8 January 00:29 Asia/Bi
 
 - [ ] Public GitHub repository with reproducible README/setup (review source, license and secret scan first).
 - [ ] Project name AdmitProof; problem and audience; actual solution and stack.
-- [ ] Actual Future AGI SDK eval/guard or observe (local mode labelled; hosted access only if authorized and confirmed).
-- [ ] Demonstrate full trace, eval set, one specific discovered error and verified correction for bonus.
-- [ ] Real <3-minute demo; optional publicly accessible video, live link, slides.
+- [x] Actual local Future AGI SDK evaluation/guard/in-memory trace measured; no hosted access claim.
+- [x] Local QA preserves actual trace events, frozen same-oracle 22/48 → 48/48 and 438/525 → 525/525 findings, and reproducible before/after defects. Show these in the actual recorded demo.
+- [ ] Real 2–3 minute reviewed demo, accessible link after entrant approval; no mock claims.
 - [ ] Form submitted and status explicitly verified on Spaces; confirm exact revision and link.
 
 Judge criteria: usefulness, working end-to-end flow, reliability (find/flag errors), agent behaviour (tool use/planning/verification). Each 25%; guide describes +10 for trace, eval and actual correction. Do not claim award, live-provider results, or broader admissions coverage than tested.
 
-Public landing page says total $5,000. A Dec 16 dashboard announcement gave a smaller distribution; prize amount unresolved. No budget commitment based on prizes. Registration and participation free.
+Public landing page says total $5,000. A Dec 16 dashboard announcement listed $250/$150/$100; prize amount discrepancy remains unresolved. No budget commitment based on prizes. Registration and participation free.

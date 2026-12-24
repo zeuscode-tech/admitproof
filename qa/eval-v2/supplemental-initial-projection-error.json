@@ -1,0 +1,89 @@
+{
+  "label": "supplementary_only_not_part_of_48",
+  "observed_at_utc": "2026-12-24T05:10:05.508011+00:00",
+  "sdk_version": "0.3.8",
+  "raw_candidate_sha256": "72c65fb7e8cee15358734a35a48cb588d1881f0a96a90d90b5c9cc92babe49b2",
+  "network_attempts": 0,
+  "actual_raw_span_event_count": 1642,
+  "results": [
+    {
+      "id": "ACTUAL_DNS_UNAVAILABLE_PROJECTION",
+      "actual": {
+        "http": 200,
+        "source_rows": 10,
+        "all_unverified_real_observation": false
+      },
+      "expected": {
+        "http": 200,
+        "source_rows": 10,
+        "all_unverified_real_observation": true
+      },
+      "passed": false
+    },
+    {
+      "id": "SYNTHETIC_OVERLAY_LABEL",
+      "actual": {
+        "http": 200,
+        "fixture_source_ids": []
+      },
+      "expected": {
+        "http": 200,
+        "fixture_source_ids": [
+          "bh_subjects",
+          "jn_guide",
+          "js_prog",
+          "sj_gcfees"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "INVALID_PII_NOT_ECHOED",
+      "actual": {
+        "http": 422,
+        "marker_repeated": false
+      },
+      "expected": {
+        "http": 422,
+        "marker_repeated": false
+      },
+      "passed": true
+    },
+    {
+      "id": "OUT_OF_CATALOG_ENTITY_CLARIFICATION",
+      "actual": {
+        "http": 200,
+        "no_results": true,
+        "structured_clarification": true
+      },
+      "expected": {
+        "http": 200,
+        "no_results": true,
+        "structured_clarification": true
+      },
+      "passed": true
+    },
+    {
+      "id": "RAW_FI_SPAN_RECORD_COUNTS",
+      "actual": {
+        "successful_post_cases": 37,
+        "mismatch": [],
+        "positive_events": true
+      },
+      "expected": {
+        "successful_post_cases": 37,
+        "mismatch": [],
+        "positive_events": true
+      },
+      "passed": true
+    },
+    {
+      "id": "NO_EXTRA_EVIDENCE_FROM_UNSELECTED_PROGRAMS",
+      "actual": [],
+      "expected": [],
+      "passed": true
+    }
+  ],
+  "passed": 4,
+  "total": 6
+}

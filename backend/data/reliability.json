@@ -7,8 +7,9 @@
   "engine_mode": "local; model-free",
   "eval_template": "equals",
   "guard": "RegexScanner + typed source/role validation",
-  "evaluated_at_utc": "2026-12-24T04:16:58.887949+00:00",
+  "evaluated_at_utc": "2026-12-24T05:08:01.764276+00:00",
   "catalog_version": "CN-CS-2027A-20261224.v1",
+  "implementation_sha256": "b486904e4463b3fe5f572d4b1d7b3ceee16cf1a6c7e92cd7c33dd885d4640e5d",
   "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
   "oracle_sha256": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
   "suite": "admitproof-evidence-gold-20261224.1",
@@ -194,7 +195,7 @@
     "required_references": 53,
     "required_references_present": 53,
     "local_fi_spans": 10,
-    "local_fi_events": 388
+    "local_fi_events": 588
   },
   "negative_controls": [
     {
@@ -232,7 +233,7 @@
     }
   ],
   "network_attempts": 0,
-  "runtime_s": 6.055,
+  "runtime_s": 5.356,
   "llm_calls": 0,
   "remote_exported": false,
   "limit": "This curated mini-suite measures agreement with these scenarios only; it does not measure live source freshness or a general hallucination rate. No live or simulated GPT comparator."

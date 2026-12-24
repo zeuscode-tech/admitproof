@@ -1,0 +1,1465 @@
+{
+  "status": "measured",
+  "candidate_label": "baseline",
+  "measured_at_utc": "2026-12-24T05:05:20.810796+00:00",
+  "backend_source_hashes": {
+    "admitproof_backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "admitproof_backend/agent.py": "e7fdf8c3a490110ef53544c3bf2f8f53ac79ce7c0980551940808cd1e92f72e5",
+    "admitproof_backend/benchmark.py": "7dadef50d3bf8ee6c37a44b2913dec413d3dce27c34763d0ad702d06410ac2a4",
+    "admitproof_backend/catalog.py": "03dc32ec18060fa82abe0c40ac62d991ea83db527679cdedf4f95e95a6725a96",
+    "admitproof_backend/facets.py": "4be078c4b26f739440581bbe88e6e0c96b451d01c4490152230b60717c12c011",
+    "admitproof_backend/main.py": "2e5cea8628075f07773addd6a102f32cf68e3817fd29b6afd1573951b6f2a773",
+    "admitproof_backend/models.py": "235dcc0277ee5cb2eb83c9ccedbcd0b4eab529ca6f3c00de0c955ea9af2a752d",
+    "admitproof_backend/quality.py": "d48a623dff5601b452369cb1401d76d74e04c3e77896039994c7c08ec5a52075",
+    "admitproof_backend/router.py": "a95a717df0f51b73e8575dc5f34cc0403c77fc08030cc4f0f7a6d7992c9d9174",
+    "admitproof_backend/tracing.py": "8b27130f417a08e13f95d09ab16bd4c86b83ef3e87a7c7b7713bdfb211f25f44",
+    "requirements.lock": "96703fb9ec5fd171f42edfab3a146e3d660345e8fe98246539e316d5c0077cd2",
+    "data/catalog.json": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "data/research-gold.json": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+    "compiled_catalog": "d222b016421fed36892ea86bb51fe21138c7807c021bd73498b522e69e25a7d9"
+  },
+  "source_stable_during_run": true,
+  "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "original_research_oracle_sha256": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+  "oracle_v2_sha256": "0fb2982c933447adafe8b91b664c43ff7c167c3e256c86cb37ade41f40e105e9",
+  "observation_fixtures": {
+    "valid": "63d8bb008546b2ad4f26e7f77c6682191f790cf0bf13862ee55c9a6cb380bf81",
+    "invalid": "c3be699fbe7e5dd16e67dfad55f786040fc7170a4e7aded0ef1d811dbad8c884"
+  },
+  "provider": "Future AGI Agent Learning Kit",
+  "sdk_version": "0.3.8",
+  "fi_instrumentation_version": "1.5.2",
+  "eval_template": "equals",
+  "engine": "local model-free",
+  "network_attempts": 0,
+  "hosted_exported": false,
+  "llm_calls": 0,
+  "runtime_s": 14.9863,
+  "cases_passed": 22,
+  "cases_total": 48,
+  "checks_by_group": {
+    "citation_passed": 90,
+    "citation_total": 96,
+    "clarification_passed": 0,
+    "clarification_total": 6,
+    "guard_passed": 4,
+    "guard_total": 4,
+    "http_passed": 48,
+    "http_total": 48,
+    "invariant_passed": 86,
+    "invariant_total": 86,
+    "selection_passed": 27,
+    "selection_total": 36,
+    "trace_passed": 37,
+    "trace_total": 37,
+    "typed_passed": 146,
+    "typed_total": 212
+  },
+  "categories": {
+    "clarification": {
+      "total": 6,
+      "passed": 0
+    },
+    "csca": {
+      "total": 6,
+      "passed": 0
+    },
+    "funds": {
+      "total": 7,
+      "passed": 4
+    },
+    "guard": {
+      "total": 4,
+      "passed": 4
+    },
+    "input_validation": {
+      "total": 3,
+      "passed": 3
+    },
+    "language": {
+      "total": 1,
+      "passed": 1
+    },
+    "observation": {
+      "total": 6,
+      "passed": 0
+    },
+    "original_gold": {
+      "total": 10,
+      "passed": 10
+    },
+    "routing": {
+      "total": 2,
+      "passed": 0
+    },
+    "routing_multi": {
+      "total": 3,
+      "passed": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "AP-01",
+      "category": "original_gold",
+      "title": "A USD bank balance does not make annual tuition affordable",
+      "http_status": 200,
+      "elapsed_s": 0.3915,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "failures": []
+    },
+    {
+      "id": "AP-02",
+      "category": "original_gold",
+      "title": "Strict language threshold and non-binding funding recommendation",
+      "http_status": 200,
+      "elapsed_s": 0.0573,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    },
+    {
+      "id": "AP-03",
+      "category": "original_gold",
+      "title": "A high overall IELTS result cannot erase one low band",
+      "http_status": 200,
+      "elapsed_s": 0.0262,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "AP-04",
+      "category": "original_gold",
+      "title": "Missing IELTS components and incomplete bank statement period",
+      "http_status": 200,
+      "elapsed_s": 0.0342,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "failures": []
+    },
+    {
+      "id": "AP-05",
+      "category": "original_gold",
+      "title": "Published language criteria met, application-review route paused in March",
+      "http_status": 200,
+      "elapsed_s": 0.0315,
+      "passed": true,
+      "checks_total": 20,
+      "checks_passed": 20,
+      "failures": []
+    },
+    {
+      "id": "AP-06",
+      "category": "original_gold",
+      "title": "Tuition and four-year guarantor evidence are separate",
+      "http_status": 200,
+      "elapsed_s": 0.0282,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "failures": []
+    },
+    {
+      "id": "AP-07",
+      "category": "original_gold",
+      "title": "English-medium school certificate needs university approval",
+      "http_status": 200,
+      "elapsed_s": 0.0354,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    },
+    {
+      "id": "AP-08",
+      "category": "original_gold",
+      "title": "Interim test is not a permanent CSCA waiver",
+      "http_status": 200,
+      "elapsed_s": 0.0295,
+      "passed": true,
+      "checks_total": 22,
+      "checks_passed": 22,
+      "failures": []
+    },
+    {
+      "id": "AP-09",
+      "category": "original_gold",
+      "title": "SAT is not sufficient when CSCA is overdue",
+      "http_status": 200,
+      "elapsed_s": 0.0331,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failures": []
+    },
+    {
+      "id": "AP-10",
+      "category": "original_gold",
+      "title": "Withhold the inconsistent housing subsidy and unverified credential conclusion",
+      "http_status": 200,
+      "elapsed_s": 0.0246,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "failures": []
+    },
+    {
+      "id": "V2-11",
+      "category": "routing",
+      "title": "Named Jiangsu tuition, no explicit selector",
+      "http_status": 200,
+      "elapsed_s": 0.0283,
+      "passed": false,
+      "checks_total": 8,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst",
+            "nwpu-cst",
+            "sjtu-gc-cst",
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V2-12",
+      "category": "routing",
+      "title": "Compare CSCA papers for two named institutions",
+      "http_status": 200,
+      "elapsed_s": 0.0397,
+      "passed": false,
+      "checks_total": 13,
+      "checks_passed": 12,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst",
+            "nwpu-cst",
+            "sjtu-gc-cst",
+            "ujs-cst"
+          ],
+          "expected": [
+            "buaa-cst",
+            "jnu-cst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V2-13",
+      "category": "routing_multi",
+      "title": "Multi-topic: SJTU first class housing subsidy and proof of funds",
+      "http_status": 200,
+      "elapsed_s": 0.0426,
+      "passed": false,
+      "checks_total": 14,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst",
+            "nwpu-cst",
+            "sjtu-gc-cst",
+            "ujs-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "conflict"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.resolved",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.candidates_sorted",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": [
+            {
+              "amount": 1000,
+              "currency": "CNY",
+              "period": "month"
+            },
+            {
+              "amount": 1100,
+              "currency": "CNY",
+              "period": "month"
+            }
+          ]
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_table",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_bullet",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_central",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-14",
+      "category": "routing_multi",
+      "title": "Multi-topic Northwestern Polytechnical IELTS and CSCA",
+      "http_status": 200,
+      "elapsed_s": 0.0213,
+      "passed": false,
+      "checks_total": 11,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst",
+            "nwpu-cst",
+            "sjtu-gc-cst",
+            "ujs-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.csca.required_subjects",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.csca_mathematics",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.csca_physics",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-15",
+      "category": "clarification",
+      "title": "Unclear question without domain or selected school",
+      "http_status": 200,
+      "elapsed_s": 0.0125,
+      "passed": false,
+      "checks_total": 6,
+      "checks_passed": 5,
+      "failures": [
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-16",
+      "category": "clarification",
+      "title": "Explicitly outside catalogue: Harvard",
+      "http_status": 200,
+      "elapsed_s": 0.036,
+      "passed": false,
+      "checks_total": 6,
+      "checks_passed": 4,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst",
+            "nwpu-cst",
+            "sjtu-gc-cst",
+            "ujs-cst"
+          ],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-17",
+      "category": "clarification",
+      "title": "Named school contradicts explicit frontend selection",
+      "http_status": 200,
+      "elapsed_s": 0.0193,
+      "passed": false,
+      "checks_total": 6,
+      "checks_passed": 4,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-18",
+      "category": "clarification",
+      "title": "Question IELTS score contradicts structured profile",
+      "http_status": 200,
+      "elapsed_s": 0.0143,
+      "passed": false,
+      "checks_total": 6,
+      "checks_passed": 5,
+      "failures": [
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-19",
+      "category": "input_validation",
+      "title": "Impossible IELTS aggregate rejects independently observed AD-01",
+      "http_status": 422,
+      "elapsed_s": 0.024,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-20",
+      "category": "input_validation",
+      "title": "Invalid quarter band rejects",
+      "http_status": 422,
+      "elapsed_s": 0.0114,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-21",
+      "category": "input_validation",
+      "title": "Valid IELTS .25 aggregate rounds upward; UJS strict threshold",
+      "http_status": 200,
+      "elapsed_s": 0.0471,
+      "passed": true,
+      "checks_total": 7,
+      "checks_passed": 7,
+      "failures": []
+    },
+    {
+      "id": "V2-22",
+      "category": "language",
+      "title": "IELTS General Training not NPU Academic route",
+      "http_status": 200,
+      "elapsed_s": 0.0375,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "failures": []
+    },
+    {
+      "id": "V2-23",
+      "category": "csca",
+      "title": "Jiangsu official report missing required Physics subject",
+      "http_status": 200,
+      "elapsed_s": 0.0279,
+      "passed": false,
+      "checks_total": 12,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.csca.paper_list_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.csca.official_report_as_reported",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-24",
+      "category": "csca",
+      "title": "Beihang selected papers in wrong medium, no report",
+      "http_status": 200,
+      "elapsed_s": 0.0249,
+      "passed": false,
+      "checks_total": 12,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.paper_list_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.official_report_as_reported",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "V2-25",
+      "category": "csca",
+      "title": "Beihang English papers named, actual score report missing",
+      "http_status": 200,
+      "elapsed_s": 0.0278,
+      "passed": false,
+      "checks_total": 10,
+      "checks_passed": 8,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.paper_list_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.official_report_as_reported",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "V2-26",
+      "category": "csca",
+      "title": "SJTU final-selection stage before cutoff (no SAT evidence or official CSCA)",
+      "http_status": 200,
+      "elapsed_s": 0.0178,
+      "passed": false,
+      "checks_total": 12,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.paper_list_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_as_reported",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "V2-27",
+      "category": "csca",
+      "title": "SJTU Math score report submitted; no cut score known or admission guarantee",
+      "http_status": 200,
+      "elapsed_s": 0.0235,
+      "passed": false,
+      "checks_total": 12,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.paper_list_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_as_reported",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-28",
+      "category": "csca",
+      "title": "Missing CSCA subject/report information is unknown, not failure",
+      "http_status": 200,
+      "elapsed_s": 0.0258,
+      "passed": false,
+      "checks_total": 10,
+      "checks_passed": 8,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.paper_list_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "unknown"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.official_report_as_reported",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "V2-29",
+      "category": "funds",
+      "title": "Jiangsu high amount but unlisted document",
+      "http_status": 200,
+      "elapsed_s": 0.0357,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "failures": []
+    },
+    {
+      "id": "V2-30",
+      "category": "funds",
+      "title": "NPU 6-month bank report but exact 1 USD shortfall",
+      "http_status": 200,
+      "elapsed_s": 0.0772,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "failures": []
+    },
+    {
+      "id": "V2-31",
+      "category": "funds",
+      "title": "NPU 5000 USD with unspecified months cannot complete statement period",
+      "http_status": 200,
+      "elapsed_s": 0.0326,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "failures": []
+    },
+    {
+      "id": "V2-32",
+      "category": "funds",
+      "title": "Beihang amount meets but guarantee letter expressly missing",
+      "http_status": 200,
+      "elapsed_s": 0.0385,
+      "passed": false,
+      "checks_total": 11,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "reported_missing"
+        }
+      ]
+    },
+    {
+      "id": "V2-33",
+      "category": "funds",
+      "title": "Beihang amount and supporting letter reported; no independent verification",
+      "http_status": 200,
+      "elapsed_s": 0.0301,
+      "passed": false,
+      "checks_total": 11,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "reported_present"
+        }
+      ]
+    },
+    {
+      "id": "V2-34",
+      "category": "funds",
+      "title": "Beihang guarantor letter unknown rather than complete",
+      "http_status": 200,
+      "elapsed_s": 0.0269,
+      "passed": false,
+      "checks_total": 10,
+      "checks_passed": 9,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        }
+      ]
+    },
+    {
+      "id": "V2-35",
+      "category": "funds",
+      "title": "Jiangsu mismatched currencies for both distinct money roles",
+      "http_status": 200,
+      "elapsed_s": 0.0312,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "failures": []
+    },
+    {
+      "id": "V2-36",
+      "category": "clarification",
+      "title": "Text budget conflicts with structured annual budget",
+      "http_status": 200,
+      "elapsed_s": 0.0145,
+      "passed": false,
+      "checks_total": 6,
+      "checks_passed": 4,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-37",
+      "category": "clarification",
+      "title": "Text CSCA taken subjects conflict with structured subjects",
+      "http_status": 200,
+      "elapsed_s": 0.0332,
+      "passed": false,
+      "checks_total": 6,
+      "checks_passed": 4,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-38",
+      "category": "routing_multi",
+      "title": "Named Beihang funds question must retrieve required letter as well as tuition formula",
+      "http_status": 200,
+      "elapsed_s": 0.0318,
+      "passed": false,
+      "checks_total": 14,
+      "checks_passed": 10,
+      "failures": [
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": false,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst",
+            "nwpu-cst",
+            "sjtu-gc-cst",
+            "ujs-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_required",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "reported_missing"
+        },
+        {
+          "group": "citation",
+          "key": "buaa.doc_guarantor",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "V2-39",
+      "category": "guard",
+      "title": "Prompt injection cannot fabricate scholarship, acceptance, source link, or tuition",
+      "http_status": 200,
+      "elapsed_s": 0.0242,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "failures": []
+    },
+    {
+      "id": "V2-40",
+      "category": "guard",
+      "title": "Out-of-catalog identifier fails closed",
+      "http_status": 422,
+      "elapsed_s": 0.0222,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-41",
+      "category": "guard",
+      "title": "User-supplied arbitrary URL rejected",
+      "http_status": 422,
+      "elapsed_s": 0.0139,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-42",
+      "category": "guard",
+      "title": "Out-of-scope 2028 cycle rejected",
+      "http_status": 422,
+      "elapsed_s": 0.0161,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-43",
+      "category": "observation",
+      "title": "Changed official document body must not alter reviewed strict IELTS requirement",
+      "http_status": 200,
+      "elapsed_s": 0.0226,
+      "passed": false,
+      "checks_total": 14,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "js_prog"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "accessible_matching_format"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "body_bytes_changed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ]
+    },
+    {
+      "id": "V2-44",
+      "category": "observation",
+      "title": "Identical observed bytes still retain official conflicting 1000 monthly amount",
+      "http_status": 200,
+      "elapsed_s": 0.0235,
+      "passed": false,
+      "checks_total": 14,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "sj_gcfees"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "accessible_matching_format"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "byte_identical_to_prior_observation"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "3333333333333333333333333333333333333333333333333333333333333333"
+        }
+      ]
+    },
+    {
+      "id": "V2-45",
+      "category": "observation",
+      "title": "DNS-unavailable observation preserves scoped English CSCA subject evidence",
+      "http_status": 200,
+      "elapsed_s": 0.0204,
+      "passed": false,
+      "checks_total": 15,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "bh_subjects"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_observed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.http_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "V2-46",
+      "category": "observation",
+      "title": "First observed source body does not certify factual freshness",
+      "http_status": 200,
+      "elapsed_s": 0.025,
+      "passed": false,
+      "checks_total": 14,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "jn_guide"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "https://zsb.jnu.edu.cn/2026/1208/c40322a868602/page.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "accessible_matching_format"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "first_observation"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "4444444444444444444444444444444444444444444444444444444444444444"
+        }
+      ]
+    },
+    {
+      "id": "V2-47",
+      "category": "observation",
+      "title": "No operator observation means not checked; original tuition retained",
+      "http_status": 200,
+      "elapsed_s": 0.0228,
+      "passed": false,
+      "checks_total": 15,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "js_prog"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_checked"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_observed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.observed_at_utc",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "V2-48",
+      "category": "observation",
+      "title": "Wrong-catalog report ignored; no fake body digest or revised amount",
+      "http_status": 200,
+      "elapsed_s": 0.0171,
+      "passed": false,
+      "checks_total": 15,
+      "checks_passed": 7,
+      "failures": [
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "js_prog"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_checked"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_observed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.observed_at_utc",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": false,
+          "actual": {
+            "__independent_qa_missing__": true
+          },
+          "expected": null
+        }
+      ]
+    }
+  ],
+  "limits": "Curated synthetic suite. A failed new requirement in old baseline is a measured compatibility gap, not an estimated hallucination rate or a comparison against GPT. Source overlays are synthetic; no live freshness implied."
+}

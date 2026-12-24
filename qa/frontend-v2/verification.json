@@ -1,0 +1,89 @@
+{
+  "frontend_source_tree_sha256": "c1661de813800f67eae73b269e187e7e8676fdff7082847146ce1353111fa953",
+  "digest_recipe": "SHA256 UTF-8 concatenation of sorted relative POSIX paths, NUL, lowercase file SHA256, newline (excluding build artifacts)",
+  "frontend_files": {
+    ".env.example": "feb1a0578f6d0bcefd1f435525c8542028d3779b0946255a8513d915ea5183fe",
+    ".gitignore": "ec11b915ef19a5fb88ed0250d1f4cce5ba8f269e413eea8761cd795f80151424",
+    "README.md": "4a168d5d4b2ebc23e7b8ffc8221f4ad4e7e9fba16e27bdb5d39a8270e0cd2da6",
+    "app/globals.css": "5bb568524dca490ad907c8b92fd383e8e83b38d1af0772096d1f1974e40cbdbc",
+    "app/layout.tsx": "40af351936d968192d22301f223e54a12e3d24f3bc7c9c13df1d8950a08cff6f",
+    "app/page.tsx": "998e00676cf603b01dc74ffaba9ed81678b154eb437bbd8cde22360d08646a8a",
+    "app/preview/page.tsx": "857b2cb90ff26b06e190c8a1d3a700ae25aacf2ea0ac39df6f26f341f434ee80",
+    "components/details.tsx": "8fecec0af395f2b41b5849e76d8fd736ca583cd67055cee6fdc2144c12b2cf2f",
+    "components/icons.tsx": "f6b63a5853ad3b06326fbd692e7efda075fa90acceaf65634f874a266e363281",
+    "components/profile.tsx": "378f0922e66d793efbcbc4eaca9a2cb9c04726ac8d035d439d2cc6e8247c8858",
+    "components/proof.tsx": "9d80fd015f0d17fdabefa52f30a3ec62d1c8b896d5c233fe2a6501db3fbbf883",
+    "components/reliability.tsx": "96e91a04fde01176d0273e08361ca63acd996e050479a242104fa79e66bd39c4",
+    "components/workbench.tsx": "246f4ca1cf99dcfc6dcd4d85a572399e1b3f9b2b74544997eea6287b733cefce",
+    "docs/product-qa.md": "098d553983478f35baa24eac8c84f89fffa2fc7a40481c110916bcd028eaf8c2",
+    "lib/domain.mjs": "c828c1300bff521d233e112de2b31ed7ce790acaa9c31bd64422003c5b04e262",
+    "lib/preview.ts": "5549142db5090d298d25f578072f33e8f55510bd1ddd5941115a3c9c8f4975a6",
+    "lib/types.ts": "2bf226e8e2701749bf65be9c3d1934e819f491c39ec95a2665861086776e7bd2",
+    "next-env.d.ts": "879741880b6ab48da99dcc06dcc674d381c9826137b0496bf7bb368f302de9fc",
+    "next.config.mjs": "f8a2d81ab071f5fdbd89580c71a615d6fc5e09c8313ae9214a5b70ca9e51232a",
+    "package-lock.json": "996a17265bb9a2783ae0fd6d7636046b79086c110ec85163f2dc968ef2f24bb9",
+    "package.json": "440c73684b1240d2f353bf125bb5048f66b6e377316616688f06a85f26b978e0",
+    "tests/browser_smoke.py": "a3da1dc2e7134e4ab255430fa48a8c92aadcf70108e61f0760e1a855ec242dfb",
+    "tests/browser_v2.py": "572aa7ce74750fd6d0a2c5d048609d98d97ad2452cd3975dcd0b3bfe0db831e7",
+    "tests/domain.test.mjs": "91068aa7b4c11e2142d7cf0e7f908360aed05efbf9fb084b66ba64caa49e2d9b",
+    "tsconfig.json": "6bf102b8ecab1f3d366d415e0ea89bb95b2f90036570e40703a2175cd62f10b7"
+  },
+  "verified_temp_build_same_authored_source": true,
+  "generated_next_env_d_ts_sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+  "generated_note": "Next regenerates next-env.d.ts at build time with its generated type imports; all authored source files, tests, docs and lockfile were byte-identical to release.",
+  "node": "24.24.0",
+  "next": "16.5.3",
+  "browser": "Chromium 158.0.8127.0 (headless Playwright Python)",
+  "frontend_unit": {
+    "passed": 59,
+    "total": 59,
+    "legacy_preserved": 43,
+    "new_tests": 16,
+    "skipped": 0
+  },
+  "typescript": "pass",
+  "production_build": "pass",
+  "browser_results": {
+    "legacy-regression": {
+      "manifest": "legacy-regression/manifest.json",
+      "manifest_sha256": "a047cec41a85db148cf129f0d3565ca1b4641980fcad19426a8ed753af82fc8a",
+      "behavior_records": 20,
+      "screenshots": 14
+    },
+    "reviewed-catalog": {
+      "manifest": "reviewed-catalog/manifest-v2.json",
+      "manifest_sha256": "59726e476a8b8aaa3a3d6369286f8940eec67df341ddb78dac79fc209f42bfa2",
+      "behavior_records": 14,
+      "screenshots": 15
+    },
+    "synthetic-observations": {
+      "manifest": "synthetic-observations/manifest-v2.json",
+      "manifest_sha256": "6b491ec01562f52e0d894a5af2504e29103d58952ec1f69b8ccee9e970b6e109",
+      "behavior_records": 1,
+      "screenshots": 2
+    }
+  },
+  "browser_behavior_total": 35,
+  "png_total": 31,
+  "backend_qa_artifact_sha256": {
+    "backend/data/catalog.json": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "backend/data/reliability.json": "edb0a89e07b41a37eeefecb59f4741485368506e9d9feea10485e0e27764988c",
+    "qa/eval-v2/baseline-report.json": "552a80458f1e1478b27e30eb5a17233be20079eded2e3e42d001cd5477ef518b",
+    "qa/eval-v2/candidate-report.json": "9b1bb74bc0f28938eba8a0dfd22f3951d4de2f7d00541bc4da478014881422e6",
+    "qa/eval-v2/actual-source-observations-2026-12-24.json": "b8479413c80433f0805c67751c8d551401a6801d96c2f0f0a89e8ec617c4bf61",
+    "qa/eval-v2/observations-valid.json": "63d8bb008546b2ad4f26e7f77c6682191f790cf0bf13862ee55c9a6cb380bf81"
+  },
+  "independent_same_oracle": {
+    "baseline_cases": [
+      22,
+      48
+    ],
+    "candidate_cases": [
+      48,
+      48
+    ],
+    "oracle_sha256": "0fb2982c933447adafe8b91b664c43ff7c167c3e256c86cb37ade41f40e105e9",
+    "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38"
+  },
+  "scope": "Actual local FastAPI+Next production build with reviewed catalog and synthetic applicants. Legacy preview screenshots and explicit synthetic source observations are separately marked. Actual source checks failed DNS in this environment; no university outage or factual freshness claimed. Chromium only; not a complete browser/accessibility audit, paid-model run, deployment or submission."
+}

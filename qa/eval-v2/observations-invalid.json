@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "catalog_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "catalog_version": "CN-CS-2027A-20261224.v1",
+  "created_at_utc": "2026-12-24T05:04:00Z",
+  "fixture": true,
+  "fixture_label": "SYNTHETIC CONTROLLED QA OBSERVATIONS: body hashes/HTTP states were constructed to exercise local projection; no real source connectivity claims.",
+  "observations": [
+    {
+      "source_id": "js_prog",
+      "source_url": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+      "kind": "html",
+      "observed_at_utc": "2026-12-24T05:03:00Z",
+      "http_status": 200,
+      "access_status": "accessible_matching_format",
+      "body_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "prior_observation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "content_status": "body_bytes_changed",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed"
+    },
+    {
+      "source_id": "sj_gcfees",
+      "source_url": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/",
+      "kind": "html",
+      "observed_at_utc": "2026-12-24T05:03:00Z",
+      "http_status": 200,
+      "access_status": "accessible_matching_format",
+      "body_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "prior_observation_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "content_status": "byte_identical_to_prior_observation",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed"
+    },
+    {
+      "source_id": "bh_subjects",
+      "source_url": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf",
+      "kind": "pdf",
+      "observed_at_utc": "2026-12-24T05:03:00Z",
+      "http_status": null,
+      "access_status": "not_verified",
+      "body_sha256": null,
+      "prior_observation_sha256": null,
+      "content_status": "not_observed",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed",
+      "reason": "dns_unavailable"
+    },
+    {
+      "source_id": "jn_guide",
+      "source_url": "https://zsb.jnu.edu.cn/2026/1208/c40322a868602/page.htm",
+      "kind": "html",
+      "observed_at_utc": "2026-12-24T05:03:00Z",
+      "http_status": 200,
+      "access_status": "accessible_matching_format",
+      "body_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "prior_observation_sha256": null,
+      "content_status": "first_observation",
+      "requires_human_review": true,
+      "factual_freshness": "not_assessed"
+    }
+  ]
+}

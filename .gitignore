@@ -15,3 +15,25 @@ node_modules/
 *.tsbuildinfo
 .DS_Store
 *.log
+
+# Reproducible local outputs; never publish databases or arbitrary archives
+*.sqlite
+*.db
+*.gz
+*.zip
+*.tar
+*.tgz
+*.mp4
+*.mov
+*.webm
+.venv
+.npmrc
+.pypirc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.env.*
+!.env.example

@@ -1,0 +1,103 @@
+name: AdmitProof CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: admitproof-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FI_AUTO_INSTRUMENT: '0'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  NEXT_TELEMETRY_DISABLED: '1'
+  PYTHONUNBUFFERED: '1'
+  ADMITPROOF_API_ORIGIN: http://127.0.0.1:8000
+
+jobs:
+  release-source:
+    name: Public source manifest and offline observation tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - run: python -B tools/release/public_manifest.py verify --tracked
+      - run: python -B -m unittest discover -s tools/release -p 'test_*.py' -v
+      - run: python -B -m unittest -v
+        working-directory: tools/source-observation
+
+  integration:
+    name: Backend, Future AGI local eval, frontend, live browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install pinned backend and browser test dependencies
+        run: |
+          python -m pip install -r backend/requirements.lock
+          python -m pip install playwright==1.62.0
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Seed approved local catalogue and run tests
+        working-directory: backend
+        run: |
+          python -m admitproof_backend.catalog --seed data/catalog.json --output data/catalog.sqlite3
+          python -m admitproof_backend.benchmark --catalog data/catalog.sqlite3 --gold data/research-gold.json --output data/reliability.json
+          python -m pytest -q
+      - name: Independent API oracle and no-egress assertions
+        working-directory: backend
+        run: |
+          mkdir -p "$RUNNER_TEMP/admitproof-evidence"
+          PYTHONPATH="$PWD" python -B ../qa/independent-api-qa.py > "$RUNNER_TEMP/admitproof-evidence/independent-api.json"
+          python -B ../tools/release/assert_qa.py --report "$RUNNER_TEMP/admitproof-evidence/independent-api.json" --reliability data/reliability.json
+          cp data/reliability.json "$RUNNER_TEMP/admitproof-evidence/futureagi-evaluation.json"
+          PYTHONPATH="$PWD" python -B ../qa/root-safety-check.py > "$RUNNER_TEMP/admitproof-evidence/safety.json"
+      - name: Frozen expanded 48-case independent Future AGI benchmark
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/admitproof-v2"
+          cp qa/eval-v2/run_eval.py qa/eval-v2/oracle-v2.json qa/eval-v2/observations-valid.json qa/eval-v2/observations-invalid.json qa/eval-v2/baseline-report.json qa/eval-v2/supplemental-final.py qa/eval-v2/actual-source-observations-2026-12-24.json "$RUNNER_TEMP/admitproof-v2/"
+          python -B "$RUNNER_TEMP/admitproof-v2/run_eval.py" --backend "$PWD/backend" --db "$PWD/backend/data/catalog.sqlite3" --label candidate
+          python -B "$RUNNER_TEMP/admitproof-v2/supplemental-final.py" --backend "$PWD/backend" --db "$PWD/backend/data/catalog.sqlite3" --raw candidate-raw.json.gz
+          cp "$RUNNER_TEMP/admitproof-v2/supplemental-final.json" "$RUNNER_TEMP/admitproof-evidence/supplemental.json"
+          cp "$RUNNER_TEMP/admitproof-v2/candidate-report.json" "$RUNNER_TEMP/admitproof-evidence/v2-report.json"
+          cp "$RUNNER_TEMP/admitproof-v2/candidate-raw.json.gz" "$RUNNER_TEMP/admitproof-evidence/v2-raw.json.gz"
+      - name: Frontend tests and production build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run typecheck
+          npm run build
+      - name: Actual local FastAPI and Next production browser run
+        shell: bash
+        run: ADMITPROOF_INDEPENDENT_EVAL_DIR="$RUNNER_TEMP/admitproof-v2" bash tools/release/live_browser.sh "$RUNNER_TEMP/admitproof-evidence"
+      - name: Evidence manifest for exact tested checkout
+        run: python -B tools/release/tested_artifacts.py "$RUNNER_TEMP/admitproof-evidence" --sha "$GITHUB_SHA"
+      - name: Upload synthetic, reviewed QA artifacts
+        if: success()
+        uses: actions/upload-artifact@b7c566a772e6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: admitproof-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/admitproof-evidence/
+          if-no-files-found: error
+          retention-days: 14

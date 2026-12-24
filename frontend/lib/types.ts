@@ -1,7 +1,11 @@
-export type FieldState={ielts:string;ieltsType:string;listening:string;reading:string;writing:string;speaking:string;diploma:string;subjects:string[];budget:string;currency:string};
-export type Program={id:string;university?:string;name?:string;level?:string;cycle?:number|string;language?:string;status?:string;url?:string};
-export type Evidence={id:string;program_id?:string;source_url?:string;locator?:string;excerpt?:string;checked_at?:string;kind?:string;scope_note?:string;cycle?:string|number;unit?:string;currency?:string;period?:string;value?:unknown;excerpt_type?:string;formula?:string;strength?:string;is_provisional?:boolean;value_is_derived?:boolean};
+export type FieldState={ielts:string;ieltsType:string;listening:string;reading:string;writing:string;speaking:string;diploma:string;subjects:string[];budget:string;currency:string;
+ programIds?:string[]|null;cscaScores?:Record<string,string>;cscaLanguage?:string;cscaReport?:string;fundDocument?:string;fundBalance?:string;fundCurrency?:string;fundMonths?:string;guarantor?:string;alternateLanguage?:string;approval?:string;applicationStage?:string;alternativeExams?:string[];asOf?:string};
+export type Program={id:string;university?:string;name?:string;level?:string;cycle?:number|string;language?:string;status?:string;url?:string;route?:string};
+export type Evidence={id:string;program_id?:string;source_url?:string;locator?:string;excerpt?:string;checked_at?:string;kind?:string;scope_note?:string;cycle?:string|number;unit?:string;currency?:string;period?:string;value?:unknown;excerpt_type?:string;formula?:string;strength?:string;is_provisional?:boolean;value_is_derived?:boolean;source_id?:string;source_title?:string;publisher?:string;source_observation?:Record<string,unknown>;observation?:Record<string,unknown>;status?:string;applicability?:string};
 export type Status="met"|"not_met"|"documented"|"unknown"|"conflict";
-export type Check={kind:string;title:string;status:Status;reason:string;next_question?:string;evidence_ids:string[];value?:unknown};
-export type Result={program:Program;checks:Check[]};
-export type Comparison={catalog_version?:string;follow_up?:string;scope?:string;mode?:string;trace?:{id?:string;steps?:Record<string,unknown>[]};results:Result[];evidence:Record<string,Evidence>;warnings?:string[]};
+export type Check={kind:string;title:string;status:Status;reason:string;next_question?:string;evidence_ids:string[];context_evidence_ids?:string[];value?:unknown;source_review?:boolean};
+export type Facet=Record<string,unknown>&{status?:string;evidence_ids?:string[]};
+export type Result={program:Program;checks:Check[];facets?:Record<string,Facet>;source_issues?:unknown[]};
+export type Trace={id?:string;steps?:Record<string,unknown>[];instrumentation?:Record<string,unknown>;exported?:boolean};
+export type Plan={program_ids?:string[];intents?:string[];fields?:string[];scope?:string;selection?:string};
+export type Comparison={answer?:{summary?:string;statements?:Record<string,unknown>[]};catalog_version?:string;catalog_sha256?:string;follow_up?:string;clarification?:{code?:string;message?:string;fields?:string[];program_ids?:string[]};intents?:string[];intent?:string;plan?:Plan;scope?:string;mode?:string;trace?:Trace;results:Result[];evidence:Record<string,Evidence>;warnings?:string[]};

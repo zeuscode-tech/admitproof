@@ -1,0 +1,30 @@
+PASS screenshot catalog-v2-1440
+PASS screenshot expanded-profile-1440
+PASS 1440px actual catalog and extended profile; no horizontal overflow
+PASS screenshot catalog-v2-1280
+PASS 1280px actual catalog and extended profile; no horizontal overflow
+PASS screenshot catalog-v2-768
+PASS 768px actual catalog and extended profile; no horizontal overflow
+PASS screenshot catalog-v2-390
+PASS screenshot expanded-profile-390
+PASS 390px actual catalog and extended profile; no horizontal overflow
+PASS screenshot catalog-v2-320
+PASS 320px actual catalog and extended profile; no horizontal overflow
+PASS Real compare request contains selected IDs, CSCA zero score and report/language, bank evidence balance/period/guarantor, alternate route and dates without merging tuition
+PASS screenshot personalized-bank-period
+PASS Personalized facets actually rendered: failed reading band, separate annual tuition, bank period failure, CSCA papers, admission not determined
+PASS screenshot named-multi-intent-plan
+PASS screenshot actual-future-agi-trace
+PASS Named multi-intent plan and grounded answer inspect evidence and real local FITracer span events
+PASS screenshot question-profile-conflict
+PASS Named outside selection + contradictory question return clarification and no result; no profile overwrite
+PASS screenshot stale-source-context
+PASS Real Jiangsu stale passport example and intake-uncertain CSCA cutoff surfaced with confirmation action
+PASS screenshot official-conflict-source-v2
+PASS Known scholarship conflict retains both figures and all official locators; selection never promised
+PASS Invalid funds update blocks new request and clearly retains previous results
+PASS screenshot reliability-v2
+PASS Exact measured evaluation record displayed
+PASS screenshot source-register
+PASS Official source register from actual API; reachability never implies factual freshness
+14 behavioral records, 15 screenshots

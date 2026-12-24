@@ -1,0 +1,171 @@
+{
+  "kind": "frontend-browser-smoke",
+  "live_backend_checked": true,
+  "timestamp_utc": "2026-12-24T05:10:31Z",
+  "results": [
+    {
+      "check": "1440px fictional ledger / 5 rows / no overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot preview-1440",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "40aaf8955723f5a5e3a88ca9f26acca93ba73982cb8b6af788c43a0a74e34129"
+    },
+    {
+      "check": "screenshot source-1440",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "14539e73f188d49995a80a08cf510ee933df69f6cc709db354bd11190418fad8"
+    },
+    {
+      "check": "1440px source inspector Escape and focus return",
+      "result": "pass"
+    },
+    {
+      "check": "1280px fictional ledger / 5 rows / no overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot preview-1280",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "466bca860c7b956371abe8266a40b25b2e0a62f93486b23fa6417938602d368e"
+    },
+    {
+      "check": "1280px source inspector Escape and focus return",
+      "result": "pass"
+    },
+    {
+      "check": "768px fictional ledger / 5 rows / no overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot preview-768",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "21c172a4805f31d4f068970e776ac6faf6cefde5910d6baea3228f889a8a6231"
+    },
+    {
+      "check": "768px source inspector Escape and focus return",
+      "result": "pass"
+    },
+    {
+      "check": "390px fictional ledger / 5 rows / no overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot preview-390",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "c39a2707b80e18855d3ff09f75d7243e169212ea667ca19a8e2c873e152807f6"
+    },
+    {
+      "check": "screenshot source-390",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "775ba8115c22d8aebf917c3fcc93a42c946331d51d50588e929a6bd8716a6c3b"
+    },
+    {
+      "check": "390px source inspector Escape and focus return",
+      "result": "pass"
+    },
+    {
+      "check": "320px fictional ledger / 5 rows / no overflow",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot preview-320",
+      "result": "pass",
+      "kind": "fictional-preview",
+      "sha256": "8e7c6150132d4b965bab9604a2fe1745483d88c3ffd9279a1b1c6058d46696ab"
+    },
+    {
+      "check": "320px source inspector Escape and focus return",
+      "result": "pass"
+    },
+    {
+      "check": "one-field change recomputes strict language, preserves annual tuition",
+      "result": "pass"
+    },
+    {
+      "check": "filters and two-locator source conflict",
+      "result": "pass"
+    },
+    {
+      "check": "no invented evaluation result on preview",
+      "result": "pass"
+    },
+    {
+      "check": "injected catalog outage: no fake results; explicit preview only",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot catalog-live-1440",
+      "result": "pass",
+      "kind": "live-local-catalog",
+      "sha256": "ba50b3aab113b85df2e21985371d6fa75684134a8e25b43dbed1094196bd09c7"
+    },
+    {
+      "check": "screenshot catalog-live-1280",
+      "result": "pass",
+      "kind": "live-local-catalog",
+      "sha256": "6b6e789bdf00ed2f6ab2a1022152f632d971fb54bab2f7222bdd25227a314093"
+    },
+    {
+      "check": "screenshot catalog-live-768",
+      "result": "pass",
+      "kind": "live-local-catalog",
+      "sha256": "2e55ace34a1c06da1b5169de294dcf4b45da97f87cbca48f69157c50f33bf673"
+    },
+    {
+      "check": "screenshot catalog-live-390",
+      "result": "pass",
+      "kind": "live-local-catalog",
+      "sha256": "18142831515f24250f506c2cc0e797270a96cb7057f904c95d9fef755fbaca85"
+    },
+    {
+      "check": "screenshot jiangsu-ielts-source",
+      "result": "pass",
+      "kind": "live-local-catalog",
+      "sha256": "ae49028ac0f39d496ac561ea414ffcb2b7fe061dae28cb9635a77503802b9f1e"
+    },
+    {
+      "check": "real Jiangsu 6.0 fails strict IELTS route; tuition and recommended financial evidence separated",
+      "result": "pass"
+    },
+    {
+      "check": "real NWPU equality meets overall; missing component values remain unknown",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot sjtu-official-conflict",
+      "result": "pass",
+      "kind": "live-local-catalog",
+      "sha256": "f56b4e59bec668c3c7fe7690093fbd86f9fe038b214c9f88c3bc593b36a66026"
+    },
+    {
+      "check": "Shanghai Jiao Tong: real conflicting housing amounts and both source locators",
+      "result": "pass"
+    },
+    {
+      "check": "follow-up retains separate tuition and bank criteria; multi-intent may add application fees and required documents",
+      "result": "pass"
+    },
+    {
+      "check": "unknown follow-up returns backend clarification; not an empty fake result",
+      "result": "pass"
+    },
+    {
+      "check": "screenshot measured-futureagi",
+      "result": "pass",
+      "kind": "measured-local-qa",
+      "sha256": "3d43221d52a9d5250108c8de47ac7f791e73ded1c22f94fd35e25b2e8fdc0ed3"
+    },
+    {
+      "check": "actual stored Future AGI evaluation rendered including guard controls and scope limitation",
+      "result": "pass"
+    }
+  ]
+}

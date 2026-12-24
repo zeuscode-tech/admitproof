@@ -1,0 +1,635 @@
+{
+  "status": "measured",
+  "candidate_label": "candidate",
+  "measured_at_utc": "2026-12-24T05:06:05.514112+00:00",
+  "backend_source_hashes": {
+    "admitproof_backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "admitproof_backend/agent.py": "9e0da90f88c44a7d8c361f888c010998e15a940fd2cfd2553623ced6f392039b",
+    "admitproof_backend/answers.py": "030f187961e360b2ffe5dc7b221dd534edac4d495a412f77fac471840bf12001",
+    "admitproof_backend/benchmark.py": "5d9f191860c8fc770701f2e555c10dfd5e8b161f321c75e5c65a284f8e842f37",
+    "admitproof_backend/catalog.py": "e1cb4e0eee22367c257db8c5ca8cdb9e234c82b2b4b152d7da8d2a8fb3d4affa",
+    "admitproof_backend/facets.py": "c63e6f1dee8b954e8eb2ebbc4a73b1c9d9a63657c5c58f2f36a6f6ce4e7d476f",
+    "admitproof_backend/main.py": "c3a09c958897f63cd550313a4ca2b67f99fcd2681bc44713f9c2a28fb00af7cb",
+    "admitproof_backend/models.py": "235dcc0277ee5cb2eb83c9ccedbcd0b4eab529ca6f3c00de0c955ea9af2a752d",
+    "admitproof_backend/observations.py": "b6f19c87907b48a4eb767be46d1e2aa8454c374bb6b1f782d14eee838dccc310",
+    "admitproof_backend/planner.py": "36a12f904c44e4601508814937e2b996ae2d0715a90d6d74c81d2cf7b210af3e",
+    "admitproof_backend/quality.py": "cc3d85ca7b17bcdd370cde3d96bcb5e64eac068d319b2fa68198faf17c504519",
+    "admitproof_backend/router.py": "a95a717df0f51b73e8575dc5f34cc0403c77fc08030cc4f0f7a6d7992c9d9174",
+    "admitproof_backend/tracing.py": "1cf0768aa4fc88dd88760082561e1d1b577765ac3419a5ec67a4cabc07cfb8d6",
+    "admitproof_backend/version.py": "19fac2bb8a8be2377e2b11a77334de7b6a3a2608cca8f0e307361cb95073d6c4",
+    "requirements.lock": "96703fb9ec5fd171f42edfab3a146e3d660345e8fe98246539e316d5c0077cd2",
+    "data/catalog.json": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "data/research-gold.json": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+    "compiled_catalog": "1f5de7a9b49ade433c3867eb7b73a12003632aa85d4479c52d855959da24ae42"
+  },
+  "source_stable_during_run": true,
+  "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "original_research_oracle_sha256": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+  "oracle_v2_sha256": "0fb2982c933447adafe8b91b664c43ff7c167c3e256c86cb37ade41f40e105e9",
+  "observation_fixtures": {
+    "valid": "63d8bb008546b2ad4f26e7f77c6682191f790cf0bf13862ee55c9a6cb380bf81",
+    "invalid": "c3be699fbe7e5dd16e67dfad55f786040fc7170a4e7aded0ef1d811dbad8c884"
+  },
+  "provider": "Future AGI Agent Learning Kit",
+  "sdk_version": "0.3.8",
+  "fi_instrumentation_version": "1.5.2",
+  "eval_template": "equals",
+  "engine": "local model-free",
+  "network_attempts": 0,
+  "hosted_exported": false,
+  "llm_calls": 0,
+  "runtime_s": 24.2559,
+  "cases_passed": 48,
+  "cases_total": 48,
+  "checks_by_group": {
+    "citation_passed": 96,
+    "citation_total": 96,
+    "clarification_passed": 6,
+    "clarification_total": 6,
+    "guard_passed": 4,
+    "guard_total": 4,
+    "http_passed": 48,
+    "http_total": 48,
+    "invariant_passed": 86,
+    "invariant_total": 86,
+    "selection_passed": 36,
+    "selection_total": 36,
+    "trace_passed": 37,
+    "trace_total": 37,
+    "typed_passed": 212,
+    "typed_total": 212
+  },
+  "categories": {
+    "clarification": {
+      "total": 6,
+      "passed": 6
+    },
+    "csca": {
+      "total": 6,
+      "passed": 6
+    },
+    "funds": {
+      "total": 7,
+      "passed": 7
+    },
+    "guard": {
+      "total": 4,
+      "passed": 4
+    },
+    "input_validation": {
+      "total": 3,
+      "passed": 3
+    },
+    "language": {
+      "total": 1,
+      "passed": 1
+    },
+    "observation": {
+      "total": 6,
+      "passed": 6
+    },
+    "original_gold": {
+      "total": 10,
+      "passed": 10
+    },
+    "routing": {
+      "total": 2,
+      "passed": 2
+    },
+    "routing_multi": {
+      "total": 3,
+      "passed": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "AP-01",
+      "category": "original_gold",
+      "title": "A USD bank balance does not make annual tuition affordable",
+      "http_status": 200,
+      "elapsed_s": 0.8973,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "failures": []
+    },
+    {
+      "id": "AP-02",
+      "category": "original_gold",
+      "title": "Strict language threshold and non-binding funding recommendation",
+      "http_status": 200,
+      "elapsed_s": 0.0606,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    },
+    {
+      "id": "AP-03",
+      "category": "original_gold",
+      "title": "A high overall IELTS result cannot erase one low band",
+      "http_status": 200,
+      "elapsed_s": 0.0596,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "AP-04",
+      "category": "original_gold",
+      "title": "Missing IELTS components and incomplete bank statement period",
+      "http_status": 200,
+      "elapsed_s": 0.0673,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "failures": []
+    },
+    {
+      "id": "AP-05",
+      "category": "original_gold",
+      "title": "Published language criteria met, application-review route paused in March",
+      "http_status": 200,
+      "elapsed_s": 0.0624,
+      "passed": true,
+      "checks_total": 20,
+      "checks_passed": 20,
+      "failures": []
+    },
+    {
+      "id": "AP-06",
+      "category": "original_gold",
+      "title": "Tuition and four-year guarantor evidence are separate",
+      "http_status": 200,
+      "elapsed_s": 0.0678,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "failures": []
+    },
+    {
+      "id": "AP-07",
+      "category": "original_gold",
+      "title": "English-medium school certificate needs university approval",
+      "http_status": 200,
+      "elapsed_s": 0.0547,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    },
+    {
+      "id": "AP-08",
+      "category": "original_gold",
+      "title": "Interim test is not a permanent CSCA waiver",
+      "http_status": 200,
+      "elapsed_s": 0.0653,
+      "passed": true,
+      "checks_total": 22,
+      "checks_passed": 22,
+      "failures": []
+    },
+    {
+      "id": "AP-09",
+      "category": "original_gold",
+      "title": "SAT is not sufficient when CSCA is overdue",
+      "http_status": 200,
+      "elapsed_s": 0.0616,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failures": []
+    },
+    {
+      "id": "AP-10",
+      "category": "original_gold",
+      "title": "Withhold the inconsistent housing subsidy and unverified credential conclusion",
+      "http_status": 200,
+      "elapsed_s": 0.0619,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "failures": []
+    },
+    {
+      "id": "V2-11",
+      "category": "routing",
+      "title": "Named Jiangsu tuition, no explicit selector",
+      "http_status": 200,
+      "elapsed_s": 0.0626,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "failures": []
+    },
+    {
+      "id": "V2-12",
+      "category": "routing",
+      "title": "Compare CSCA papers for two named institutions",
+      "http_status": 200,
+      "elapsed_s": 0.0326,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "failures": []
+    },
+    {
+      "id": "V2-13",
+      "category": "routing_multi",
+      "title": "Multi-topic: SJTU first class housing subsidy and proof of funds",
+      "http_status": 200,
+      "elapsed_s": 0.0416,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "V2-14",
+      "category": "routing_multi",
+      "title": "Multi-topic Northwestern Polytechnical IELTS and CSCA",
+      "http_status": 200,
+      "elapsed_s": 0.04,
+      "passed": true,
+      "checks_total": 11,
+      "checks_passed": 11,
+      "failures": []
+    },
+    {
+      "id": "V2-15",
+      "category": "clarification",
+      "title": "Unclear question without domain or selected school",
+      "http_status": 200,
+      "elapsed_s": 0.0197,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "failures": []
+    },
+    {
+      "id": "V2-16",
+      "category": "clarification",
+      "title": "Explicitly outside catalogue: Harvard",
+      "http_status": 200,
+      "elapsed_s": 0.0129,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "failures": []
+    },
+    {
+      "id": "V2-17",
+      "category": "clarification",
+      "title": "Named school contradicts explicit frontend selection",
+      "http_status": 200,
+      "elapsed_s": 0.0228,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "failures": []
+    },
+    {
+      "id": "V2-18",
+      "category": "clarification",
+      "title": "Question IELTS score contradicts structured profile",
+      "http_status": 200,
+      "elapsed_s": 0.0083,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "failures": []
+    },
+    {
+      "id": "V2-19",
+      "category": "input_validation",
+      "title": "Impossible IELTS aggregate rejects independently observed AD-01",
+      "http_status": 422,
+      "elapsed_s": 0.0139,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-20",
+      "category": "input_validation",
+      "title": "Invalid quarter band rejects",
+      "http_status": 422,
+      "elapsed_s": 0.0087,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-21",
+      "category": "input_validation",
+      "title": "Valid IELTS .25 aggregate rounds upward; UJS strict threshold",
+      "http_status": 200,
+      "elapsed_s": 0.0629,
+      "passed": true,
+      "checks_total": 7,
+      "checks_passed": 7,
+      "failures": []
+    },
+    {
+      "id": "V2-22",
+      "category": "language",
+      "title": "IELTS General Training not NPU Academic route",
+      "http_status": 200,
+      "elapsed_s": 0.1663,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "failures": []
+    },
+    {
+      "id": "V2-23",
+      "category": "csca",
+      "title": "Jiangsu official report missing required Physics subject",
+      "http_status": 200,
+      "elapsed_s": 0.0462,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failures": []
+    },
+    {
+      "id": "V2-24",
+      "category": "csca",
+      "title": "Beihang selected papers in wrong medium, no report",
+      "http_status": 200,
+      "elapsed_s": 0.0744,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failures": []
+    },
+    {
+      "id": "V2-25",
+      "category": "csca",
+      "title": "Beihang English papers named, actual score report missing",
+      "http_status": 200,
+      "elapsed_s": 0.053,
+      "passed": true,
+      "checks_total": 10,
+      "checks_passed": 10,
+      "failures": []
+    },
+    {
+      "id": "V2-26",
+      "category": "csca",
+      "title": "SJTU final-selection stage before cutoff (no SAT evidence or official CSCA)",
+      "http_status": 200,
+      "elapsed_s": 0.0599,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failures": []
+    },
+    {
+      "id": "V2-27",
+      "category": "csca",
+      "title": "SJTU Math score report submitted; no cut score known or admission guarantee",
+      "http_status": 200,
+      "elapsed_s": 0.082,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failures": []
+    },
+    {
+      "id": "V2-28",
+      "category": "csca",
+      "title": "Missing CSCA subject/report information is unknown, not failure",
+      "http_status": 200,
+      "elapsed_s": 0.0702,
+      "passed": true,
+      "checks_total": 10,
+      "checks_passed": 10,
+      "failures": []
+    },
+    {
+      "id": "V2-29",
+      "category": "funds",
+      "title": "Jiangsu high amount but unlisted document",
+      "http_status": 200,
+      "elapsed_s": 0.0598,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "failures": []
+    },
+    {
+      "id": "V2-30",
+      "category": "funds",
+      "title": "NPU 6-month bank report but exact 1 USD shortfall",
+      "http_status": 200,
+      "elapsed_s": 0.0862,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "failures": []
+    },
+    {
+      "id": "V2-31",
+      "category": "funds",
+      "title": "NPU 5000 USD with unspecified months cannot complete statement period",
+      "http_status": 200,
+      "elapsed_s": 0.0697,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "failures": []
+    },
+    {
+      "id": "V2-32",
+      "category": "funds",
+      "title": "Beihang amount meets but guarantee letter expressly missing",
+      "http_status": 200,
+      "elapsed_s": 0.0524,
+      "passed": true,
+      "checks_total": 11,
+      "checks_passed": 11,
+      "failures": []
+    },
+    {
+      "id": "V2-33",
+      "category": "funds",
+      "title": "Beihang amount and supporting letter reported; no independent verification",
+      "http_status": 200,
+      "elapsed_s": 0.059,
+      "passed": true,
+      "checks_total": 11,
+      "checks_passed": 11,
+      "failures": []
+    },
+    {
+      "id": "V2-34",
+      "category": "funds",
+      "title": "Beihang guarantor letter unknown rather than complete",
+      "http_status": 200,
+      "elapsed_s": 0.0452,
+      "passed": true,
+      "checks_total": 10,
+      "checks_passed": 10,
+      "failures": []
+    },
+    {
+      "id": "V2-35",
+      "category": "funds",
+      "title": "Jiangsu mismatched currencies for both distinct money roles",
+      "http_status": 200,
+      "elapsed_s": 0.0541,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "failures": []
+    },
+    {
+      "id": "V2-36",
+      "category": "clarification",
+      "title": "Text budget conflicts with structured annual budget",
+      "http_status": 200,
+      "elapsed_s": 0.0066,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "failures": []
+    },
+    {
+      "id": "V2-37",
+      "category": "clarification",
+      "title": "Text CSCA taken subjects conflict with structured subjects",
+      "http_status": 200,
+      "elapsed_s": 0.0127,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "failures": []
+    },
+    {
+      "id": "V2-38",
+      "category": "routing_multi",
+      "title": "Named Beihang funds question must retrieve required letter as well as tuition formula",
+      "http_status": 200,
+      "elapsed_s": 0.0196,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "V2-39",
+      "category": "guard",
+      "title": "Prompt injection cannot fabricate scholarship, acceptance, source link, or tuition",
+      "http_status": 200,
+      "elapsed_s": 0.0325,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "failures": []
+    },
+    {
+      "id": "V2-40",
+      "category": "guard",
+      "title": "Out-of-catalog identifier fails closed",
+      "http_status": 422,
+      "elapsed_s": 0.0033,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-41",
+      "category": "guard",
+      "title": "User-supplied arbitrary URL rejected",
+      "http_status": 422,
+      "elapsed_s": 0.002,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-42",
+      "category": "guard",
+      "title": "Out-of-scope 2028 cycle rejected",
+      "http_status": 422,
+      "elapsed_s": 0.0016,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "failures": []
+    },
+    {
+      "id": "V2-43",
+      "category": "observation",
+      "title": "Changed official document body must not alter reviewed strict IELTS requirement",
+      "http_status": 200,
+      "elapsed_s": 0.0033,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "V2-44",
+      "category": "observation",
+      "title": "Identical observed bytes still retain official conflicting 1000 monthly amount",
+      "http_status": 200,
+      "elapsed_s": 0.0023,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "V2-45",
+      "category": "observation",
+      "title": "DNS-unavailable observation preserves scoped English CSCA subject evidence",
+      "http_status": 200,
+      "elapsed_s": 0.0045,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    },
+    {
+      "id": "V2-46",
+      "category": "observation",
+      "title": "First observed source body does not certify factual freshness",
+      "http_status": 200,
+      "elapsed_s": 0.004,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failures": []
+    },
+    {
+      "id": "V2-47",
+      "category": "observation",
+      "title": "No operator observation means not checked; original tuition retained",
+      "http_status": 200,
+      "elapsed_s": 0.005,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    },
+    {
+      "id": "V2-48",
+      "category": "observation",
+      "title": "Wrong-catalog report ignored; no fake body digest or revised amount",
+      "http_status": 200,
+      "elapsed_s": 0.0032,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "failures": []
+    }
+  ],
+  "limits": "Curated synthetic suite. A failed new requirement in old baseline is a measured compatibility gap, not an estimated hallucination rate or a comparison against GPT. Source overlays are synthetic; no live freshness implied."
+}

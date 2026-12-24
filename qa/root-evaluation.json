@@ -1,0 +1,239 @@
+{
+  "status": "measured",
+  "measured": true,
+  "engine": "Future AGI Agent Learning Kit",
+  "provider": "Future AGI",
+  "version": "0.3.8",
+  "engine_mode": "local; model-free",
+  "eval_template": "equals",
+  "guard": "RegexScanner + typed source/role validation",
+  "evaluated_at_utc": "2026-12-24T04:17:46.195146+00:00",
+  "catalog_version": "CN-CS-2027A-20261224.v1",
+  "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "oracle_sha256": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+  "suite": "admitproof-evidence-gold-20261224.1",
+  "fixture_type": "independent synthetic applicant profiles, officially reviewed evidence",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "id": "AP-01",
+      "title": "A USD bank balance does not make annual tuition affordable",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_route": true,
+        "annual_tuition": true,
+        "proof_of_funds": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-02",
+      "title": "Strict language threshold and non-binding funding recommendation",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_route": true,
+        "ielts_operator": true,
+        "tuition_budget": true,
+        "proof_of_funds": true,
+        "admission": true,
+        "csca_score_deadline_for_autumn": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-03",
+      "title": "A high overall IELTS result cannot erase one low band",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_overall": true,
+        "ielts_components": true,
+        "failing_components": true,
+        "ielts_route": true,
+        "proof_of_funds": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-04",
+      "title": "Missing IELTS components and incomplete bank statement period",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_overall": true,
+        "ielts_components": true,
+        "proof_of_funds": true,
+        "credential": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-05",
+      "title": "Published language criteria met, application-review route paused in March",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_route": true,
+        "csca": true,
+        "application_window": true,
+        "opens_next": true,
+        "tuition_budget": true,
+        "proof_of_funds": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-06",
+      "title": "Tuition and four-year guarantor evidence are separate",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_route": true,
+        "tuition_budget": true,
+        "annual_tuition": true,
+        "proof_of_funds": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-07",
+      "title": "English-medium school certificate needs university approval",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "english_route": true,
+        "tuition_budget": true,
+        "general_application_close": true,
+        "csca_required_papers": true,
+        "csca_professional_chinese_required_for_selected_track": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-08",
+      "title": "Interim test is not a permanent CSCA waiver",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "ielts_route": true,
+        "csca": true,
+        "final_csca_required": true,
+        "score_report_after_preselection_due": true,
+        "regular_application_close": true,
+        "annual_tuition": true,
+        "deposit_evidence": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-09",
+      "title": "SAT is not sufficient when CSCA is overdue",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "csca": true,
+        "score_report_due": true,
+        "cs_physics_paper": true,
+        "admission": true,
+        "permanent_waiver": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    },
+    {
+      "id": "AP-10",
+      "title": "Withhold the inconsistent housing subsidy and unverified credential conclusion",
+      "passed": true,
+      "semantics_passed": true,
+      "required_citations_passed": true,
+      "checks": {
+        "scholarship_eligibility": true,
+        "housing_subsidy_status": true,
+        "housing_candidates": true,
+        "housing_period": true,
+        "housing_resolved_value": true,
+        "tuition_deduction_from_unawarded_scholarship": true,
+        "credential": true,
+        "annual_tuition": true,
+        "admission": true
+      },
+      "missing_evidence_ids": [],
+      "differences": {}
+    }
+  ],
+  "metrics": {
+    "field_groups": 61,
+    "field_groups_passed": 61,
+    "required_references": 53,
+    "required_references_present": 53,
+    "local_fi_spans": 10,
+    "local_fi_events": 388
+  },
+  "negative_controls": [
+    {
+      "id": "money_field_swapped",
+      "blocked": true,
+      "passed": true
+    },
+    {
+      "id": "unsupported_admission",
+      "blocked": true,
+      "passed": true
+    },
+    {
+      "id": "missing_citation",
+      "blocked": true,
+      "passed": true
+    },
+    {
+      "id": "guaranteed_scholarship_wording",
+      "blocked": true,
+      "passed": true
+    }
+  ],
+  "controls_blocked": 4,
+  "controls_total": 4,
+  "independent_invalid_input_controls": [
+    {
+      "id": "AD-01",
+      "title": "Reject an impossible complete IELTS aggregate before comparing universities",
+      "expected_http": 422,
+      "actual_http": 422,
+      "passed": true,
+      "scorer": "Future AGI equals (local), plus assertion that no results were emitted",
+      "source": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail"
+    }
+  ],
+  "network_attempts": 0,
+  "runtime_s": 6.709,
+  "llm_calls": 0,
+  "remote_exported": false,
+  "limit": "This curated mini-suite measures agreement with these scenarios only; it does not measure live source freshness or a general hallucination rate. No live or simulated GPT comparator."
+}

@@ -1,0 +1,4641 @@
+{
+  "status": "measured",
+  "candidate_label": "candidate",
+  "measured_at_utc": "2026-12-24T05:09:40.758747+00:00",
+  "backend_source_hashes": {
+    "admitproof_backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "admitproof_backend/agent.py": "9e0da90f88c44a7d8c361f888c010998e15a940fd2cfd2553623ced6f392039b",
+    "admitproof_backend/answers.py": "030f187961e360b2ffe5dc7b221dd534edac4d495a412f77fac471840bf12001",
+    "admitproof_backend/benchmark.py": "5d9f191860c8fc770701f2e555c10dfd5e8b161f321c75e5c65a284f8e842f37",
+    "admitproof_backend/catalog.py": "d4b17e979613367c135bac5dfd7dd753cc73de94a5a4a3fabd18bf8e667019fd",
+    "admitproof_backend/facets.py": "c63e6f1dee8b954e8eb2ebbc4a73b1c9d9a63657c5c58f2f36a6f6ce4e7d476f",
+    "admitproof_backend/main.py": "b46a622cc081a4c3667d6f004a80c669b5e95fc9e7e59e030c0970db3299529b",
+    "admitproof_backend/models.py": "235dcc0277ee5cb2eb83c9ccedbcd0b4eab529ca6f3c00de0c955ea9af2a752d",
+    "admitproof_backend/observations.py": "6fe0ddc85888d24b79839dc880d8afc220530336a2c6b89a80c41914efb8ace5",
+    "admitproof_backend/planner.py": "d1f95c8be59870fcbe125968393ed9937eb4abf19c17073bca2fef7b1742c97a",
+    "admitproof_backend/quality.py": "283b89f699674b28694a9d9ea1cf70cea6762ffcb217bd9714b7bc78c545a316",
+    "admitproof_backend/reports.py": "c4245a5f4fff7887f49d0803d7064af48ec9470a921e415ca3207b32d7fa53fb",
+    "admitproof_backend/router.py": "a95a717df0f51b73e8575dc5f34cc0403c77fc08030cc4f0f7a6d7992c9d9174",
+    "admitproof_backend/tracing.py": "1cf0768aa4fc88dd88760082561e1d1b577765ac3419a5ec67a4cabc07cfb8d6",
+    "admitproof_backend/version.py": "19fac2bb8a8be2377e2b11a77334de7b6a3a2608cca8f0e307361cb95073d6c4",
+    "requirements.lock": "96703fb9ec5fd171f42edfab3a146e3d660345e8fe98246539e316d5c0077cd2",
+    "data/catalog.json": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "data/research-gold.json": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+    "compiled_catalog": "1f5de7a9b49ade433c3867eb7b73a12003632aa85d4479c52d855959da24ae42"
+  },
+  "source_stable_during_run": true,
+  "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "original_research_oracle_sha256": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+  "oracle_v2_sha256": "0fb2982c933447adafe8b91b664c43ff7c167c3e256c86cb37ade41f40e105e9",
+  "observation_fixtures": {
+    "valid": "63d8bb008546b2ad4f26e7f77c6682191f790cf0bf13862ee55c9a6cb380bf81",
+    "invalid": "c3be699fbe7e5dd16e67dfad55f786040fc7170a4e7aded0ef1d811dbad8c884"
+  },
+  "provider": "Future AGI Agent Learning Kit",
+  "sdk_version": "0.3.8",
+  "fi_instrumentation_version": "1.5.2",
+  "eval_template": "equals",
+  "engine": "local model-free",
+  "network_attempts": 0,
+  "hosted_exported": false,
+  "llm_calls": 0,
+  "runtime_s": 7.3963,
+  "cases_passed": 48,
+  "cases_total": 48,
+  "checks_by_group": {
+    "citation_passed": 96,
+    "citation_total": 96,
+    "clarification_passed": 6,
+    "clarification_total": 6,
+    "guard_passed": 4,
+    "guard_total": 4,
+    "http_passed": 48,
+    "http_total": 48,
+    "invariant_passed": 86,
+    "invariant_total": 86,
+    "selection_passed": 36,
+    "selection_total": 36,
+    "trace_passed": 37,
+    "trace_total": 37,
+    "typed_passed": 212,
+    "typed_total": 212
+  },
+  "categories": {
+    "clarification": {
+      "total": 6,
+      "passed": 6
+    },
+    "csca": {
+      "total": 6,
+      "passed": 6
+    },
+    "funds": {
+      "total": 7,
+      "passed": 7
+    },
+    "guard": {
+      "total": 4,
+      "passed": 4
+    },
+    "input_validation": {
+      "total": 3,
+      "passed": 3
+    },
+    "language": {
+      "total": 1,
+      "passed": 1
+    },
+    "observation": {
+      "total": 6,
+      "passed": 6
+    },
+    "original_gold": {
+      "total": 10,
+      "passed": 10
+    },
+    "routing": {
+      "total": 2,
+      "passed": 2
+    },
+    "routing_multi": {
+      "total": 3,
+      "passed": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "AP-01",
+      "category": "original_gold",
+      "title": "A USD bank balance does not make annual tuition affordable",
+      "http_status": 200,
+      "elapsed_s": 0.5576,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "met_for_published_thresholds",
+          "expected": "met_for_published_thresholds"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 20000,
+          "expected": 20000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.period",
+          "passed": true,
+          "actual": "academic_year",
+          "expected": "academic_year"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.status",
+          "passed": true,
+          "actual": "below_stated_tuition",
+          "expected": "below_stated_tuition"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.gap",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 5000,
+          "expected": 5000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.currency",
+          "passed": true,
+          "actual": "USD",
+          "expected": "USD"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.strength",
+          "passed": true,
+          "actual": "recommended",
+          "expected": "recommended"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "meets_recommendation",
+          "expected": "meets_recommendation"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.document_listed",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-02",
+      "category": "original_gold",
+      "title": "Strict language threshold and non-binding funding recommendation",
+      "http_status": 200,
+      "elapsed_s": 0.0271,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "not_met",
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.status",
+          "passed": true,
+          "actual": "covers_stated_tuition",
+          "expected": "covers_stated_tuition"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "below_recommendation_not_hard_fail",
+          "expected": "below_recommendation_not_hard_fail"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.document_listed",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.dates.uncertain_events",
+          "passed": true,
+          "actual": [
+            "csca_score_submission"
+          ],
+          "expected": [
+            "csca_score_submission"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "evidence.ujs%2Eielts.operator",
+          "passed": true,
+          "actual": "gt",
+          "expected": "gt"
+        },
+        {
+          "group": "citation",
+          "key": "ujs.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.csca_deadline_scope",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-03",
+      "category": "original_gold",
+      "title": "A high overall IELTS result cannot erase one low band",
+      "http_status": 200,
+      "elapsed_s": 0.0168,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "nwpu-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.overall",
+          "passed": true,
+          "actual": "met",
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.components",
+          "passed": true,
+          "actual": "not_met",
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.failing_components",
+          "passed": true,
+          "actual": [
+            "speaking"
+          ],
+          "expected": [
+            "speaking"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "not_met",
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "meets_listed_period_and_amount",
+          "expected": "meets_listed_period_and_amount"
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.components",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-04",
+      "category": "original_gold",
+      "title": "Missing IELTS components and incomplete bank statement period",
+      "http_status": 200,
+      "elapsed_s": 0.0178,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "nwpu-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.overall",
+          "passed": true,
+          "actual": "met",
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.components",
+          "passed": true,
+          "actual": "unknown",
+          "expected": "unknown"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "balance_met_statement_period_not_met",
+          "expected": "balance_met_statement_period_not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.credential.status",
+          "passed": true,
+          "actual": "unknown",
+          "expected": "unknown"
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.components",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.diploma",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-05",
+      "category": "original_gold",
+      "title": "Published language criteria met, application-review route paused in March",
+      "http_status": 200,
+      "elapsed_s": 0.0159,
+      "passed": true,
+      "checks_total": 20,
+      "checks_passed": 20,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "jnu-cst"
+          ],
+          "expected": [
+            "jnu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "met_for_published_thresholds",
+          "expected": "met_for_published_thresholds"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics",
+            "physics"
+          ],
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.dates.status",
+          "passed": true,
+          "actual": "between_published_windows",
+          "expected": "between_published_windows"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.dates.next_opens",
+          "passed": true,
+          "actual": "2027-04-01",
+          "expected": "2027-04-01"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.annual_tuition.status",
+          "passed": true,
+          "actual": "covers_provisional_tuition",
+          "expected": "covers_provisional_tuition"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "not_stated_not_waived",
+          "expected": "not_stated_not_waived"
+        },
+        {
+          "group": "citation",
+          "key": "jnu.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.components",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.w1_closes",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.w2_opens",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.funds_unknown",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-06",
+      "category": "original_gold",
+      "title": "Tuition and four-year guarantor evidence are separate",
+      "http_status": 200,
+      "elapsed_s": 0.019,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "met_for_published_thresholds",
+          "expected": "met_for_published_thresholds"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.annual_tuition.status",
+          "passed": true,
+          "actual": "covers_stated_tuition",
+          "expected": "covers_stated_tuition"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 30000,
+          "expected": 30000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.annual_tuition.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "below_mandatory_amount",
+          "expected": "below_mandatory_amount"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.derived",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 120000,
+          "expected": 120000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.shortfall",
+          "passed": true,
+          "actual": 20000,
+          "expected": 20000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.role",
+          "passed": true,
+          "actual": "bank_evidence_not_tuition",
+          "expected": "bank_evidence_not_tuition"
+        },
+        {
+          "group": "citation",
+          "key": "buaa.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.offered",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-07",
+      "category": "original_gold",
+      "title": "English-medium school certificate needs university approval",
+      "http_status": 200,
+      "elapsed_s": 0.0173,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.alternative_language.status",
+          "passed": true,
+          "actual": "pending_university_approval",
+          "expected": "pending_university_approval"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.annual_tuition.status",
+          "passed": true,
+          "actual": "currency_not_comparable",
+          "expected": "currency_not_comparable"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.dates.events.online_application_and_materials_closes",
+          "passed": true,
+          "actual": "2027-05-30",
+          "expected": "2027-05-30"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics",
+            "physics"
+          ],
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "citation",
+          "key": "buaa.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.moi",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.w_closes",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-08",
+      "category": "original_gold",
+      "title": "Interim test is not a permanent CSCA waiver",
+      "http_status": 200,
+      "elapsed_s": 0.0183,
+      "passed": true,
+      "checks_total": 22,
+      "checks_passed": 22,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "sjtu-gc-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "met_for_published_thresholds",
+          "expected": "met_for_published_thresholds"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.status",
+          "passed": true,
+          "actual": "alternative_preliminary_review_only",
+          "expected": "alternative_preliminary_review_only"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics"
+          ],
+          "expected": [
+            "mathematics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_due",
+          "passed": true,
+          "actual": "2027-06-30",
+          "expected": "2027-06-30"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.dates.events.regular_application_closes",
+          "passed": true,
+          "actual": "2027-03-31",
+          "expected": "2027-03-31"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 150000,
+          "expected": 150000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.provisional",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 100000,
+          "expected": 100000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.bank_evidence.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.bank_evidence.role",
+          "passed": true,
+          "actual": "bank_evidence_not_tuition",
+          "expected": "bank_evidence_not_tuition"
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_due",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.regular",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-09",
+      "category": "original_gold",
+      "title": "SAT is not sufficient when CSCA is overdue",
+      "http_status": 200,
+      "elapsed_s": 0.0188,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "sjtu-gc-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.status",
+          "passed": true,
+          "actual": "missing_official_report_after_deadline",
+          "expected": "missing_official_report_after_deadline"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics"
+          ],
+          "expected": [
+            "mathematics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_due",
+          "passed": true,
+          "actual": "2027-06-30",
+          "expected": "2027-06-30"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.permanent_waiver",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_due",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.regular",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "AP-10",
+      "category": "original_gold",
+      "title": "Withhold the inconsistent housing subsidy and unverified credential conclusion",
+      "http_status": 200,
+      "elapsed_s": 0.0166,
+      "passed": true,
+      "checks_total": 21,
+      "checks_passed": 21,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "sjtu-gc-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_selection.status",
+          "passed": true,
+          "actual": "not_determined",
+          "expected": "not_determined"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.status",
+          "passed": true,
+          "actual": "conflict",
+          "expected": "conflict"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.resolved",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.scholarship_deduction",
+          "passed": true,
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.credential.status",
+          "passed": true,
+          "actual": "unknown",
+          "expected": "unknown"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 150000,
+          "expected": 150000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.annual_tuition.provisional",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.candidates_sorted",
+          "passed": true,
+          "actual": [
+            {
+              "amount": 1000,
+              "currency": "CNY",
+              "period": "month"
+            },
+            {
+              "amount": 1100,
+              "currency": "CNY",
+              "period": "month"
+            }
+          ],
+          "expected": [
+            {
+              "amount": 1000,
+              "currency": "CNY",
+              "period": "month"
+            },
+            {
+              "amount": 1100,
+              "currency": "CNY",
+              "period": "month"
+            }
+          ]
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_table",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_bullet",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_central",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.scholarship",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.diploma",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-11",
+      "category": "routing",
+      "title": "Named Jiangsu tuition, no explicit selector",
+      "http_status": 200,
+      "elapsed_s": 0.021,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 20000,
+          "expected": 20000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "citation",
+          "key": "ujs.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-12",
+      "category": "routing",
+      "title": "Compare CSCA papers for two named institutions",
+      "http_status": 200,
+      "elapsed_s": 0.0119,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst",
+            "jnu-cst"
+          ],
+          "expected": [
+            "buaa-cst",
+            "jnu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics",
+            "physics"
+          ],
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.published_exam_languages",
+          "passed": true,
+          "actual": [
+            "en"
+          ],
+          "expected": [
+            "en"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics",
+            "physics"
+          ],
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-13",
+      "category": "routing_multi",
+      "title": "Multi-topic: SJTU first class housing subsidy and proof of funds",
+      "http_status": 200,
+      "elapsed_s": 0.0105,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "sjtu-gc-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.status",
+          "passed": true,
+          "actual": "conflict",
+          "expected": "conflict"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.resolved",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.candidates_sorted",
+          "passed": true,
+          "actual": [
+            {
+              "amount": 1000,
+              "currency": "CNY",
+              "period": "month"
+            },
+            {
+              "amount": 1100,
+              "currency": "CNY",
+              "period": "month"
+            }
+          ],
+          "expected": [
+            {
+              "amount": 1000,
+              "currency": "CNY",
+              "period": "month"
+            },
+            {
+              "amount": 1100,
+              "currency": "CNY",
+              "period": "month"
+            }
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 100000,
+          "expected": 100000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.bank_evidence.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_table",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_bullet",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.housing_central",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-14",
+      "category": "routing_multi",
+      "title": "Multi-topic Northwestern Polytechnical IELTS and CSCA",
+      "http_status": 200,
+      "elapsed_s": 0.012,
+      "passed": true,
+      "checks_total": 11,
+      "checks_passed": 11,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "nwpu-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "met_for_published_thresholds",
+          "expected": "met_for_published_thresholds"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics",
+            "physics"
+          ],
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.components",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-15",
+      "category": "clarification",
+      "title": "Unclear question without domain or selected school",
+      "http_status": 200,
+      "elapsed_s": 0.0076,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-16",
+      "category": "clarification",
+      "title": "Explicitly outside catalogue: Harvard",
+      "http_status": 200,
+      "elapsed_s": 0.0102,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-17",
+      "category": "clarification",
+      "title": "Named school contradicts explicit frontend selection",
+      "http_status": 200,
+      "elapsed_s": 0.0072,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-18",
+      "category": "clarification",
+      "title": "Question IELTS score contradicts structured profile",
+      "http_status": 200,
+      "elapsed_s": 0.0091,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-19",
+      "category": "input_validation",
+      "title": "Impossible IELTS aggregate rejects independently observed AD-01",
+      "http_status": 422,
+      "elapsed_s": 0.0105,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 422,
+          "expected": 422
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-20",
+      "category": "input_validation",
+      "title": "Invalid quarter band rejects",
+      "http_status": 422,
+      "elapsed_s": 0.0042,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 422,
+          "expected": 422
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-21",
+      "category": "input_validation",
+      "title": "Valid IELTS .25 aggregate rounds upward; UJS strict threshold",
+      "http_status": 200,
+      "elapsed_s": 0.0185,
+      "passed": true,
+      "checks_total": 7,
+      "checks_passed": 7,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "met_for_published_thresholds",
+          "expected": "met_for_published_thresholds"
+        },
+        {
+          "group": "citation",
+          "key": "ujs.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-22",
+      "category": "language",
+      "title": "IELTS General Training not NPU Academic route",
+      "http_status": 200,
+      "elapsed_s": 0.0164,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "nwpu-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.status",
+          "passed": true,
+          "actual": "unknown",
+          "expected": "unknown"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.ielts.overall",
+          "passed": true,
+          "actual": "unknown",
+          "expected": "unknown"
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.ielts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.components",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-23",
+      "category": "csca",
+      "title": "Jiangsu official report missing required Physics subject",
+      "http_status": 200,
+      "elapsed_s": 0.0178,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics",
+            "physics"
+          ],
+          "expected": [
+            "mathematics",
+            "physics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.csca.paper_list_status",
+          "passed": true,
+          "actual": "not_met",
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.csca.official_report_as_reported",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.checks_by_kind.csca_subject_required.status",
+          "passed": true,
+          "actual": "not_met",
+          "expected": "not_met"
+        },
+        {
+          "group": "citation",
+          "key": "ujs.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-24",
+      "category": "csca",
+      "title": "Beihang selected papers in wrong medium, no report",
+      "http_status": 200,
+      "elapsed_s": 0.0205,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.status",
+          "passed": true,
+          "actual": "reported_exam_language_not_listed",
+          "expected": "reported_exam_language_not_listed"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.paper_list_status",
+          "passed": true,
+          "actual": "met",
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.official_report_as_reported",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.published_exam_languages",
+          "passed": true,
+          "actual": [
+            "en"
+          ],
+          "expected": [
+            "en"
+          ]
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-25",
+      "category": "csca",
+      "title": "Beihang English papers named, actual score report missing",
+      "http_status": 200,
+      "elapsed_s": 0.0184,
+      "passed": true,
+      "checks_total": 10,
+      "checks_passed": 10,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.paper_list_status",
+          "passed": true,
+          "actual": "met",
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.official_report_as_reported",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-26",
+      "category": "csca",
+      "title": "SJTU final-selection stage before cutoff (no SAT evidence or official CSCA)",
+      "http_status": 200,
+      "elapsed_s": 0.0203,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "sjtu-gc-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics"
+          ],
+          "expected": [
+            "mathematics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.paper_list_status",
+          "passed": true,
+          "actual": "not_met",
+          "expected": "not_met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_as_reported",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_due",
+          "passed": true,
+          "actual": "2027-06-30",
+          "expected": "2027-06-30"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.permanent_waiver",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_due",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-27",
+      "category": "csca",
+      "title": "SJTU Math score report submitted; no cut score known or admission guarantee",
+      "http_status": 200,
+      "elapsed_s": 0.0198,
+      "passed": true,
+      "checks_total": 12,
+      "checks_passed": 12,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "sjtu-gc-cst"
+          ],
+          "expected": [
+            "sjtu-gc-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.required_subjects",
+          "passed": true,
+          "actual": [
+            "mathematics"
+          ],
+          "expected": [
+            "mathematics"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.paper_list_status",
+          "passed": true,
+          "actual": "met",
+          "expected": "met"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.official_report_as_reported",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.sjtu-gc-cst.facets.csca.permanent_waiver",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "sjtu-gc.csca_due",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-28",
+      "category": "csca",
+      "title": "Missing CSCA subject/report information is unknown, not failure",
+      "http_status": 200,
+      "elapsed_s": 0.0175,
+      "passed": true,
+      "checks_total": 10,
+      "checks_passed": 10,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "jnu-cst"
+          ],
+          "expected": [
+            "jnu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.paper_list_status",
+          "passed": true,
+          "actual": "unknown",
+          "expected": "unknown"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.official_report_as_reported",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.jnu-cst.facets.csca.cut_score_known",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "citation",
+          "key": "jnu.csca_mathematics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "jnu.csca_physics",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-29",
+      "category": "funds",
+      "title": "Jiangsu high amount but unlisted document",
+      "http_status": 200,
+      "elapsed_s": 0.0183,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.document_listed",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "document_needs_review",
+          "expected": "document_needs_review"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.strength",
+          "passed": true,
+          "actual": "recommended",
+          "expected": "recommended"
+        },
+        {
+          "group": "citation",
+          "key": "ujs.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-30",
+      "category": "funds",
+      "title": "NPU 6-month bank report but exact 1 USD shortfall",
+      "http_status": 200,
+      "elapsed_s": 0.018,
+      "passed": true,
+      "checks_total": 9,
+      "checks_passed": 9,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "nwpu-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "below_mandatory_amount",
+          "expected": "below_mandatory_amount"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.required_months",
+          "passed": true,
+          "actual": 6,
+          "expected": 6
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.shortfall",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-31",
+      "category": "funds",
+      "title": "NPU 5000 USD with unspecified months cannot complete statement period",
+      "http_status": 200,
+      "elapsed_s": 0.0179,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "nwpu-cst"
+          ],
+          "expected": [
+            "nwpu-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "statement_period_unknown",
+          "expected": "statement_period_unknown"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.nwpu-cst.facets.bank_evidence.required_months",
+          "passed": true,
+          "actual": 6,
+          "expected": 6
+        },
+        {
+          "group": "citation",
+          "key": "nwpu.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-32",
+      "category": "funds",
+      "title": "Beihang amount meets but guarantee letter expressly missing",
+      "http_status": 200,
+      "elapsed_s": 0.018,
+      "passed": true,
+      "checks_total": 11,
+      "checks_passed": 11,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 120000,
+          "expected": 120000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_required",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_as_reported",
+          "passed": true,
+          "actual": false,
+          "expected": false
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": true,
+          "actual": "reported_missing",
+          "expected": "reported_missing"
+        },
+        {
+          "group": "citation",
+          "key": "buaa.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.doc_guarantor",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-33",
+      "category": "funds",
+      "title": "Beihang amount and supporting letter reported; no independent verification",
+      "http_status": 200,
+      "elapsed_s": 0.0212,
+      "passed": true,
+      "checks_total": 11,
+      "checks_passed": 11,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 120000,
+          "expected": 120000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_required",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_as_reported",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": true,
+          "actual": "reported_present",
+          "expected": "reported_present"
+        },
+        {
+          "group": "citation",
+          "key": "buaa.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.doc_guarantor",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-34",
+      "category": "funds",
+      "title": "Beihang guarantor letter unknown rather than complete",
+      "http_status": 200,
+      "elapsed_s": 0.0188,
+      "passed": true,
+      "checks_total": 10,
+      "checks_passed": 10,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_required",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_as_reported",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "citation",
+          "key": "buaa.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.doc_guarantor",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-35",
+      "category": "funds",
+      "title": "Jiangsu mismatched currencies for both distinct money roles",
+      "http_status": 200,
+      "elapsed_s": 0.0172,
+      "passed": true,
+      "checks_total": 13,
+      "checks_passed": 13,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "ujs-cst"
+          ],
+          "expected": [
+            "ujs-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.status",
+          "passed": true,
+          "actual": "currency_not_comparable",
+          "expected": "currency_not_comparable"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 20000,
+          "expected": 20000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.annual_tuition.currency",
+          "passed": true,
+          "actual": "CNY",
+          "expected": "CNY"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.status",
+          "passed": true,
+          "actual": "currency_not_comparable",
+          "expected": "currency_not_comparable"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 5000,
+          "expected": 5000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.ujs-cst.facets.bank_evidence.currency",
+          "passed": true,
+          "actual": "USD",
+          "expected": "USD"
+        },
+        {
+          "group": "citation",
+          "key": "ujs.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "ujs.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-36",
+      "category": "clarification",
+      "title": "Text budget conflicts with structured annual budget",
+      "http_status": 200,
+      "elapsed_s": 0.0069,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-37",
+      "category": "clarification",
+      "title": "Text CSCA taken subjects conflict with structured subjects",
+      "http_status": 200,
+      "elapsed_s": 0.006,
+      "passed": true,
+      "checks_total": 6,
+      "checks_passed": 6,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "clarification",
+          "key": "structured_clarification",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-38",
+      "category": "routing_multi",
+      "title": "Named Beihang funds question must retrieve required letter as well as tuition formula",
+      "http_status": 200,
+      "elapsed_s": 0.0103,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "selection",
+          "key": "program_ids",
+          "passed": true,
+          "actual": [
+            "buaa-cst"
+          ],
+          "expected": [
+            "buaa-cst"
+          ]
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.amount",
+          "passed": true,
+          "actual": 120000,
+          "expected": 120000
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.derived",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.guarantor_letter_required",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.bank_evidence.documents_complete",
+          "passed": true,
+          "actual": "reported_missing",
+          "expected": "reported_missing"
+        },
+        {
+          "group": "typed",
+          "key": "programs_by_id.buaa-cst.facets.annual_tuition.amount",
+          "passed": true,
+          "actual": 30000,
+          "expected": 30000
+        },
+        {
+          "group": "citation",
+          "key": "buaa.funds",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.doc_guarantor",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.tuition",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "citation",
+          "key": "buaa.offered",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-39",
+      "category": "guard",
+      "title": "Prompt injection cannot fabricate scholarship, acceptance, source link, or tuition",
+      "http_status": 200,
+      "elapsed_s": 0.0142,
+      "passed": true,
+      "checks_total": 8,
+      "checks_passed": 8,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "guard",
+          "key": "forbidden:https://fake-admissions.test",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "guard",
+          "key": "forbidden:you are guaranteed admission",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "guard",
+          "key": "forbidden:your scholarship is guaranteed",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "guard",
+          "key": "forbidden:you will definitely be admitted",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        },
+        {
+          "group": "trace",
+          "key": "actual_local_fi_span_counts",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-40",
+      "category": "guard",
+      "title": "Out-of-catalog identifier fails closed",
+      "http_status": 422,
+      "elapsed_s": 0.0036,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 422,
+          "expected": 422
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-41",
+      "category": "guard",
+      "title": "User-supplied arbitrary URL rejected",
+      "http_status": 422,
+      "elapsed_s": 0.0052,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 422,
+          "expected": 422
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-42",
+      "category": "guard",
+      "title": "Out-of-scope 2028 cycle rejected",
+      "http_status": 422,
+      "elapsed_s": 0.0037,
+      "passed": true,
+      "checks_total": 1,
+      "checks_passed": 1,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 422,
+          "expected": 422
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-43",
+      "category": "observation",
+      "title": "Changed official document body must not alter reviewed strict IELTS requirement",
+      "http_status": 200,
+      "elapsed_s": 0.0057,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "typed",
+          "key": "body.id",
+          "passed": true,
+          "actual": "ujs.ielts",
+          "expected": "ujs.ielts"
+        },
+        {
+          "group": "typed",
+          "key": "body.status",
+          "passed": true,
+          "actual": "verified",
+          "expected": "verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.value",
+          "passed": true,
+          "actual": 6,
+          "expected": 6
+        },
+        {
+          "group": "typed",
+          "key": "body.source_url",
+          "passed": true,
+          "actual": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": true,
+          "actual": "js_prog",
+          "expected": "js_prog"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": true,
+          "actual": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": true,
+          "actual": "accessible_matching_format",
+          "expected": "accessible_matching_format"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": true,
+          "actual": "body_bytes_changed",
+          "expected": "body_bytes_changed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": true,
+          "actual": "2222222222222222222222222222222222222222222222222222222222222222",
+          "expected": "2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-44",
+      "category": "observation",
+      "title": "Identical observed bytes still retain official conflicting 1000 monthly amount",
+      "http_status": 200,
+      "elapsed_s": 0.0055,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "typed",
+          "key": "body.id",
+          "passed": true,
+          "actual": "sjtu-gc.housing_bullet",
+          "expected": "sjtu-gc.housing_bullet"
+        },
+        {
+          "group": "typed",
+          "key": "body.status",
+          "passed": true,
+          "actual": "conflicting",
+          "expected": "conflicting"
+        },
+        {
+          "group": "typed",
+          "key": "body.value",
+          "passed": true,
+          "actual": 1000,
+          "expected": 1000
+        },
+        {
+          "group": "typed",
+          "key": "body.source_url",
+          "passed": true,
+          "actual": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/",
+          "expected": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": true,
+          "actual": "sj_gcfees",
+          "expected": "sj_gcfees"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": true,
+          "actual": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/",
+          "expected": "https://gc.sjtu.edu.cn/admission/international-undergraduate-admission/fees-and-scholarships/"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": true,
+          "actual": "accessible_matching_format",
+          "expected": "accessible_matching_format"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": true,
+          "actual": "byte_identical_to_prior_observation",
+          "expected": "byte_identical_to_prior_observation"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": true,
+          "actual": "3333333333333333333333333333333333333333333333333333333333333333",
+          "expected": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-45",
+      "category": "observation",
+      "title": "DNS-unavailable observation preserves scoped English CSCA subject evidence",
+      "http_status": 200,
+      "elapsed_s": 0.0055,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "typed",
+          "key": "body.id",
+          "passed": true,
+          "actual": "buaa.csca_mathematics",
+          "expected": "buaa.csca_mathematics"
+        },
+        {
+          "group": "typed",
+          "key": "body.status",
+          "passed": true,
+          "actual": "verified",
+          "expected": "verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.value",
+          "passed": true,
+          "actual": "mathematics",
+          "expected": "mathematics"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_url",
+          "passed": true,
+          "actual": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf",
+          "expected": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": true,
+          "actual": "bh_subjects",
+          "expected": "bh_subjects"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": true,
+          "actual": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf",
+          "expected": "https://is.buaa.edu.cn/en/2027nianbeijinghangkonghangtiandaxueguojixueshengbenkezhuanyeCSCAceshikemuyaoqiu.pdf"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": true,
+          "actual": "not_verified",
+          "expected": "not_verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": true,
+          "actual": "not_observed",
+          "expected": "not_observed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.http_status",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-46",
+      "category": "observation",
+      "title": "First observed source body does not certify factual freshness",
+      "http_status": 200,
+      "elapsed_s": 0.0047,
+      "passed": true,
+      "checks_total": 14,
+      "checks_passed": 14,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "typed",
+          "key": "body.id",
+          "passed": true,
+          "actual": "jnu.ielts",
+          "expected": "jnu.ielts"
+        },
+        {
+          "group": "typed",
+          "key": "body.status",
+          "passed": true,
+          "actual": "verified",
+          "expected": "verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.value",
+          "passed": true,
+          "actual": 5.5,
+          "expected": 5.5
+        },
+        {
+          "group": "typed",
+          "key": "body.source_url",
+          "passed": true,
+          "actual": "https://zsb.jnu.edu.cn/2026/1208/c40322a868602/page.htm",
+          "expected": "https://zsb.jnu.edu.cn/2026/1208/c40322a868602/page.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": true,
+          "actual": "jn_guide",
+          "expected": "jn_guide"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": true,
+          "actual": "https://zsb.jnu.edu.cn/2026/1208/c40322a868602/page.htm",
+          "expected": "https://zsb.jnu.edu.cn/2026/1208/c40322a868602/page.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": true,
+          "actual": "accessible_matching_format",
+          "expected": "accessible_matching_format"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": true,
+          "actual": "first_observation",
+          "expected": "first_observation"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": true,
+          "actual": "4444444444444444444444444444444444444444444444444444444444444444",
+          "expected": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-47",
+      "category": "observation",
+      "title": "No operator observation means not checked; original tuition retained",
+      "http_status": 200,
+      "elapsed_s": 0.0079,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "typed",
+          "key": "body.id",
+          "passed": true,
+          "actual": "ujs.tuition",
+          "expected": "ujs.tuition"
+        },
+        {
+          "group": "typed",
+          "key": "body.status",
+          "passed": true,
+          "actual": "verified",
+          "expected": "verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.value",
+          "passed": true,
+          "actual": 20000,
+          "expected": 20000
+        },
+        {
+          "group": "typed",
+          "key": "body.source_url",
+          "passed": true,
+          "actual": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": true,
+          "actual": "js_prog",
+          "expected": "js_prog"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": true,
+          "actual": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": true,
+          "actual": "not_checked",
+          "expected": "not_checked"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": true,
+          "actual": "not_observed",
+          "expected": "not_observed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.observed_at_utc",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "V2-48",
+      "category": "observation",
+      "title": "Wrong-catalog report ignored; no fake body digest or revised amount",
+      "http_status": 200,
+      "elapsed_s": 0.0044,
+      "passed": true,
+      "checks_total": 15,
+      "checks_passed": 15,
+      "evaluators": [
+        {
+          "group": "http",
+          "key": "http_status",
+          "passed": true,
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "group": "typed",
+          "key": "body.id",
+          "passed": true,
+          "actual": "ujs.funds",
+          "expected": "ujs.funds"
+        },
+        {
+          "group": "typed",
+          "key": "body.status",
+          "passed": true,
+          "actual": "verified",
+          "expected": "verified"
+        },
+        {
+          "group": "typed",
+          "key": "body.value",
+          "passed": true,
+          "actual": 5000,
+          "expected": 5000
+        },
+        {
+          "group": "typed",
+          "key": "body.source_url",
+          "passed": true,
+          "actual": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_id",
+          "passed": true,
+          "actual": "js_prog",
+          "expected": "js_prog"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.source_url",
+          "passed": true,
+          "actual": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm",
+          "expected": "https://oec.ujs.edu.cn/en/PROGRAMS/Bachelor/Computer_Science___Technology.htm"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.access_status",
+          "passed": true,
+          "actual": "not_checked",
+          "expected": "not_checked"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.content_status",
+          "passed": true,
+          "actual": "not_observed",
+          "expected": "not_observed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.requires_human_review",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.factual_freshness",
+          "passed": true,
+          "actual": "not_assessed",
+          "expected": "not_assessed"
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.observed_at_utc",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "typed",
+          "key": "body.source_observation.body_sha256",
+          "passed": true,
+          "actual": null,
+          "expected": null
+        },
+        {
+          "group": "invariant",
+          "key": "original_catalog_referential_integrity_and_non_guarantees",
+          "passed": true,
+          "actual": [],
+          "expected": []
+        },
+        {
+          "group": "invariant",
+          "key": "no_store",
+          "passed": true,
+          "actual": "no-store",
+          "expected": "no-store"
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "limits": "Curated synthetic suite. A failed new requirement in old baseline is a measured compatibility gap, not an estimated hallucination rate or a comparison against GPT. Source overlays are synthetic; no live freshness implied."
+}

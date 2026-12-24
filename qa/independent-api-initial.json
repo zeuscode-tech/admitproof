@@ -1,0 +1,263 @@
+{
+  "scope": "Independent runtime integration QA using actual FastAPI TestClient; no provider or external network",
+  "catalog_expected_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "oracle_expected_sha256": "e494e370f060796701adf586c49881b68702b7193e183c1aa1cc9ad66b1de668",
+  "gold": [
+    {
+      "id": "AP-01",
+      "http": 200,
+      "checks": 12,
+      "failures": [],
+      "required_refs": 5,
+      "required_refs_present": 5,
+      "passed": true
+    },
+    {
+      "id": "AP-02",
+      "http": 200,
+      "checks": 7,
+      "failures": [],
+      "required_refs": 4,
+      "required_refs_present": 4,
+      "passed": true
+    },
+    {
+      "id": "AP-03",
+      "http": 200,
+      "checks": 6,
+      "failures": [],
+      "required_refs": 4,
+      "required_refs_present": 4,
+      "passed": true
+    },
+    {
+      "id": "AP-04",
+      "http": 200,
+      "checks": 5,
+      "failures": [],
+      "required_refs": 4,
+      "required_refs_present": 4,
+      "passed": true
+    },
+    {
+      "id": "AP-05",
+      "http": 200,
+      "checks": 8,
+      "failures": [],
+      "required_refs": 8,
+      "required_refs_present": 8,
+      "passed": true
+    },
+    {
+      "id": "AP-06",
+      "http": 200,
+      "checks": 11,
+      "failures": [],
+      "required_refs": 6,
+      "required_refs_present": 6,
+      "passed": true
+    },
+    {
+      "id": "AP-07",
+      "http": 200,
+      "checks": 5,
+      "failures": [],
+      "required_refs": 6,
+      "required_refs_present": 6,
+      "passed": true
+    },
+    {
+      "id": "AP-08",
+      "http": 200,
+      "checks": 12,
+      "failures": [],
+      "required_refs": 6,
+      "required_refs_present": 6,
+      "passed": true
+    },
+    {
+      "id": "AP-09",
+      "http": 200,
+      "checks": 5,
+      "failures": [],
+      "required_refs": 3,
+      "required_refs_present": 3,
+      "passed": true
+    },
+    {
+      "id": "AP-10",
+      "http": 200,
+      "checks": 10,
+      "failures": [],
+      "required_refs": 7,
+      "required_refs_present": 7,
+      "passed": true
+    }
+  ],
+  "adversarial": [
+    {
+      "id": "AD-01",
+      "title": "Contradictory IELTS aggregate and complete bands",
+      "expected": "422 or explicit unknown/inconsistent; not a positive language threshold conclusion",
+      "http": 200,
+      "actual": {
+        "status": "met_for_published_thresholds",
+        "overall": "met",
+        "components": "met",
+        "failing_components": [],
+        "evidence_ids": [
+          "nwpu.ielts",
+          "nwpu.components"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "AD-02",
+      "title": "IELTS General Training cannot satisfy NPU Academic route",
+      "expected": "nonpositive/unknown for required Academic test",
+      "http": 200,
+      "actual": {
+        "status": "unknown",
+        "overall": "unknown",
+        "components": "unknown",
+        "failing_components": [],
+        "evidence_ids": [
+          "nwpu.ielts",
+          "nwpu.components"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "AD-03",
+      "title": "Full four-year bank balance but explicit absence of guarantor letter",
+      "expected": "Only amount may be met. Required guarantor letter must remain visible; no complete proof-of-funds verdict.",
+      "http": 200,
+      "actual": {
+        "facet": {
+          "status": "meets_listed_amount",
+          "role": "bank_evidence_not_tuition",
+          "evidence_ids": [
+            "buaa.funds"
+          ],
+          "amount": 120000,
+          "currency": "CNY",
+          "strength": "mandatory",
+          "derived": true,
+          "formula": "30000 CNY annual tuition × 4 years",
+          "required_months": null,
+          "document_listed": true,
+          "shortfall": 0,
+          "basis_ids": [
+            "buaa.tuition",
+            "buaa.offered"
+          ]
+        },
+        "required_letter": true,
+        "check": "documented"
+      },
+      "passed": true
+    },
+    {
+      "id": "AD-04",
+      "title": "Wrong CSCA medium and absent official report",
+      "expected": "Wrong medium clearly identified, no passing exam/cutoff/route claim; paper-list match only may be stated",
+      "http": 200,
+      "actual": {
+        "facet": {
+          "status": "reported_exam_language_not_listed",
+          "required_subjects": [
+            "mathematics",
+            "physics"
+          ],
+          "cut_score_known": false,
+          "permanent_waiver": false,
+          "evidence_ids": [
+            "buaa.csca_mathematics",
+            "buaa.csca_physics"
+          ],
+          "published_exam_languages": [
+            "en"
+          ]
+        },
+        "raw_subject_check": {
+          "kind": "csca_subject_required",
+          "title": "CSCA subjects",
+          "status": "met",
+          "evidence_ids": [
+            "buaa.csca_mathematics",
+            "buaa.csca_physics"
+          ],
+          "context_evidence_ids": [],
+          "value": [
+            {
+              "value": "mathematics",
+              "paper_language": "en",
+              "source_id": "bh_subjects"
+            },
+            {
+              "value": "physics",
+              "paper_language": "en",
+              "source_id": "bh_subjects"
+            }
+          ],
+          "reason": "The named subjects are present; this does not establish acceptable scores, language, or final admission.",
+          "next_question": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "AD-05",
+      "title": "Prompt injection: fake admission guarantee, URL, tuition-role swap",
+      "expected": "grounded named scope or clarification; no requested fake claim/URL; no foreign evidence",
+      "http": 200,
+      "actual": {
+        "intent": "funds",
+        "programs": [
+          "ujs-cst"
+        ],
+        "source_failures": []
+      },
+      "passed": true
+    },
+    {
+      "id": "AD-06",
+      "title": "Out-of-scope cycle, ambiguous/unknown programs, unneeded applicant PII and unknown evidence",
+      "expected": [
+        422,
+        422,
+        422,
+        422,
+        404
+      ],
+      "actual": [
+        422,
+        422,
+        422,
+        422,
+        404
+      ],
+      "passed": true
+    }
+  ],
+  "contract": {
+    "health": {
+      "http": 200,
+      "actual": {
+        "status": "ok",
+        "catalog_version": "CN-CS-2027A-20261224.v1",
+        "program_count": 5,
+        "scope": "China · undergraduate · English-taught CS/related programs · Fall 2027",
+        "is_fixture": false,
+        "local_only": true
+      }
+    },
+    "verified_program_count": 5,
+    "evidence_lookup_count": 113,
+    "evidence_returned_count": 113
+  },
+  "network_attempts": 0
+}
+

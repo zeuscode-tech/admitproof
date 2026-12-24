@@ -62,10 +62,17 @@ def collect(p,checks,evidence):
                     else:bank["status"]="meets_recommendation" if f.get("strength")=="recommended" else "meets_listed_period_and_amount" if months is not None else "meets_listed_amount"
             if f.get("backing_evidence_ids"):bank["basis_ids"]=f["backing_evidence_ids"]
             letterrows=[e for e in row("document_required") if e.get("document_code")=="guarantor_letter" or ("guarantor" in str(e.get("value","")).lower() and "letter" in str(e.get("value","")).lower())]
+            bank["documents_complete"]="not_assessed"
+            if supplied:
+                if not bank.get("document_listed"):bank["documents_complete"]="reported_missing"
+                elif f.get("statement_coverage_months") is not None and supplied.months_covered is not None and supplied.months_covered<f["statement_coverage_months"]:bank["documents_complete"]="reported_missing"
+                elif f.get("statement_coverage_months") is None or supplied.months_covered is not None:bank["documents_complete"]="reported_present"
             if letterrows:
                 bank["guarantor_letter_required"]=True
                 bank["guarantor_letter_as_reported"]=supplied.guarantor_letter if supplied else None
                 bank["evidence_ids"]+= [e["id"] for e in letterrows]
+                if supplied and supplied.guarantor_letter is not True:
+                    bank["documents_complete"]="reported_missing" if supplied.guarantor_letter is False else "not_assessed"
         out["bank_evidence"]=bank
     if "deadline" in by_kind:
         rows=row("deadline")
@@ -80,7 +87,7 @@ def collect(p,checks,evidence):
         out["dates"]=dates
     if "csca_subject_required" in by_kind:
         rows=row("csca_subject_required");subjects=sorted(set(e["value"] for e in rows)); papers={e["paper_language"] for e in rows if e.get("paper_language")}
-        csca={"status":"paper_list_documented" if rows else "unknown","required_subjects":subjects,"cut_score_known":bool(row("csca_score_min")),"permanent_waiver":False,"evidence_ids":traceids("csca_subject_required","csca_score_min",context=True)}
+        csca={"status":"paper_list_documented" if rows else "unknown","required_subjects":subjects,"cut_score_known":bool(row("csca_score_min")),"permanent_waiver":False,"official_report_as_reported":p.csca_official_report,"paper_list_status":field("csca_subject_required"),"evidence_ids":traceids("csca_subject_required","csca_score_min",context=True)}
         if papers:csca["published_exam_languages"]=sorted(papers)
         if papers and p.csca_exam_language and p.csca_exam_language not in papers:csca["status"]="reported_exam_language_not_listed"
         final=[r for r in rows if r.get("stage")=="mandatory_at_final_selection"]

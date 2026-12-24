@@ -38,9 +38,10 @@ def execute(cat,req,question=None):
         if captured:
             s=captured[-1]
             result["trace"]["id"]=format(s.context.trace_id,"032x")
-            result["trace"]["instrumentation"]={"sdk":"fi-instrumentation-otel","wrapper":"FITracer","exporter":"per-request OpenTelemetry in-memory","hosted":False,"spans":len(captured),"events":len(s.events),"attributes":["outcome","program_id","kind","evidence_count","program_count","used_sources"]}
+            records=[{"name":sp.name,"trace_id":format(sp.context.trace_id,"032x"),"span_id":format(sp.context.span_id,"016x"),"event_count":len(sp.events),"events":[{"name":e.name,"time_unix_ns":str(e.timestamp),"attributes":dict(e.attributes or {})} for e in sp.events]} for sp in captured]
+            result["trace"]["instrumentation"]={"sdk":"fi-instrumentation-otel","wrapper":"FITracer","exporter":"per-request OpenTelemetry in-memory","hosted":False,"spans":len(captured),"events":sum(len(x.events) for x in captured),"attributes":["outcome","program_id","kind","evidence_count","program_count","used_sources"],"span_records":records}
         else:
-            result["trace"]["instrumentation"]={"sdk":"fi-instrumentation-otel","hosted":False,"spans":0,"events":0,"status":"disabled_by_runtime"}
+            result["trace"]["instrumentation"]={"sdk":"fi-instrumentation-otel","hosted":False,"spans":0,"events":0,"status":"disabled_by_runtime","span_records":[]}
         return result
     finally:provider.shutdown()
 

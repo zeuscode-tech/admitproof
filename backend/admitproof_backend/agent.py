@@ -5,6 +5,8 @@ import hashlib,json,uuid
 from .catalog import KINDS,MONEY
 from .models import SCOPE
 from .router import router
+from .planner import plan_question
+from .answers import synthesize
 from .facets import collect
 from .tracing import observe
 
@@ -19,7 +21,7 @@ TITLES={
 DIMENSIONS={
 "language":["ielts_overall_min","ielts_component_min","alternative_language_route"], "entrance":["csca_subject_required","csca_score_min","deadline"],
 "education":["diploma_required","diploma_accepted"],"fees":["tuition","application_fee","proof_of_funds"],
-"funds":["proof_of_funds","tuition"],"funding":["scholarship","scholarship_amount","ielts_overall_min"],
+"funds":["proof_of_funds","tuition"],"funding":["scholarship","scholarship_amount","ielts_overall_min","ielts_component_min"],
 "documents":["document_required","diploma_required","proof_of_funds"],"deadline":["deadline"],
 "overview":list(TITLES)
 }
@@ -146,15 +148,17 @@ def run(cat,req,question=None):
     def step(action,outcome,**kwargs):
         trace["steps"].append(dict(action=action,outcome=outcome,**kwargs))
         observe(action,outcome,**kwargs)
-    intent="overview";score=None
-    if question is not None:intent,score=router().predict(question)
-    step("route_question",intent or "clarification_needed",classifier="multinomial_naive_bayes_v1" if question is not None else "structured_form",model_posterior=score)
-    base={"catalog_version":cat.meta["catalog_version"],"catalog_sha256":cat.meta["sha256"],"scope":SCOPE,"mode":mode,"intent":intent,"trace":trace,"warnings":["This tool checks selected published criteria. Neither admission nor scholarship is guaranteed. Non-tuition costs are not included in the tuition budget."] ,"results":[],"evidence":{}}
-    if not intent:
-        step("request_clarification","topic_unclear")
-        base["follow_up"]="Are you asking about language, CSCA, diploma, fees, bank evidence, scholarships, documents or dates?"
+    plan=plan_question(req,question,programs,DIMENSIONS)
+    pids=plan["program_ids"];intent=plan["primary"];kinds=plan["fields"]
+    step("route_question",intent or "clarification_needed",classifier=plan["classifier"],model_posterior=plan["score"])
+    step("resolve_programs",plan["selection"],program_count=len(pids))
+    public_plan={"program_ids":pids,"intents":plan["intents"],"fields":kinds,"scope":SCOPE,"selection":plan["selection"]}
+    base={"catalog_version":cat.meta["catalog_version"],"catalog_sha256":cat.meta["sha256"],"scope":SCOPE,"mode":mode,"intent":intent,"intents":plan["intents"],"plan":public_plan,"trace":trace,"warnings":["This tool checks selected published criteria. Neither admission nor scholarship is guaranteed. Non-tuition costs are not included in the tuition budget.","Source observations are snapshots. Reachability or matching bytes does not establish factual freshness. Every changed or unavailable source requires human review."],"results":[],"evidence":{},"clarification":plan["clarification"]}
+    if plan["clarification"]:
+        step("request_clarification",plan["clarification"]["code"])
+        base["follow_up"]=plan["clarification"]["message"]
+        base["answer"]={"summary":base["follow_up"],"statements":[]}
         return base
-    kinds=DIMENSIONS[intent]
     step("plan","scoped_source_lookup",fields=kinds,program_count=len(pids))
     for pid in pids:
         p=mapped[pid];checks=[]
@@ -168,6 +172,7 @@ def run(cat,req,question=None):
             if not rows or historical:
                 step("check_context","context_found" if historical else "no_evidence",program_id=pid,kind=kind,evidence_count=len(historical))
             decision=one_check(p,req.profile,kind,rows,historical)
+            step("verify_scope",decision["status"],program_id=pid,kind=kind,evidence_count=len(rows))
             if decision["status"] in ("conflict","unknown"):
                 step("prepare_clarification",decision["status"],program_id=pid,kind=kind)
             for e in rows+historical:
@@ -180,4 +185,6 @@ def run(cat,req,question=None):
         cov={"checked":len(checks),"supported":counts["met"]+counts["not_met"]+counts["documented"],**counts}
         base["results"].append({"program":p,"checks":checks,"coverage":cov,"facets":collect(req.profile,checks,base["evidence"]),"source_issues":[i for i in json.loads(cat.meta["issues"]) if pid in i["program_ids"]]})
     step("ground_facts","checked",used_sources=len(base["evidence"]))
+    base["answer"]=synthesize(base["results"],base["evidence"])
+    step("answer","cited_checked_fields",used_sources=len(base["evidence"]))
     return base

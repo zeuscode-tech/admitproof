@@ -1,0 +1,55 @@
+
+> admitproof-web@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ unknown profile omits all optional tests, money and CSCA (4.867865ms)
+✔ sample has input values but never fabricated component or CSCA scores (1.326565ms)
+✔ zero score and zero budget are genuine numbers, not unknown (0.52641ms)
+✔ accept legitimate half-band boundaries (0.304864ms)
+✔ reject fabricated precision (6.1) (1.060014ms)
+✔ reject negative score (0.810122ms)
+✔ reject score above IELTS scale (0.435349ms)
+✔ input without all four components stays partial (0.541519ms)
+✔ General Training is not silently recoded as Academic (0.613334ms)
+✔ KGS remains KGS; no fixed synthetic exchange rate (0.661825ms)
+✔ no currency signs or expressions hidden in numeric string (0.497746ms)
+✔ negative tuition budget rejected (0.332966ms)
+✔ CSCA subjects deduplicate, no numeric results added (0.335591ms)
+✔ genuine source with scope survives guard (1.110759ms)
+✔ met: cannot conclude without evidence (0.431371ms)
+✔ not_met: cannot conclude without evidence (0.232097ms)
+✔ documented: cannot conclude without evidence (0.171323ms)
+✔ conflict: cannot conclude without evidence (0.178797ms)
+✔ nonempty text alone cannot establish an official source (0.272873ms)
+✔ other official university's host is not evidence for this program (0.351581ms)
+✔ wrong program id cannot be shown as verified (0.345179ms)
+✔ prior intake cannot support current result (0.416594ms)
+✔ no locator -> no affirmative claim (0.273875ms)
+✔ no evidence note -> no affirmative claim (0.171763ms)
+✔ duplicate aliases of the same source passage are not a conflict (0.479962ms)
+✔ two locators stating identical values do not prove monetary conflict (0.240433ms)
+✔ disagreeing same-scope passages in one official document can conflict (0.216106ms)
+✔ missing information is never upgraded merely because an official page exists (0.09531ms)
+✔ unrecognized progress status does not yield a green claim (0.077415ms)
+✔ source URL: HTTPS / explicit approved origin only (0.135465ms)
+✔ currency and period are never discarded on typed money evidence (30.201903ms)
+✔ bank evidence keeps recommended strength separate from currency (0.431632ms)
+✔ estimated tuition labeled; not a quote (0.351831ms)
+✔ undisclosed amount is not zero (0.182132ms)
+✔ two subsidy candidates both shown; no arbitrary mean or winner (0.400463ms)
+✔ shape error does not masquerade as a complete comparison (0.17036ms)
+✔ tuition, proof of funds and academic language belong to distinct check rows (0.745823ms)
+✔ real strict cutoff does not get softened to inclusive (0.287871ms)
+✔ actual per-component boundary displays as inclusive (0.16972ms)
+✔ documents and timestamps not lost or guessed (0.203814ms)
+✔ unknown response without usable official sources never shows an amount (0.087184ms)
+✔ invalid completed IELTS composite is rejected before request, but 6.25 rounds to 6.5 (0.172936ms)
+✔ local budget ceiling agrees with the service (0.098265ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 358.523524

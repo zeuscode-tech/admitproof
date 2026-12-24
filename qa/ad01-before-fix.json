@@ -1,0 +1,183 @@
+{
+  "recorded_at_utc": "2026-12-24T04:15:41.433650+00:00",
+  "request": {
+    "path": "/v1/compare",
+    "method": "POST",
+    "body": {
+      "program_ids": [
+        "nwpu-cst"
+      ],
+      "profile": {
+        "ielts_type": "academic",
+        "ielts_overall": 9,
+        "ielts_components": {
+          "reading": 5.5,
+          "writing": 5.5,
+          "speaking": 5.5,
+          "listening": 5.5
+        }
+      },
+      "cycle": 2027
+    }
+  },
+  "response": {
+    "http": 200,
+    "headers": {
+      "content-length": "38701",
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff"
+    },
+    "catalog_version": "CN-CS-2027A-20261224.v1",
+    "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "trace_id": "1ce07073-a3ea-4b42-86ec-734799db1494",
+    "trace_tail": [
+      {
+        "action": "ground_facts",
+        "outcome": "checked",
+        "used_sources": 29
+      },
+      {
+        "action": "future_agi_local_guard",
+        "outcome": "passed",
+        "engine": "agent-learning-kit/regex",
+        "exported": false
+      }
+    ],
+    "ielts_checks": [
+      {
+        "kind": "ielts_overall_min",
+        "title": "IELTS overall",
+        "status": "met",
+        "evidence_ids": [
+          "nwpu.ielts"
+        ],
+        "context_evidence_ids": [],
+        "value": {
+          "value": 6,
+          "operator": "gte",
+          "unit": "IELTS_band",
+          "scope_note": "IELTS Academic; TOEFL/DET and other named language certificates or a listed native-English exemption are separate routes.",
+          "route": "standard_ielts",
+          "source_id": "npu_guide"
+        },
+        "reason": "The supplied score meets this documented cutoff only, not all requirements for admission.",
+        "next_question": null
+      },
+      {
+        "kind": "ielts_component_min",
+        "title": "IELTS component minimum",
+        "status": "met",
+        "evidence_ids": [
+          "nwpu.components"
+        ],
+        "context_evidence_ids": [],
+        "value": {
+          "value": 5.5,
+          "operator": "gte",
+          "unit": "IELTS_band",
+          "source_id": "npu_guide",
+          "applies_to": [
+            "listening",
+            "reading",
+            "writing",
+            "speaking"
+          ]
+        },
+        "reason": "The supplied score meets this documented cutoff only, not all requirements for admission.",
+        "next_question": null
+      }
+    ],
+    "reported_ielts_facet": {
+      "status": "met_for_published_thresholds",
+      "overall": "met",
+      "components": "met",
+      "failing_components": [],
+      "evidence_ids": [
+        "nwpu.ielts",
+        "nwpu.components"
+      ]
+    },
+    "evidence": {
+      "nwpu.ielts": {
+        "additional_sources": [],
+        "applicability": "direct",
+        "checked_at": "2026-12-24",
+        "cycle": 2027,
+        "excerpt": "Overall IELTS must be at least 6.0 on this route.",
+        "excerpt_sha256": "1a090cbc282545fcd5a5da5fa433bad51bc8818e8c05607eb0ed9f544ac2dde8",
+        "excerpt_type": "researcher_paraphrase",
+        "id": "nwpu.ielts",
+        "ielts_type": "academic",
+        "kind": "ielts_overall_min",
+        "locator": "§3 › Language proficiency, English row",
+        "op": "gte",
+        "operator": "gte",
+        "program_id": "nwpu-cst",
+        "publisher": "Northwestern Polytechnical University International College",
+        "route": "standard_ielts",
+        "scope_note": "IELTS Academic; TOEFL/DET and other named language certificates or a listed native-English exemption are separate routes.",
+        "source_id": "npu_guide",
+        "source_title": "2027 NPU Undergraduate Program Guide",
+        "source_url": "https://studyat.nwpu.edu.cn/info/1089/2124.htm",
+        "status": "verified",
+        "unit": "IELTS_band",
+        "value": 6
+      },
+      "nwpu.components": {
+        "additional_sources": [],
+        "applicability": "direct",
+        "applies_to": [
+          "listening",
+          "reading",
+          "writing",
+          "speaking"
+        ],
+        "checked_at": "2026-12-24",
+        "cycle": 2027,
+        "excerpt": "no less than 5.5 in each sub-section",
+        "excerpt_sha256": "967a470a43cbf8a36a7b9f6f3a64e69d262ff6624689b25b84ce8371fd3260cd",
+        "excerpt_type": "short_source_quote",
+        "id": "nwpu.components",
+        "ielts_type": "academic",
+        "kind": "ielts_component_min",
+        "locator": "§3 › Language proficiency, English row",
+        "op": "gte",
+        "operator": "gte",
+        "program_id": "nwpu-cst",
+        "publisher": "Northwestern Polytechnical University International College",
+        "source_id": "npu_guide",
+        "source_title": "2027 NPU Undergraduate Program Guide",
+        "source_url": "https://studyat.nwpu.edu.cn/info/1089/2124.htm",
+        "status": "verified",
+        "unit": "IELTS_band",
+        "value": 5.5
+      }
+    },
+    "error": null
+  },
+  "source_snapshot_sha256": {
+    "admitproof_backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "admitproof_backend/agent.py": "e7fdf8c3a490110ef53544c3bf2f8f53ac79ce7c0980551940808cd1e92f72e5",
+    "admitproof_backend/benchmark.py": "7b6d911546a9a286ace34ebdd6a2672c4df3b8d9dffd219195abf353df5837ef",
+    "admitproof_backend/catalog.py": "03dc32ec18060fa82abe0c40ac62d991ea83db527679cdedf4f95e95a6725a96",
+    "admitproof_backend/facets.py": "c07a394d0192c93f11b5c4f0bcfa070d10d9fbb5ab168a054a314793414b4745",
+    "admitproof_backend/main.py": "2e5cea8628075f07773addd6a102f32cf68e3817fd29b6afd1573951b6f2a773",
+    "admitproof_backend/models.py": "7f961f5a6200673d6609716e2d2771a12057c8833eb7c798f9133509f18bba57",
+    "admitproof_backend/quality.py": "d48a623dff5601b452369cb1401d76d74e04c3e77896039994c7c08ec5a52075",
+    "admitproof_backend/router.py": "a95a717df0f51b73e8575dc5f34cc0403c77fc08030cc4f0f7a6d7992c9d9174",
+    "admitproof_backend/tracing.py": "079552e632430c88fe5e814e3a08e499ba901f875651c8b748adf7e5a5ed7b7d",
+    "data/catalog.json": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "data/catalog.sqlite3": "d222b016421fed36892ea86bb51fe21138c7807c021bd73498b522e69e25a7d9"
+  },
+  "source_stable_for_request": true,
+  "runtime": {
+    "fastapi": "0.141.1",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "agent-learning-kit": "0.3.8"
+  },
+  "expectation": "reject or unknown; no positive IELTS threshold conclusion with incompatible complete-band aggregate",
+  "network_observed": "no attempted connect/sendto/getaddrinfo"
+}
+

@@ -7,6 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 from .models import SCOPE
+from .observations import load_observations,metadata
 
 KINDS = {
     "ielts_overall_min", "ielts_component_min", "csca_subject_required",
@@ -124,7 +125,7 @@ def compile_catalog(seed,output):
     try:
         with closing(sqlite3.connect(tmp)) as db:
             db.executescript(SCHEMA)
-            db.executemany("INSERT INTO meta VALUES(?,?)", [("catalog_version",str(c["catalog_version"])),("scope",SCOPE),("issues",canon(c.get("source_issues",[]))),("limitations",canon(c.get("limitations",[]))),("fixture",str(c.get("fixture",False)).lower()),("sha256",hashlib.sha256(data).hexdigest())])
+            db.executemany("INSERT INTO meta VALUES(?,?)", [("catalog_version",str(c["catalog_version"])),("scope",SCOPE),("sources",canon(c.get("sources",[]))),("issues",canon(c.get("source_issues",[]))),("limitations",canon(c.get("limitations",[]))),("fixture",str(c.get("fixture",False)).lower()),("sha256",hashlib.sha256(data).hexdigest())])
             for p in c["programs"]:
                 db.execute("INSERT INTO program VALUES(?,?)",(p["id"],canon(p)))
             for e0 in c["evidence"]:
@@ -144,18 +145,32 @@ class Catalog:
         if self.meta["fixture"]=="true" and os.getenv("ADMITPROOF_ALLOW_FIXTURE")!="1":
             self.close()
             raise ValueError("Synthetic catalog cannot be served in reviewed mode")
+        self.source_registry={s["id"]:s for s in json.loads(self.meta.get("sources","[]"))}
+        self.observations=load_observations(self.meta,self.source_registry)
+    def source_observation(self,sid,url):
+        return metadata(sid,url,self.source_registry.get(sid,{}),self.observations)
+    def sources(self):
+        return [dict(s,source_observation=self.source_observation(s["id"],s["url"])) for s in self.source_registry.values()]
+    def observation_summary(self):
+        rows=[s["source_observation"] for s in self.sources()]
+        return dict(total=len(rows),attempted=sum(r["observed_at_utc"] is not None and not r["is_fixture"] for r in rows),accessible=sum(r["access_status"]=="accessible_matching_format" and not r["is_fixture"] for r in rows),not_verified=sum(r["access_status"]=="not_verified" and not r["is_fixture"] for r in rows),not_checked=sum(r["access_status"]=="not_checked" for r in rows),synthetic_test_observations=sum(r["is_fixture"] for r in rows),last_operator_observation_at_utc=max((r["observed_at_utc"] for r in rows if r["observed_at_utc"] and not r["is_fixture"]),default=None),factual_freshness="not_assessed",requires_human_review=True)
+    def project(self,e):
+        e["source_observation"]=self.source_observation(e.get("source_id"),e["source_url"])
+        for s in e.get("additional_sources",[]):
+            s["source_observation"]=self.source_observation(s["id"],s["source_url"])
+        return e
     def close(self):self.db.close()
     def programs(self):
         return [json.loads(x[0]) for x in self.db.execute("SELECT data FROM program ORDER BY id")]
     def evidence(self,eid):
         r=self.db.execute("SELECT data FROM evidence WHERE id=?",(eid,)).fetchone()
-        return json.loads(r[0]) if r else None
+        return self.project(json.loads(r[0])) if r else None
     def rows(self,pid,kind,cycle=None):
         if cycle is None:
             q,p="SELECT data FROM evidence WHERE program_id=? AND kind=? ORDER BY id",(pid,kind)
         else:
             q,p="SELECT data FROM evidence WHERE program_id=? AND kind=? AND cycle=? AND applicability='direct' ORDER BY id",(pid,kind,cycle)
-        return [json.loads(x[0]) for x in self.db.execute(q,p)]
+        return [self.project(json.loads(x[0])) for x in self.db.execute(q,p)]
     def __enter__(self):return self
     def __exit__(self,*a):self.close()
 if __name__=="__main__":

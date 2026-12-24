@@ -5,6 +5,7 @@ import os
 from functools import lru_cache
 from .agent import basis
 from .catalog import canon
+from .answers import synthesize
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"]="True"
 
 class GuardFailure(Exception):pass
@@ -53,8 +54,15 @@ def guard(answer,cat):
                 reasons.extend([c["title"],c["reason"],c["next_question"] or ""])
         # Scan the agent's own outward wording, not quotes from third-party evidence.
         reasons.extend(answer["warnings"])
+        if answer.get("clarification"):
+            if answer["results"] or answer["evidence"] or answer["answer"]["statements"] or answer["answer"]["summary"]!=answer["clarification"]["message"]:raise GuardFailure("unclear_result")
+        else:
+            reasons.extend(s["text"] for s in answer["answer"]["statements"])
+        for i,e in answer["evidence"].items():
+            if cat.evidence(i)!=e:raise GuardFailure("unverified_evidence")
         scan=sponsor_scanner().scan("\n".join(reasons))
         if not scan.passed:raise GuardFailure("scanner_rejected")
+        if not answer.get("clarification") and answer.get("answer")!=synthesize(answer["results"],answer["evidence"]):raise GuardFailure("unverified_synthesis")
         answer["trace"]["steps"].append({"action":"future_agi_local_guard","outcome":"passed","engine":"agent-learning-kit/regex","exported":False})
         return answer
     except GuardFailure:raise

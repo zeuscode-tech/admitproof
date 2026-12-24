@@ -1,0 +1,86 @@
+{
+  "recorded_at_utc": "2026-12-24T04:15:58.534846+00:00",
+  "request": {
+    "path": "/v1/compare",
+    "method": "POST",
+    "body": {
+      "program_ids": [
+        "nwpu-cst"
+      ],
+      "profile": {
+        "ielts_type": "academic",
+        "ielts_overall": 9,
+        "ielts_components": {
+          "reading": 5.5,
+          "writing": 5.5,
+          "speaking": 5.5,
+          "listening": 5.5
+        }
+      },
+      "cycle": 2027
+    }
+  },
+  "response": {
+    "http": 422,
+    "headers": {
+      "content-length": "310",
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff"
+    },
+    "catalog_version": null,
+    "catalog_sha256": null,
+    "trace_id": null,
+    "trace_tail": [],
+    "ielts_checks": [],
+    "reported_ielts_facet": null,
+    "evidence": {},
+    "error": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "profile"
+        ],
+        "msg": "Value error, IELTS overall does not match the four section bands. Check your score report.",
+        "input": {
+          "ielts_type": "academic",
+          "ielts_overall": 9,
+          "ielts_components": {
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5.5,
+            "listening": 5.5
+          }
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  },
+  "source_snapshot_sha256": {
+    "admitproof_backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "admitproof_backend/agent.py": "e7fdf8c3a490110ef53544c3bf2f8f53ac79ce7c0980551940808cd1e92f72e5",
+    "admitproof_backend/benchmark.py": "7b6d911546a9a286ace34ebdd6a2672c4df3b8d9dffd219195abf353df5837ef",
+    "admitproof_backend/catalog.py": "03dc32ec18060fa82abe0c40ac62d991ea83db527679cdedf4f95e95a6725a96",
+    "admitproof_backend/facets.py": "4be078c4b26f739440581bbe88e6e0c96b451d01c4490152230b60717c12c011",
+    "admitproof_backend/main.py": "2e5cea8628075f07773addd6a102f32cf68e3817fd29b6afd1573951b6f2a773",
+    "admitproof_backend/models.py": "235dcc0277ee5cb2eb83c9ccedbcd0b4eab529ca6f3c00de0c955ea9af2a752d",
+    "admitproof_backend/quality.py": "d48a623dff5601b452369cb1401d76d74e04c3e77896039994c7c08ec5a52075",
+    "admitproof_backend/router.py": "a95a717df0f51b73e8575dc5f34cc0403c77fc08030cc4f0f7a6d7992c9d9174",
+    "admitproof_backend/tracing.py": "8b27130f417a08e13f95d09ab16bd4c86b83ef3e87a7c7b7713bdfb211f25f44",
+    "data/catalog.json": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+    "data/catalog.sqlite3": "d222b016421fed36892ea86bb51fe21138c7807c021bd73498b522e69e25a7d9"
+  },
+  "source_stable_for_request": true,
+  "runtime": {
+    "fastapi": "0.141.1",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "agent-learning-kit": "0.3.8"
+  },
+  "expectation": "reject or unknown; no positive IELTS threshold conclusion with incompatible complete-band aggregate",
+  "network_observed": "no attempted connect/sendto/getaddrinfo"
+}
+

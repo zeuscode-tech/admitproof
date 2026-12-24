@@ -10,6 +10,7 @@ from pathlib import Path
 from .catalog import Catalog,canon
 from .models import Compare
 from .agent import run
+from .version import implementation_sha256
 from .tracing import execute
 from .quality import guard,GuardFailure,sponsor_scanner
 
@@ -137,7 +138,7 @@ def main():
         if cat.meta["catalog_version"]!=gold["catalog_version"]:raise ValueError("Oracle and catalog do not match")
         cases,controls,counts=bench(cat,gold)
         invalid=invalid_input_replay(args.catalog)
-        result={"status":"measured","measured":True,"engine":"Future AGI Agent Learning Kit","provider":"Future AGI","version":version("agent-learning-kit"),"engine_mode":"local; model-free","eval_template":"equals","guard":"RegexScanner + typed source/role validation","evaluated_at_utc":datetime.now(timezone.utc).isoformat(),"catalog_version":cat.meta["catalog_version"],"catalog_sha256":cat.meta["sha256"],"oracle_sha256":hashlib.sha256(goldbytes).hexdigest(),"suite":gold["fixture_version"],"fixture_type":"independent synthetic applicant profiles, officially reviewed evidence","passed":sum(c["passed"] for c in cases),"total":len(cases),"cases":cases,"metrics":counts,"negative_controls":controls,"controls_blocked":sum(c["blocked"] for c in controls),"controls_total":len(controls),"independent_invalid_input_controls":invalid,"network_attempts":len(attempted),"runtime_s":round(time.monotonic()-started,3),"llm_calls":0,"remote_exported":False,"limit":"This curated mini-suite measures agreement with these scenarios only; it does not measure live source freshness or a general hallucination rate. No live or simulated GPT comparator."}
+        result={"status":"measured","measured":True,"engine":"Future AGI Agent Learning Kit","provider":"Future AGI","version":version("agent-learning-kit"),"engine_mode":"local; model-free","eval_template":"equals","guard":"RegexScanner + typed source/role validation","evaluated_at_utc":datetime.now(timezone.utc).isoformat(),"catalog_version":cat.meta["catalog_version"],"implementation_sha256":implementation_sha256(),"catalog_sha256":cat.meta["sha256"],"oracle_sha256":hashlib.sha256(goldbytes).hexdigest(),"suite":gold["fixture_version"],"fixture_type":"independent synthetic applicant profiles, officially reviewed evidence","passed":sum(c["passed"] for c in cases),"total":len(cases),"cases":cases,"metrics":counts,"negative_controls":controls,"controls_blocked":sum(c["blocked"] for c in controls),"controls_total":len(controls),"independent_invalid_input_controls":invalid,"network_attempts":len(attempted),"runtime_s":round(time.monotonic()-started,3),"llm_calls":0,"remote_exported":False,"limit":"This curated mini-suite measures agreement with these scenarios only; it does not measure live source freshness or a general hallucination rate. No live or simulated GPT comparator."}
     if attempted:raise RuntimeError("Unexpected network attempt: report not published")
     dest=Path(args.output);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print(f"{result['passed']}/{result['total']} complete scenarios; {counts}; controls {result['controls_blocked']}/{result['controls_total']}; {len(attempted)} network attempts")

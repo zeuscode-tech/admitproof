@@ -1,0 +1,52 @@
+{
+  "source_tree_sha256": "25c69a925f4589420f9f11578bf92a2c35e7747fb741dd969a68e3f6f605f5c4",
+  "source_digest_recipe": "SHA256 UTF-8 concat sorted relative POSIX path, NUL, lowercase content SHA256, newline; excludes node_modules/.next/.git/__pycache__ and .tsbuildinfo",
+  "source_file_sha256": {
+    ".env.example": "feb1a0578f6d0bcefd1f435525c8542028d3779b0946255a8513d915ea5183fe",
+    ".gitignore": "ec11b915ef19a5fb88ed0250d1f4cce5ba8f269e413eea8761cd795f80151424",
+    "README.md": "b51660b442fd97f4d146ccc225eb43a51b44a901031cc5060e543c9fefbdca2c",
+    "app/globals.css": "7ed945392b9f35784f46eb54bf843a9d9a9c67ec3a9312df4a1a38b696d69e0f",
+    "app/layout.tsx": "40af351936d968192d22301f223e54a12e3d24f3bc7c9c13df1d8950a08cff6f",
+    "app/page.tsx": "998e00676cf603b01dc74ffaba9ed81678b154eb437bbd8cde22360d08646a8a",
+    "app/preview/page.tsx": "857b2cb90ff26b06e190c8a1d3a700ae25aacf2ea0ac39df6f26f341f434ee80",
+    "components/icons.tsx": "f6b63a5853ad3b06326fbd692e7efda075fa90acceaf65634f874a266e363281",
+    "components/profile.tsx": "3c90805264cdbc0bc02dada9cb2997ec3a4471e233fef4c414fac24c88dbfbef",
+    "components/proof.tsx": "ad853c5fc451de52006ffee455d1df5457bb9f76d3fdac4030e7714f63cf1e1c",
+    "components/reliability.tsx": "c070ea6a04e00e4c93db1c7483fbfc5dc8a890461323f2cd80f92a11e34c0c8e",
+    "components/workbench.tsx": "fee1d125d3b8f6cd9881959a1e9493a1a8db45c5a7635f9a0ecfc7a55caf2640",
+    "docs/product-qa.md": "098d553983478f35baa24eac8c84f89fffa2fc7a40481c110916bcd028eaf8c2",
+    "lib/domain.mjs": "be183300792324ce7c964503dad1df3c0074e63aee0842f0add3f6c1dac78a51",
+    "lib/preview.ts": "5549142db5090d298d25f578072f33e8f55510bd1ddd5941115a3c9c8f4975a6",
+    "lib/types.ts": "ef389164a1980fc6df1f2104271ce941d31f139f0c2a77fe2ba611d852ae4bd5",
+    "next-env.d.ts": "879741880b6ab48da99dcc06dcc674d381c9826137b0496bf7bb368f302de9fc",
+    "next.config.mjs": "f8a2d81ab071f5fdbd89580c71a615d6fc5e09c8313ae9214a5b70ca9e51232a",
+    "package-lock.json": "996a17265bb9a2783ae0fd6d7636046b79086c110ec85163f2dc968ef2f24bb9",
+    "package.json": "440c73684b1240d2f353bf125bb5048f66b6e377316616688f06a85f26b978e0",
+    "tests/browser_smoke.py": "e0329a711460156967b9d04bd37c6b425ee6d065933067bec36eaedf490f292c",
+    "tests/domain.test.mjs": "8efd1862250e9c35917e4346d8e7dde4f064c92069d03bf85198ee964727332c",
+    "tsconfig.json": "6bf102b8ecab1f3d366d415e0ea89bb95b2f90036570e40703a2175cd62f10b7"
+  },
+  "node": "24.24.0",
+  "framework": "Next.js 16.5.3 (webpack)",
+  "browser": {
+    "checks": 20,
+    "preview_checks": 13,
+    "injected_outage_checks": 1,
+    "live_integration_checks": 6,
+    "screenshots": 14,
+    "preview_screenshots": 7,
+    "live_and_evaluation_screenshots": 7,
+    "run_manifest": "manifest.json"
+  },
+  "fixture_mode_distinguished": true,
+  "frontend_unit": {
+    "passed": 43,
+    "total": 43,
+    "skipped": 0
+  },
+  "tsc_noemit": "passed",
+  "next_build": "passed",
+  "backend_catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "backend_evaluation_artifact_sha256": "d9b0f14bcbc722e30b34bd35c7069e2b2ff961525236ccb0233d55952327c537",
+  "limits": "Local demo, not deployed; screenshots use a synthetic applicant. Not a personal admissions recommendation. Chromium only, not a full accessibility audit. No live source refresh, LLM call, third-party account traffic, or contest submission occurred in these checks."
+}
