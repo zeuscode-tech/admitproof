@@ -2,6 +2,7 @@
 """Independent acceptance assertions for the manually reviewed contextual program seeds.
 Does not verify fresh official web content or promote the partial programs.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -38,7 +39,22 @@ for u in seed["universities"]:
             assert item["excerpt"].strip() and item["locator"].strip() and item["fact"].strip()
             assert item["claim_type"] in {"language","tuition","application_fee","proof_of_funds","scholarship","deadline","documents","education","entrance","living_costs","program"}
             record_count+=1
-assert len(seen_unis)==3 and len(ids)==8 and len(source_urls)==13 and record_count==33
+assert len(seen_unis)==3 and len(ids)==8 and len(source_urls)==13 and record_count==40
+# Pin all 33 accepted v3 claims, source dates and their order (hence citation IDs).
+# Only the seven explicitly dated v3.1 additions may be removed to get the original bytes.
+prior=json.loads(json.dumps(seed))
+new_count=0
+for u in prior["universities"]:
+    for src in u["sources"]:
+        additions=[e for e in src["evidence"] if e.get("review_process")=="official_course_page_extract"]
+        if additions:
+            assert src["program_id"].startswith("oxford-") and src["intake"]=="2027-autumn"
+            assert all(e["checked_at"]=="2026-12-25T05:40:43Z" and e["claim_type"]=="documents" for e in additions)
+            new_count+=len(additions)
+            assert src["evidence"][-len(additions):]==additions
+            del src["evidence"][-len(additions):]
+assert new_count==7
+assert hashlib.sha256((json.dumps(prior,ensure_ascii=False,indent=2)+"\n").encode()).hexdigest()=="147c56059640f6c59b2c4814200c7704e04e748f2c51a2818084e3ede1b22ffa"
 assert levels=={"bachelor","master","phd"}
 assert disciplines=={"computer_science","engineering","natural_sciences","social_sciences","arts_humanities"}
 assert any(s.get("issue",{}).get("type")=="source_conflict" and s["program_id"]=="mit-eecs-phd" and s["intake"] is None

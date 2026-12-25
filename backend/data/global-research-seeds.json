@@ -203,6 +203,22 @@
               "excerpt": "Most scholarships",
               "locator": "Funding and costs — scholarships",
               "fact": "If applied by the January deadline and offered a place, applicant is considered for Oxford scholarships. Some need separate applications. No award or amount is assured."
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "CV/résumé",
+              "locator": "Completing your application / CV/résumé",
+              "fact": "Upload a separate CV for this course. One or two pages is typical, not a mandatory page limit.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract"
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "1,000",
+              "locator": "Completing your application / Statement of purpose",
+              "fact": "Submit an English statement of purpose of no more than 1,000 words.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract"
             }
           ],
           "program_id": "oxford-msc-advanced-cs",
@@ -248,6 +264,24 @@
               "excerpt": "IELTS Academic",
               "locator": "Entry requirements — English table",
               "fact": "Higher standard IELTS Academic 7.5 overall, 7.0 minimum each component. Waivers can apply."
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "CV/résumé",
+              "locator": "Completing your application / Instructions for completing the application form",
+              "fact": "Enter CV details on the application form; do not upload a separate CV. Oxford removes separate CV files for this course.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract",
+              "planning_kind": "planning_task"
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "4,000",
+              "locator": "Completing your application / Written work",
+              "fact": "Submit two single-author economics essays in English, 2,000–4,000 words each, excluding bibliographies and brief footnotes. Use different works if submitting extracts. New essays are possible if the latest qualification required none.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract",
+              "planning_kind": "document"
             }
           ]
         },
@@ -279,6 +313,33 @@
               "excerpt": "IELTS Academic",
               "locator": "Entry requirements — English table",
               "fact": "Higher level IELTS Academic 7.5 overall, 7.0 per component; waivers may apply."
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "should not upload",
+              "locator": "Completing your application / Instructions for completing the application form",
+              "fact": "Enter CV details on the application form; do not upload a separate CV. Oxford removes separate CV files for this course.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract",
+              "planning_kind": "planning_task"
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "maximum of 700 words",
+              "locator": "Completing your application / Statement of purpose",
+              "fact": "Submit an English statement of purpose of no more than 700 words.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract",
+              "planning_kind": "document"
+            },
+            {
+              "claim_type": "documents",
+              "excerpt": "2,000 words each",
+              "locator": "Completing your application / Written work",
+              "fact": "Submit two academic writing samples from the latest qualification, up to 2,000 words per sample. Normally submit them in English; consult the Director of Graduate Studies before using another language. At least one must be written or translated into English by the applicant.",
+              "checked_at": "2026-12-25T05:40:43Z",
+              "review_process": "official_course_page_extract",
+              "planning_kind": "document"
             }
           ]
         }

@@ -38,7 +38,7 @@ def checklist_and_dates(program, profile):
     if pid in context.IDS:
         docs, dates, unresolved = context.planning_evidence(pid,profile)
         for label,c in docs:
-            add(c["evidence_id"],label,c,optional_scope="Contextual checklist from published guidance; additional materials may apply.")
+            add(c["evidence_id"],label,c,category=c.get("planning_kind","document"),optional_scope="Contextual checklist from published guidance; additional materials may apply.")
         if not docs:
             for key, title in PLAN_TASKS[1:]:
                 add(key,title,None,"planning_task")

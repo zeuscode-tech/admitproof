@@ -72,6 +72,7 @@ See frontend README for browser script. Use a working Chromium executable, e.g. 
 - `THIRD_PARTY_NOTICES.md` — upstream software and university content attribution; original-code MIT license and third-party exclusions.
 
 ## Global v3 documentation
+- [v3.1 reliability and judge verification](docs/V3.1-RELIABILITY.md): explicit source-check diagnostics, evidence boundaries and hosted-check preparation.
 - [Product decisions and limitations](docs/V3-PRODUCT-DECISIONS.md), [acceptance boundaries](docs/V3-ACCEPTANCE.md) and [global API contract](backend/GLOBAL-CONTRACT.md).
 - [Ranking data provenance](docs/data-provenance.md), [reviewed programme contexts](docs/V3-REVIEWED-SOURCES.md), [research agent operations](docs/V3-RESEARCH.md) and [workspace/finance contract](docs/V3-WORKSPACE-AND-FINANCE.md).
 - [Pitch and real demonstration plan](docs/V3-PITCH.md).

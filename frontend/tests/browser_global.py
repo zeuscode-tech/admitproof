@@ -106,6 +106,13 @@ with sync_playwright() as pw:
     assert response.value.status==202
     expect(page.locator('.g-advisor-result .g-result-head')).to_contain_text(re.compile('completed|partial|failed'),timeout=T_JOB);expect(page.locator('.g-research-steps')).to_be_visible(timeout=T);expect(page.get_by_role('heading',name='Actual trace & verification')).to_be_visible(timeout=T)
     expect(page.get_by_text(re.compile('conflict',re.I)).first).to_be_visible(timeout=T_LOAD)
+    if not network_on:
+        source_cards=page.locator('.g-source-checks article')
+        expect(source_cards.first).to_be_visible(timeout=T)
+        expect(source_cards.first).to_contain_text('Live checks disabled')
+        expect(source_cards.first).to_contain_text('No current page snapshot')
+        expect(source_cards.first.get_by_role('button',name='Save source snapshot')).to_have_count(0)
+        hit('v3.1 actual source check shows disabled mode and no fabricated snapshot')
     shot(page,'actual-local-ace-research');hit('real research job, known source conflict, local trace and verification',official_source_network_enabled=network_on)
     # Browser-only injected research transport failure; restore actual local/public endpoint and retry.
     jobs_fault=re.compile(r'.*/v3/research/jobs$')
@@ -127,6 +134,32 @@ with sync_playwright() as pw:
     goto(page,'/global/directory','University directory');expect(page.get_by_role('button',name='Retry').first).to_be_visible(timeout=T);expect(page.locator('.g-university-row')).to_have_count(0);shot(page,'injected-directory-outage','synthetic-ui-outage')
     page.unroute(fault);page.get_by_role('button',name='Retry').first.click();expect(page.locator('.g-university-row').first).to_be_visible(timeout=T)
     empty=search(page,'zzzz-no-synthetic-university-00000');assert empty['total']==0;expect(page.locator('.g-university-row')).to_have_count(0);hit('explicit synthetic 503 with no fake results, real retry, honest empty search')
+    if not A.public:
+        # Fresh no-profile context: compare exact Oxford programme document requirements,
+        # never blend advice from different Oxford graduate routes.
+        docctx=browser.new_context(viewport={'width':390,'height':844})
+        docpage=docctx.new_page()
+        oxford='/global/advisor?university='+quote('ror:052gg0110',safe='')
+        goto(docpage,oxford,'Research advisor')
+        prog=docpage.get_by_label('Programme (when known)')
+        expect(prog.locator('option[value="oxford-msc-advanced-cs"]')).to_have_count(1,timeout=T_LOAD)
+        prog.select_option('oxford-msc-advanced-cs')
+        docpage.get_by_label('Your research question').fill('Should I upload my CV?')
+        docpage.get_by_role('button',name='Run research').click()
+        expect(docpage.locator('.g-advisor-result .g-result-head')).to_contain_text(re.compile('completed|partial|failed'),timeout=T_JOB)
+        expect(docpage.get_by_text(re.compile('Upload a separate CV for this course',re.I)).first).to_be_visible(timeout=T)
+        expect(docpage.get_by_text(re.compile('do not upload a separate CV',re.I))).to_have_count(0)
+        overflow(docpage,390,oxford);shot(docpage,'v31-oxford-computer-science-documents')
+        prog.select_option('oxford-msc-economics-development')
+        docpage.get_by_label('Your research question').fill('Should I upload my CV? Do I need essays?')
+        docpage.get_by_role('button',name='Run research').click()
+        expect(docpage.locator('.g-advisor-result .g-result-head')).to_contain_text(re.compile('completed|partial|failed'),timeout=T_JOB)
+        expect(docpage.get_by_text(re.compile('do not upload a separate CV',re.I)).first).to_be_visible(timeout=T)
+        expect(docpage.get_by_text(re.compile('2,000–4,000 words each',re.I)).first).to_be_visible(timeout=T)
+        expect(docpage.get_by_text(re.compile('Upload a separate CV for this course',re.I))).to_have_count(0)
+        overflow(docpage,390,oxford);shot(docpage,'v31-oxford-economics-documents')
+        docctx.close()
+        hit('v3.1 actual Oxford CV and essay advice differs by selected programme; no cross-programme inheritance')
     # Every required screen, four widths. One page load per route; resize means real responsive DOM.
     routes=[('landing','/global',re.compile('Discover your\\s+next chapter',re.I)),('onboarding','/global/onboarding','Build your applicant profile'),('dashboard','/global/dashboard','Your admissions dashboard'),('explorer','/global/explore','Explore the world'),('directory','/global/directory','University directory'),('detail','/global/university/'+quote(UJS,safe=''),'Jiangsu University'),('compare','/global/compare?ids='+quote(UJS+','+NWPU,safe=''),'Compare universities'),('scholarships','/global/scholarships','Scholarships & funding'),('advisor','/global/advisor','Research advisor'),('shortlist','/global/shortlist','Your shortlist'),('applications','/global/applications','Application workspace'),('calendar','/global/calendar','Deadline calendar'),('settings','/global/settings','Settings & profile'),('reliability','/global/reliability','Evidence & reliability')]
     for name,path,title in routes:
