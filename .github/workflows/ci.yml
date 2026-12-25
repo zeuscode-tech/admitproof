@@ -62,6 +62,8 @@ jobs:
           python -m pip install playwright==1.62.0
           python -m pip check
           python -m playwright install --with-deps chromium
+      - name: Fixed synthetic Future AGI operator rehearsal (offline only)
+        run: python -B -m unittest discover -s tools/futureagi-smoke -p 'test_*.py' -v
       - name: Seed approved local catalogue and run tests
         working-directory: backend
         run: |

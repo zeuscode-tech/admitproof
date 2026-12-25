@@ -17,7 +17,7 @@ TOPICS={
  'proof_of_funds':r'proof of funds|bank statement|financial evidence|guarantor|bank balance|выписк|наличие средств',
  'scholarship':r'scholarship|bursar|financial aid|fellowship|stipend|грант|стипенди',
  'deadline':r'deadline|closing date|when.*apply|apply by|дедлайн|срок подачи',
- 'documents':r'document|transcript|recommendation|references|checklist|документ',
+ 'documents':r'document|transcript|recommendation|references|checklist|\bcv\b|résumé|\b(?:my|a|the) resume\b|\bessays?\b|written work|writing samples?|personal statement|statement of purpose|документ|резюме|эссе',
  'education':r'previous education|undergraduate degree|bachelor.s degree|credentials?|diploma|qualification|диплом|аттестат',
  'entrance':r'\b(?:sat|csca|gre|gmat|act)\b|entrance|вступительн',
  'program':r'program|course|admission|eligib|entry requirement|master.s|doctor|phd|apply|profile|требован|поступ|бакалавр|магистр',

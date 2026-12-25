@@ -83,9 +83,12 @@ def _historical(rows,topics,profile):
             topic=e['claim_type']
             if topic not in topics:continue
             wrong_intake=bool(profile.intake and s.get('intake') and s['intake']!=profile.intake)
-            eid='h_'+digest(seed_pid(s)+'\0'+s['url']+'\0'+s['checked_at']+'\0'+str(n)+'\0'+e['excerpt'])[:24]
-            kind='different_intake_context' if wrong_intake else 'human_reviewed_context'
-            entry=dict(e,id=eid,source_url=s['url'],checked_at=s['checked_at'],excerpt_sha256=digest(e['excerpt']),content_sha256=None,status=kind,degree=s['degree'],program_name=s['program_name'],intake=s.get('intake'),method=s['method'],snapshot_id=None)
+            # A later review can cover one additional claim, not every claim on the same page.
+            checked_at=e.get('checked_at',s['checked_at'])
+            eid='h_'+digest(seed_pid(s)+'\0'+s['url']+'\0'+checked_at+'\0'+str(n)+'\0'+e['excerpt'])[:24]
+            review_kind='official_extract_context' if e.get('review_process')=='official_course_page_extract' else 'human_reviewed_context'
+            kind='different_intake_context' if wrong_intake else review_kind
+            entry=dict(e,id=eid,source_url=s['url'],checked_at=checked_at,excerpt_sha256=digest(e['excerpt']),content_sha256=None,status=kind,degree=s['degree'],program_name=s['program_name'],intake=s.get('intake'),method=s['method'],snapshot_id=None)
             evidence.append(entry);bytopic[topic].append(entry)
             issue=e.get('issue') or (s.get('issue') if topic=='deadline' else None)
             if issue and issue.get('type')=='source_conflict':conflicts[topic]=issue['note']

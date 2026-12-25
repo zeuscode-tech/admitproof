@@ -10,7 +10,7 @@ from .transport import origin,Refused
 
 SEED=Path(__file__).resolve().parents[2]/'data'/'global-research-seeds.json'
 LEGACY=Path(__file__).resolve().parents[2]/'data'/'catalog.json'
-SEED_SHA='147c56059640f6c59b2c4814200c7704e04e748f2c51a2818084e3ede1b22ffa'
+SEED_SHA='48db4fc9850a44bdb3d8bec788f4ce0a2f7c85fd64e3340af5847012b5d28ce3'
 LEGACY_SHA='99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38'
 LEGACY_PIDS={'ror:03jc41j30':'ujs-cst','ror:01y0j0j86':'nwpu-cst','ror:02xe5ns62':'jnu-cst','ror:00wk2mp56':'buaa-cst','ror:0220qvk04':'sjtu-gc-cst'}
 

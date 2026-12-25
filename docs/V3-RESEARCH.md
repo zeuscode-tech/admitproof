@@ -3,7 +3,7 @@
 The Research Advisor compares **published criteria**, not admission probabilities. It supports two different kinds of work:
 
 - **Discovery:** choose an indexed institution and a topic. With source checks enabled, the agent reads a curated official page or the institution's ROR-registered website, follows at most one hop to relevant same-origin pages, and quotes short requirement fragments. A new observation is **not** a verified program.
-- **Reviewed comparison:** the original five programs use the unchanged v2 deterministic engine. Eight additional program contexts at ETH Zürich, Oxford and MIT have 33 previously reviewed entries across 13 official-page references, covering bachelor, master and doctoral study. These newer entries provide useful context, **not** an automatic eligibility verdict. Scope is selected by exact program, degree, discipline and intake; different programs at the same university are not blended.
+- **Reviewed comparison:** the original five programs use the unchanged v2 deterministic engine. Eight additional program contexts at ETH Zürich, Oxford and MIT have 40 reviewed contextual entries (33 preserved plus seven new) across 13 official-page references, covering bachelor, master and doctoral study. These newer entries provide useful context, **not** an automatic eligibility verdict. Scope is selected by exact program, degree, discipline and intake; different programs at the same university are not blended.
 
 ### What a user can check
 
@@ -58,3 +58,31 @@ The first two commands need **no external source or hosted workspace**. The last
 [Loopback HTTP evidence](../qa/research-v3/loopback-http.json) records the six synthetic journeys through the actual combined ASGI server: an official contradiction; partial reviewed context; an unreviewed indexed university; profile clarification; university-selection clarification; and a v2 program threshold. This is local evidence, not a hosted/public deployment test.
 
 [MIT source-register probe](../qa/research-v3/mit-eecs-official-origin.json) and [Harvard ranked-catalog probe](../qa/research-v3/harvard-indexed-official-origin.json) record actual direct-origin attempts. DNS was unavailable in the producing environment. The first preserved the documented conflict and the second returned unknown. Neither is evidence of a live successful crawl. The controlled HTML, robots and transient-response fixtures in the automated suites test positive retrieval, snapshots, parser behavior, partial/failed states and retry/cache semantics without misrepresenting a fixture as a live university response.
+
+### Source-check diagnostics (v3.1)
+
+Each `source_checks[]` record has an additive `diagnostic` object. A **page HTTP status**
+is still reported only in the top-level `http_status`; `attempts` counts page GETs
+dispatched to the transport, not robots requests, cache hits, or local refusals.
+
+- `phase`: `source_policy`, `robots`, `page`, `extraction`, or `shared_wait`.
+- `reason`: a bounded outcome code. `job_deadline` means the current job's time ran out,
+  either before dispatch or after it had to shorten a GET. `request_timeout` means a GET
+  consumed its full four-second wall allowance. Neither proves the university site is down.
+  `shared_wait_deadline` means another job owns the check and this caller ran out of time
+  waiting. No extra origin request is made by a timed-out waiter.
+- `http_status` in this object is for **that phase**. For example, a robots 403 or 429
+  has a diagnostic HTTP status but no page response, no page GET and no current snapshot.
+- `elapsed_ms` is the time to produce that check on the server; a page cache hit retains
+  the original duration, time and attempts, not a fictitious new GET. For a robots
+  failure reused across different URLs, `robots_cache_hit: true` and `robots_checked_at`
+  identify the origin-level cached decision. It does not extend the origin failure's TTL.
+
+Jobs no longer cache their own depleted time budgets or quota refusals as site failures.
+A new job can make a real check within the same 4s-per-GET / 18s-per-job / 120-GET-per-hour
+limits. Full-budget failed GETs keep their backoff. Prior observed excerpts on a failure
+are labeled historical; changes create a new unreviewed observation, never rewrite
+approved facts. For the offline reproduction (including POST → poll with real local
+Future AGI checks), run `python -m pytest -q backend/tests/test_v31_source_budgets.py`
+with the environment variables above. The transport responses in that suite are
+synthetic, not measurements of live university reachability.

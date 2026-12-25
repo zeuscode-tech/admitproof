@@ -46,12 +46,18 @@ def program_for(uid, pid):
         for i, e in enumerate(item["evidence"], 1):
             evidence.append({"id": f"v3.{pid}.s{n}.e{i}", "source_id": sid, "source_url": item["url"],
                              "program_id": pid, "locator": e["locator"], "excerpt": e["excerpt"],
-                             "fact": e["fact"], "kind": e["claim_type"], "checked_at": item["checked_at"],
+                             "fact": e["fact"], "kind": e["claim_type"], "checked_at": e.get("checked_at", item["checked_at"]),
                              "scope_note": e.get("scope_note") or item["program_name"], "status": "contextual"})
     docrows, daterows, _ = planning_evidence(pid, _Scope())
     docs = []
+    known_ids = {e["id"] for e in evidence}
     for label, c in docrows:
+        # An instruction not to upload a file is never a required document.
+        if c.get("planning_kind") == "planning_task":
+            continue
         docs.append({"value": label, "evidence_ids": [c["evidence_id"]], "source_url": c["url"]})
+        if c["evidence_id"] in known_ids:
+            continue  # structured rule above is already this checklist item's citation
         evidence.append({"id": c["evidence_id"], "source_id": c["source_id"], "source_url": c["url"],
                          "program_id": pid, "locator": c["locator"], "excerpt": label, "kind": "document_required",
                          "checked_at": c["checked_at"], "scope_note": "Selected public application materials; not a complete checklist.",
@@ -82,13 +88,15 @@ def ref(pid, key, url_part, locator=None, evidence_type=None, index=0):
     s = _official(pid, url_part)
     n = reviewed()[IDS[pid]]["sources"].index(s) + 1
     eid = "v3." + pid + "." + key
+    checked_at = s["checked_at"]
     if locator is None:
         e = [e for e in s["evidence"] if e["claim_type"] == evidence_type][index]
         i = s["evidence"].index(e) + 1
         eid = f"v3.{pid}.s{n}.e{i}"
         locator = e["locator"]
+        checked_at = e.get("checked_at", checked_at)
     return {"evidence_id": eid, "source_id": f"v3.{pid}.source{n}", "url": s["url"], "locator": locator,
-            "checked_at": s["checked_at"], "title": s["title"], "scope": s["program_name"],
+            "checked_at": checked_at, "title": s["title"], "scope": s["program_name"],
             "verification": "reviewed_snapshot_not_live"}
 
 
@@ -151,6 +159,18 @@ def planning_evidence(pid, profile):
                       "scope_note": "Course deadline, not a universally applicable funding deadline.",
                       "source": ref(pid, "deadline", slug, evidence_type="deadline")})
     elif pid in ("oxford-msc-economics-development","oxford-mst-ancient-history"):
+        # The planner and advisor use the same program-scoped document facts.
+        # This branch adds no checklist rows to the original CS or China routes.
+        course = _official(pid, "ox.ac.uk/admissions/graduate/courses/")
+        if getattr(profile, "intake", None) in (None, course["intake"]):
+            for ix, item in enumerate(e for e in course["evidence"] if e["claim_type"] == "documents"):
+                if item.get("planning_kind") not in ("document", "planning_task"):
+                    continue
+                cite = ref(pid, "", course["url"], evidence_type="documents", index=ix)
+                cite["planning_kind"] = item["planning_kind"]
+                rows.append((item["fact"], cite))
+        else:
+            questions.append("These document instructions apply to 2027–28 entry, not the intake in your profile.")
         econ = pid.endswith("development")
         due = "2027-01-26" if econ else "2027-01-05"
         slug = "msc-economics-development" if econ else "mst-ancient-history"

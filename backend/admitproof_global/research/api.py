@@ -83,6 +83,30 @@ def opened_catalog():
     finally:
         if hasattr(cat,'close'):cat.close()
 
+# A registry acronym can also be ordinary English or a currency. Never use the
+# lower-cased word "must" (Macau) or the price "30,000 EUR" (Rotterdam) to
+# override the explicitly selected university. Long names and ordinary aliases
+# remain case-insensitive, including the curated MIT / ETH / SJTU abbreviations.
+_WORDLIKE_ALIASES = frozenset("bit cup gut hit just kit mums must put sum sums tub units wit".split())
+_CURRENCY_ALIASES = frozenset(("eur", "rub"))
+
+def _unambiguous_alias(query, name, uppercase):
+    if name in _CURRENCY_ALIASES:
+        # ISO codes may be uppercase even when they are not institution names.
+        # Require a school-specific cue. A numeric currency prefix does not qualify.
+        pattern = (r"(?i:\b(?:at|attend(?:ing)?|apply(?:ing)? to|admission to)\s+)" +
+                   name.upper() + r"\b(?!\s*[0-9])|\b" + name.upper() +
+                   r"(?i:(?:['’]s)?\s+(?:university|campus|admissions|degree programmes?)\b)")
+        return bool(re.search(pattern, query))
+    if name in _WORDLIKE_ALIASES:
+        if name.upper() not in uppercase:
+            return False
+        if name == "must":
+            # An emphatic modal or all-caps question is not a university mention.
+            return bool(re.search(r"(?i:\b(?:at|attend(?:ing)?|apply(?:ing)? to|does|about|versus)\s+)MUST\b|"
+                                  r"\bMUST(?i:(?:['’]s)?\s+(?:university|campus|admissions|tuition|programmes?)\b)", query))
+    return True
+
 # Build the public entity-name lookup once, not one database query per university on every request.
 _NAMES=();_CAT_KEY=None;_NAME_LOCK=threading.Lock()
 def named_mismatch(cat,selected,question):
@@ -100,9 +124,9 @@ def named_mismatch(cat,selected,question):
                     if isinstance(name,str) and (len(norm(name))>=7 or re.fullmatch('[A-Z]{3,5}',name)):names.append((norm(name),ident))
                 names.extend((norm(alias),ident) for alias in known.get(ident,[]))
             _NAMES=tuple(sorted(set(names),key=lambda x:(-len(x[0]),x[0],x[1])));_CAT_KEY=key
-    q=' '+norm(question)+' ';found=set()
+    q=' '+norm(question)+' ';found=set();uppercase=set(re.findall(r'\b[A-Z]{3,5}\b',question))
     for name,ident in _NAMES:
-        if ' '+name+' ' in q:
+        if ' '+name+' ' in q and _unambiguous_alias(question,name,uppercase):
             found.add(ident);q=q.replace(' '+name+' ',' ')
     return bool(found-{selected})
 
