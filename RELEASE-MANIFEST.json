@@ -508,8 +508,8 @@
     },
     {
       "path": "frontend/components/global/advisor.tsx",
-      "bytes": 11762,
-      "sha256": "7a7930ca0fb3428c81ef57f59d69f44d2b851a958242b216709003f6b8904129"
+      "bytes": 12130,
+      "sha256": "80523ed4401ba78006fa69616f96ee6132ccb3331fa42417de80b3e7a16397c5"
     },
     {
       "path": "frontend/components/global/core.ts",
@@ -623,8 +623,8 @@
     },
     {
       "path": "frontend/tests/browser_global.py",
-      "bytes": 22109,
-      "sha256": "42b2add899a82ef62b082e385257ee745fb59e084e725a7a7d32226c9cfade20"
+      "bytes": 22670,
+      "sha256": "848ccf243d6431e8a7eddddc532ad637a2ab5e570299485cb240b480d8aeb187"
     },
     {
       "path": "frontend/tests/browser_smoke.py",
