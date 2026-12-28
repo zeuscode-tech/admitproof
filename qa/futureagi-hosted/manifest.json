@@ -1,0 +1,20 @@
+{
+  "case_id": "V2-13",
+  "case_report_sha256": "c9fb9349eb0783ae7698936e0d5841f8948aae3147c37c8626eb4021d267476c",
+  "git_sha": "28fd1e5027ef5fbf914b1976cf72cebbf067afa8",
+  "hosted_eval": "not_run",
+  "hosted_ingest": "not_attempted",
+  "hosted_readback": "not_verified",
+  "mode": "synthetic_local_rehearsal",
+  "network_attempts": 0,
+  "recorded_at_utc": "2026-12-28T05:46:26.276645+00:00",
+  "result": "pass",
+  "schema": 1,
+  "transfer_packet": {
+    "bytes": 1132,
+    "file": "one-trace.pb",
+    "sha256": "eab525a7c51c3a31429d641b60425af3eeb88c9a7c030207e8d96acdcf1387da",
+    "spans": 1,
+    "state": "prepared_not_sent"
+  }
+}

@@ -28,8 +28,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10275,
-      "sha256": "b884636e9a81bb388030d231f4586d26dee10f37d534b782a95e784cb5aa6cda"
+      "bytes": 10584,
+      "sha256": "d18ad8786a27ed0bb7b79281627353d8ddefa37291d4b0332a2dc4eec4337d73"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -388,8 +388,8 @@
     },
     {
       "path": "docs/CONTEST.md",
-      "bytes": 1634,
-      "sha256": "c73526f43b964e7d34579b6e333cdacd3f5e3576d130d1a9ea51993057a326e2"
+      "bytes": 1777,
+      "sha256": "3b66a74cf17ab5613907f7fe8d0727cb57d1c5b74efa5f646b10cbde07f05916"
     },
     {
       "path": "docs/DEMO-RECORDING.md",
@@ -418,8 +418,8 @@
     },
     {
       "path": "docs/V3-PITCH.md",
-      "bytes": 6704,
-      "sha256": "90b60686c55294df16d3c5b7a59da7dcf5a709d465bb6c47fae1bc6c71e41090"
+      "bytes": 6959,
+      "sha256": "410587e6cb14a87b0782d521c0f9d1e17b8a3d2b2cd6b75cdffeef949e424ddd"
     },
     {
       "path": "docs/V3-PRODUCT-DECISIONS.md",
@@ -443,8 +443,8 @@
     },
     {
       "path": "docs/V3.1-RELIABILITY.md",
-      "bytes": 3632,
-      "sha256": "5e09748c971b5333c93c9e5c9c7ac4186b708022e268c065dbbfb3bc5d661d60"
+      "bytes": 3765,
+      "sha256": "6055e127db8fcfbdc94863fd741485a88e792567d1997b56f856e9d2dd310e74"
     },
     {
       "path": "docs/data-provenance.md",
@@ -1192,6 +1192,26 @@
       "sha256": "d7ade17b0a254821a83e5eafc6c1944c20f66d39a7210a246d4f9ab10e3dbbbd"
     },
     {
+      "path": "qa/futureagi-hosted/README.md",
+      "bytes": 3493,
+      "sha256": "152c927c50808cd2628bc99c522727ed2b186a7e58c2b9e4fcc5fe32e44cc9b7"
+    },
+    {
+      "path": "qa/futureagi-hosted/hosted-readback.json",
+      "bytes": 1531,
+      "sha256": "953c0840c00300d3ff4bc0265ff1f646ee86c0a4b789a59023118aaf981c7932"
+    },
+    {
+      "path": "qa/futureagi-hosted/local-case.json",
+      "bytes": 1847,
+      "sha256": "c9fb9349eb0783ae7698936e0d5841f8948aae3147c37c8626eb4021d267476c"
+    },
+    {
+      "path": "qa/futureagi-hosted/manifest.json",
+      "bytes": 637,
+      "sha256": "b289278a0bc8b5a19f926005ea3a36a1b8ad2f9d8f7f8340afd826cdc2552c1f"
+    },
+    {
       "path": "qa/independent-api-final.json",
       "bytes": 6613,
       "sha256": "ebfa673e809b2d8b4438d121637f80e920e3c90f81011d8da51c40054b25ac8d"
@@ -1423,8 +1443,8 @@
     },
     {
       "path": "tools/futureagi-smoke/README.md",
-      "bytes": 6935,
-      "sha256": "99526ed614a4c03d23fadbd0d92baa1466d007e6a1738aeb58c267bdd4b4c70b"
+      "bytes": 7139,
+      "sha256": "1a4d79fbb4c9a45bf5b054baf8e90abeda4ce7da2282750ebaad0afe17998fd8"
     },
     {
       "path": "tools/futureagi-smoke/rehearse.py",
@@ -1437,9 +1457,19 @@
       "sha256": "c1bd6b05e33a7fbce92b44532b3efa74203a8e1c598bf490dd676df207dcf4ea"
     },
     {
+      "path": "tools/futureagi-smoke/test_hosted_export.py",
+      "bytes": 3872,
+      "sha256": "d6c151133bd597d7b37e382370dc8e7239c2c3a9dabc589fb41847d389a3a143"
+    },
+    {
       "path": "tools/futureagi-smoke/test_smoke.py",
       "bytes": 8420,
       "sha256": "a0e278924a8d1a4c6acbe33582a25bda9fb8266bb44c457bbd63f7f1abb48781"
+    },
+    {
+      "path": "tools/futureagi-smoke/verify_hosted_export.py",
+      "bytes": 5474,
+      "sha256": "2c6caf66c04576e06e84c369e5c47c55afee253e070018d3f5e49987f10247db"
     },
     {
       "path": "tools/global-catalogue/capture.js",

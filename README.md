@@ -49,7 +49,7 @@ Visit http://127.0.0.1:3000/global to explore the global platform. The anonymous
 ## What is real?
 - 5 reviewed programmes, 10 official URLs, 113 scoped evidence entries in a versioned JSON catalogue compiled into read-only SQLite.
 - A local ML intent classifier drives bounded research steps, source retrieval, typed checks and conflict/unknown handling. This is not a live LLM. The system compares selected verified rules, not all eligibility criteria.
-- Actual Future AGI Agent Learning Kit 0.3.8 local `equals` eval, RegexScanner guard, and FITracer/OpenTelemetry in-memory traces. No hosted Observe/Protect cloud claim, paid calls or external export. Hosted workspace access is pending.
+- Actual Future AGI Agent Learning Kit 0.3.8 local `equals` eval, RegexScanner guard, and FITracer/OpenTelemetry in-memory traces. A one-case, isolated synthetic [Future AGI Cloud Observe readback](qa/futureagi-hosted/README.md) was verified on 28 December (1 span / 24 events / $0 reported trace cost). Hosted eval and Protect were not run; the public demo does not export traffic.
 - An optional, operator-only source-observation CLI in `tools/source-observation` is restricted to exact registered sources, does not update facts, and has 22 offline tests. Its initial three-probe sample and later real ten-source transport attempt could not resolve DNS in this environment; no HTTP response, source outage or factual freshness is claimed. Source-observation status is read-only and separate from admitted facts.
 
 ## Original v2 verification (frozen historical results)
@@ -57,7 +57,7 @@ Visit http://127.0.0.1:3000/global to explore the global platform. The anonymous
 - **Expanded frozen independent Future AGI local evaluation:** actual historical software baseline 22/48 cases, 438/525 evaluator assertions; final local guarded candidate 48/48 cases, 525/525 assertions, including 212/212 typed fields and 96/96 references. The same unchanged 48-case oracle and approved catalogue were used in both. See [reproduction and exact source hashes](qa/eval-v2/README.md), [baseline](qa/eval-v2/baseline-report.json), [candidate](qa/eval-v2/candidate-report.json). Six separate supplementary local checks passed, including raw trace count consistency, source-state/fixture labels and privacy; 1,642 raw FI span events verified. No host calls, LLM calls, or network attempts in expanded evaluation.
 - Frontend: **59/59** unit tests (43 preserved), TypeScript and production build. [Final mobile CI repair](qa/mobile-ci-fix/README.md): 23 legacy (including 3 new fallback-font regressions), 14 expanded real local, and 1 explicitly synthetic observation behavioural record; 31 generated PNG hashes verified, four current mobile diagnostic images retained. Actual widths 1440/1280/768/390/320 plus controlled 280/300/320 font-width diagnostics (33 combinations). The earlier [v2 evidence](qa/frontend-v2/README.md) and historical `qa/browser-agent/` and `qa/root-browser/` remain prior evidence, not current or independent unique screenshot counts.
 - Source observation: 22/22 offline tests. A separately recorded real 10-source attempt had zero HTTP responses because local DNS could not resolve them. This does not assert a university outage or factual freshness; the app shows dated reviewed evidence, distinct observation state and human-review requirement. [Actual attempt](qa/eval-v2/actual-source-observations-2026-12-24.json).
-- This is a curated synthetic benchmark against a previous software revision, **not** a general hallucination reduction, an admission outcome prediction, or comparison against GPT. Hosted access is pending. The local release evidence does not assert successful GitHub CI until both workflow jobs pass on the exact final main SHA.
+- This is a curated synthetic benchmark against a previous software revision, **not** a general hallucination reduction, an admission outcome prediction, or comparison against GPT. The independent curated benchmark remains local. The separate one-case hosted Observe proof is documented above. The local release evidence does not assert successful GitHub CI until both workflow jobs pass on the exact final main SHA.
 
 Re-run independent QA from `backend/` after catalogue creation:
 ```bash
@@ -72,7 +72,7 @@ See frontend README for browser script. Use a working Chromium executable, e.g. 
 - `THIRD_PARTY_NOTICES.md` — upstream software and university content attribution; original-code MIT license and third-party exclusions.
 
 ## Global v3 documentation
-- [v3.1 reliability and judge verification](docs/V3.1-RELIABILITY.md): explicit source-check diagnostics, evidence boundaries and hosted-check preparation.
+- [v3.1 reliability and judge verification](docs/V3.1-RELIABILITY.md): explicit source-check diagnostics, evidence boundaries and hosted-check preparation; see the [verified synthetic cloud readback](qa/futureagi-hosted/README.md).
 - [Product decisions and limitations](docs/V3-PRODUCT-DECISIONS.md), [acceptance boundaries](docs/V3-ACCEPTANCE.md) and [global API contract](backend/GLOBAL-CONTRACT.md).
 - [Ranking data provenance](docs/data-provenance.md), [reviewed programme contexts](docs/V3-REVIEWED-SOURCES.md), [research agent operations](docs/V3-RESEARCH.md) and [workspace/finance contract](docs/V3-WORKSPACE-AND-FINANCE.md).
 - [Pitch and real demonstration plan](docs/V3-PITCH.md).

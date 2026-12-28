@@ -6,7 +6,8 @@ Confirmed submission deadline: 7 January 2027 23:59 IST (8 January 00:29 Asia/Bi
 
 - [ ] Public GitHub repository with reproducible README/setup (review source, license and secret scan first).
 - [ ] Project name AdmitProof; problem and audience; actual solution and stack.
-- [x] Actual local Future AGI SDK evaluation/guard/in-memory trace measured; no hosted access claim.
+- [x] Actual local Future AGI SDK evaluation/guard/in-memory trace measured.
+- [x] One isolated synthetic [Cloud Observe readback verified](../qa/futureagi-hosted/README.md); raw export matched exact span and local packet. Hosted eval not run.
 - [x] Local QA preserves actual trace events, frozen same-oracle 22/48 → 48/48 and 438/525 → 525/525 findings, and reproducible before/after defects. Show these in the actual recorded demo.
 - [ ] Real 2–3 minute reviewed demo, accessible link after entrant approval; no mock claims.
 - [ ] Form submitted and status explicitly verified on Spaces; confirm exact revision and link.
