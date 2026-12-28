@@ -1,0 +1,59 @@
+{
+  "case_id": "V2-13",
+  "catalog_sha256": "99b55d9ec44834ef8be3910aa465b11b2e5cecc136578d70ff7230a8cde18c38",
+  "finished_at_utc": "2026-12-28T05:46:25.715030+00:00",
+  "git_sha": "28fd1e5027ef5fbf914b1976cf72cebbf067afa8",
+  "hosted_eval": "not_run",
+  "hosted_readback": "not_verified",
+  "local_checks": {
+    "catalog_integrity_and_non_guarantees": true,
+    "citation:sjtu-gc.funds": true,
+    "citation:sjtu-gc.housing_bullet": true,
+    "citation:sjtu-gc.housing_central": true,
+    "citation:sjtu-gc.housing_table": true,
+    "http_status": true,
+    "no_store": true,
+    "program_ids": true,
+    "programs_by_id.sjtu-gc-cst.facets.bank_evidence.amount": true,
+    "programs_by_id.sjtu-gc-cst.facets.bank_evidence.currency": true,
+    "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.candidates_sorted": true,
+    "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.resolved": true,
+    "programs_by_id.sjtu-gc-cst.facets.scholarship_amount.status": true,
+    "real_local_fi_span": true
+  },
+  "network_attempts": 0,
+  "oracle_sha256": "0fb2982c933447adafe8b91b664c43ff7c167c3e256c86cb37ade41f40e105e9",
+  "passed": true,
+  "selected_facts": {
+    "housing_subsidy_candidates": [
+      {
+        "amount": 1000,
+        "currency": "CNY",
+        "period": "month"
+      },
+      {
+        "amount": 1100,
+        "currency": "CNY",
+        "period": "month"
+      }
+    ],
+    "proof_of_funds": {
+      "amount": 100000,
+      "currency": "CNY"
+    },
+    "resolved": null,
+    "status": "conflict"
+  },
+  "started_at_utc": "2026-12-28T05:46:23.756508+00:00",
+  "trace": {
+    "events": 24,
+    "mode": "local_fi_in_memory",
+    "span_id": "e1d83901d1caa602",
+    "spans": 1,
+    "trace_id": "a4e9466448824d58f09043f6eb7a94b8"
+  },
+  "versions": {
+    "agent-learning-kit": "0.3.8",
+    "fi-instrumentation-otel": "1.5.2"
+  }
+}
